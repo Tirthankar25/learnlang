@@ -14,7 +14,7 @@ Config (env vars):
   LELA_ASR_KN       "indicconformer" | "whisper"   (Kannada ASR backend, default indicconformer)
   LELA_ASR_EN       faster-whisper size for English questions (default "small"; reused if LELA_ASR_KN=whisper)
   LELA_TTS          "indictts" (default: AI4Bharat Indic-TTS Kannada on CPU: free, offline, clear pronunciation; see indictts.py)
-                    | "mms" (Meta MMS-TTS Kannada: fast) | "parler" (AI4Bharat Indic Parler-TTS: nicer, slow)
+                    | "mms" (Meta MMS-TTS Kannada: fast)
                     | "indicf5" (voice clone of prompts/kannada_teacher.wav)
                     | "sarvam" (Sarvam Bulbul cloud API: most natural; falls back to MMS when offline)
   LELA_INDICTTS_DIR     folder with fastpitch/ and hifigan/ (default ./models/indictts/kn)
@@ -33,7 +33,6 @@ Config (env vars):
   LELA_TTS_PAD      seconds of silence added after each spoken line, half as much before (default 0.4)
   LELA_TTS_PAUSE    seconds AuTut pauses inside a turn, e.g. before "let's go back to where we left off" (default 0.9)
   LELA_PHRASE_GAP   seconds of silence between the key phrases read out at the start of a lesson (default 1.0)
-  LELA_TTS_VOICE    Parler voice description (default: Anu, slow and clear)
   LELA_LLM_JSON_SCHEMA  1 (default): ask vLLM for schema-forced JSON; 0 turns it off
   LELA_LLM_KANNADA  0 (default): LeLa speaks only hand-checked Kannada; 1: also speak the LLM's own Kannada
   LELA_CONV_KANNADA conversation mode: "sarvam" (default: the LLM writes English, Sarvam translates it)
@@ -107,11 +106,11 @@ REF_AUDIO_PATH = os.path.join(BASE_DIR, "prompts", "kannada_teacher.wav")
 # Must be the exact words spoken in kannada_teacher.wav, or IndicF5 output degrades.
 REF_AUDIO_TEXT = os.getenv("LELA_REF_TEXT", "ನಮಸ್ಕಾರ, ಎಲ್ಲರಿಗೂ ಸುಸ್ವಾಗತ.")
 TTS_BACKEND = os.getenv("LELA_TTS", "indictts")
-TTS_VOICE = os.getenv(
-    "LELA_TTS_VOICE",
-    "Anu speaks slowly and clearly at a slightly slow pace, with a clear, close-sounding recording of very high quality.",
-)
-TTS_SAMPLE_RATE = 24000  # IndicF5 outputs 24 kHz; Parler / MMS overwrite this from their config at load time.
+# Parler-TTS was removed: its package pins transformers==4.46.1, which can break the rest of the venv.
+TTS_BACKENDS = ("indictts", "mms", "sarvam", "indicf5")
+if TTS_BACKEND not in TTS_BACKENDS:
+    raise SystemExit(f"LELA_TTS={TTS_BACKEND!r} is not supported; use one of: {', '.join(TTS_BACKENDS)}")
+TTS_SAMPLE_RATE = 24000  # IndicF5 outputs 24 kHz; the other voices overwrite this at load time.
 SARVAM_URL = "https://api.sarvam.ai/text-to-speech"
 SARVAM_KEY = os.getenv("SARVAM_API_KEY", "")
 SARVAM_MODEL = os.getenv("LELA_SARVAM_MODEL", "bulbul:v3")
@@ -215,17 +214,7 @@ def load_models() -> None:
 
 def load_tts() -> None:
     global TTS_SAMPLE_RATE, SENTENCE_GAP
-    if TTS_BACKEND == "parler":
-        # pip install git+https://github.com/huggingface/parler-tts.git  (gated: accept terms on HF)
-        from parler_tts import ParlerTTSForConditionalGeneration
-        from transformers import AutoTokenizer
-
-        model = ParlerTTSForConditionalGeneration.from_pretrained("ai4bharat/indic-parler-tts").to(DEVICE)
-        M["tts"] = model
-        M["tts_tok"] = AutoTokenizer.from_pretrained("ai4bharat/indic-parler-tts")
-        M["tts_desc_tok"] = AutoTokenizer.from_pretrained(model.config.text_encoder._name_or_path)
-        TTS_SAMPLE_RATE = model.config.sampling_rate
-    elif TTS_BACKEND == "mms":
+    if TTS_BACKEND == "mms":
         load_mms()
         TTS_SAMPLE_RATE = M["mms"].config.sampling_rate
     elif TTS_BACKEND == "sarvam":
@@ -430,14 +419,6 @@ def space_stops(text: str) -> str:
 
 
 def _run_tts(sentence: str):
-    if TTS_BACKEND == "parler":
-        desc = M["tts_desc_tok"](TTS_VOICE, return_tensors="pt").to(DEVICE)
-        prompt = M["tts_tok"](sentence, return_tensors="pt").to(DEVICE)
-        torch.manual_seed(0)  # Parler samples; a fixed seed keeps the voice the same between lines
-        return M["tts"].generate(
-            input_ids=desc.input_ids, attention_mask=desc.attention_mask,
-            prompt_input_ids=prompt.input_ids, prompt_attention_mask=prompt.attention_mask,
-        )
     if TTS_BACKEND == "mms":
         return _run_mms(sentence)
     if TTS_BACKEND == "indictts":
@@ -570,7 +551,7 @@ def _tts_one(sentence: str) -> tuple[np.ndarray, bool]:
 def synthesize(text: str) -> bytes:
     """Kannada text -> WAV bytes. Sarvam, MMS and Indic-TTS get the whole line in one call: cut into
     one-word pieces like 'ನಮಸ್ಕಾರ!', they clip the last syllable and lose the sentence's
-    intonation. IndicF5 / Parler still get one sentence at a time (joined with a short pause),
+    intonation. IndicF5 still gets one sentence at a time (joined with a short pause),
     because given several sentences at once F5-style TTS can drop or reorder them."""
     text = kannada_only(text)
     if not text:
