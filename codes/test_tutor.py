@@ -1,6 +1,7 @@
-import asyncio, json
+import asyncio, json, re
 from tutor import LessonSession, match_score, kannada_only, parse_llm_json
-L = json.load(open("lessons/lesson1.json", encoding="utf-8"))
+from tutor import TutorTurn
+L = json.load(open("lessons/basics_01_greetings.json", encoding="utf-8"))
 def fake(replies):
     it = iter(replies)
     async def llm(msgs):
@@ -21,7 +22,9 @@ async def main():
     # 2. Clarify in English -> explain + re-ask, no attempt used
     s2 = LessonSession(L, fake([J("explain", "ಹೇಗಿದ್ದೀರಿ ಅಂದರೆ how are you", "It means how are you")])); s2.step_idx = 1
     t = await s2.handle_student("what does hegiddiri mean?", "en"); print("3:", t.action, s2.attempts, t.kn)
-    assert t.action == "explain" and s2.attempts == 0 and t.kn.endswith("ನೀವು ಹೇಗಿದ್ದೀರಿ?")
+    # "what does X mean?" about a word of the lesson: AuTut says what it means, then asks again.
+    assert t.action == "answer" and s2.attempts == 0 and t.kn.endswith("ನೀವು ಹೇಗಿದ್ದೀರಿ?"), t.kn
+    assert "ಹೇಗಿದ್ದೀರಿ (Hēgiddīri) means 'how are you'" in t.en, t.en
     # 3. LLM down + junk -> deterministic fallback; attempts capped -> model answer & advance
     s3 = LessonSession(L, fake([RuntimeError("down"), "not json", J("retry")]))
     for i in range(3):
@@ -162,15 +165,22 @@ async def plain_answers():
     assert "ಮತ್ತೊಮ್ಮೆ ಕೇಳಿ" in t.kn, t.kn
 asyncio.run(plain_answers()); print("plain answers OK")
 
-# Lessons are lessons/lesson1.json, lesson2.json, ... and every learner has a progress card per lesson.
+# Lessons are lessons/basics_01_greetings.json, lesson2.json, ... and every learner has a progress card per lesson.
 import os, tempfile
 from progress import ProgressStore, load_lessons, user_key
 from translit import has_kannada
-LS = load_lessons("lessons")
-NUMS = ["1", "1a", "1b", "1c", "1d", "1e", "2", "2a", "2b", "2c", "2d", "2e", "3", "3a", "3b", "3c", "3d", "3e",
-        "4a", "4b", "4c", "4d", "4e", "5a", "5b", "5c", "5d"]
-assert [l["num"] for l in LS] == NUMS and LS[0]["id"] == L["id"], [l["num"] for l in LS]
-assert LS[1]["id"] == "lesson_01a_introduction"
+LS_ALL = load_lessons("lessons")
+assert LS_ALL[0]["id"] == "placement_check" and LS_ALL[0]["track"] == "placement"
+LS = [l for l in LS_ALL if l["track"] != "placement"]   # the placement check is tested on its own
+# Course order (planner.course_key): track (basics, then the scenarios), then level, then file number.
+from flow import TRACKS, track_of
+assert [l["num"] for l in LS if l["track"] == "basics"][:3] == ["B1", "B2", "B3"], [l["num"] for l in LS]
+assert LS[0]["label"] == "Basics 1" and LS[0]["file"] == "basics_01_greetings.json"
+assert all(re.match(r"^[a-z]+_\d\d_[a-z0-9_]+\.json$", l["file"]) and l["file"].startswith(l["track"] + "_") for l in LS)
+assert LS[0]["id"] == L["id"]
+ranks = [(TRACKS.index(track_of(l)), l.get("level", 1)) for l in LS]
+assert ranks == sorted(ranks), ranks
+assert len({l["num"] for l in LS}) == len(LS) >= 27
 for l in LS:  # every lesson file has what LessonSession needs
     for st in l["steps"]:
         for k in ("id", "tutor_kn", "tutor_en", "goal_en", "hint_kn", "hint_en"):
@@ -220,6 +230,11 @@ async def progress_cards():
         c = ProgressStore(d, LS).cards("ana")
         assert c[lid]["status"] == "not_started" and c[lid]["completions"] == 0 and c[lid]["best_first_try"] == 0
         assert c[lid]["results"] == {} and c[other]["status"] == "in_progress"
+        # Reset all (home screen): every lesson back to not started; the file keeps the learner's name.
+        c = store.reset_all("Ana")
+        assert all(x["status"] == "not_started" and x["completions"] == 0 for x in c.values()), c
+        assert ProgressStore(d, LS).cards("ana")[other]["status"] == "not_started"
+        assert json.load(open(os.path.join(d, "ana.json"), encoding="utf-8"))["name"] == "Ana"
         # A run saved before the four-part flow (no "flow" on the card) restarts at step 0.
         store.update("Ana", lid, LessonSession(LS[0], fake([]), step_idx=5))
         data = json.load(open(os.path.join(d, "ana.json"), encoding="utf-8"))
@@ -416,7 +431,7 @@ asyncio.run(acks_and_end()); print("acks and end OK")
 # The new screen: each turn says what the phrase card shows, where the learner is, and the score.
 async def screen_fields():
     from progress import load_lessons
-    L1 = load_lessons("lessons")[0]
+    L1 = load_lessons("lessons")[1]
     s = LessonSession(L1, fake([J("advance")] * 20))
     j = s.opening().to_json()
     assert j["focus"]["kind"] == "phrases" and j["focus"]["items"][0]["roman"], j["focus"]
@@ -442,23 +457,32 @@ def spoken_english():
     from english_tts import speakable
     from flow import READY_LINE_EN, READY_LINE_SPOKEN
     from progress import load_lessons
-    L1 = load_lessons("lessons")[0]
+    L1 = load_lessons("lessons")[1]
     t = LessonSession(L1, fake([])).opening()
-    assert t.en.startswith("Part 1 of 4, concept intro.")                 # shown on screen ...
+    assert t.en.startswith("Step 1 of 4, concept intro.")                 # shown on screen ...
     assert not t.speak_en.startswith("Part") and t.speak_en.startswith("Today:"), t.speak_en  # ... not spoken
-    assert t.speak_en == t.en.replace("Part 1 of 4, concept intro. ", "").replace(READY_LINE_EN, READY_LINE_SPOKEN)
+    # Spoken: English only. No Kannada version after it, no Kannada voice inside it, no key-phrase list.
+    assert t.speech == [("en", t.speak_en)], t.speech
+    assert not has_kannada(t.speak_en) and "Namask" not in t.speak_en and "key phrases are on your card" in t.speak_en, t.speak_en
     assert t.to_json()["focus"]
     assert "Say ಸರಿ (sari) when you are ready" in t.en  # the screen still shows the word
     line = speakable(t.speak_en)
-    assert line and not any("ಀ" <= c <= "೿" for c in line) and "Namaskara, meaning hello" in line, line
-    assert "Say in Kannada the word, saari, when you are ready" in line and "\n" not in line, line
-    back = LessonSession(L1, fake([]), step_idx=4).opening()
-    assert back.speak_en.startswith("Welcome back!")
+    assert "Say okay in Kannada when you are ready" in line and "\n" not in line, line
     from english_tts import segments
-    seg = segments(t.speak_en, t.speak_en_kn)
-    assert ("kn", "ನಮಸ್ಕಾರ") in seg and ("kn", "ಸರಿ") not in seg, seg
-    assert any(lang == "en" and "the word, saari, when you are ready" in x for lang, x in seg), seg
-    assert not any(lang == "en" and "Namask" in x for lang, x in seg), seg
+    # No Kannada word in the English voice at all, not even romanized ("sari", "namaskara").
+    for L in load_lessons("lessons"):
+        sess = LessonSession(L, fake([]))
+        spoken = sess.opening().speak_en
+        assert not has_kannada(spoken), (L["id"], spoken)
+        for w in sess.spoken_vocab():
+            w = w.strip(" .,!?")
+            assert len(w) < 3 or not re.search(r"(?<![\w-])" + re.escape(w) + r"(?![\w-])", spoken, re.I), (L["id"], w, spoken)
+        assert not re.search(r"\bsar?i\b| - |/|\(\s*\)", spoken), (L["id"], spoken)
+    assert all(lang == "en" for lang, _ in segments(t.speak_en, t.speak_en_kn))
+    back = LessonSession(L1, fake([]), step_idx=4).opening()
+    assert back.speak_en.startswith("Welcome back!") and back.speech == [("en", back.speak_en)]
+    w = LessonSession(L1, fake([])).opening(welcome_lessons=6)
+    assert [lang for lang, _ in w.speech] == ["en", "en"], w.speech
     s = LessonSession(L1, fake([J("advance")]))
     s.opening()
     assert asyncio.run(s.handle_student("ಸರಿ", "kn")).speak_en is None  # only the opening
@@ -472,7 +496,7 @@ FINE = ["ನಾನು ಚೆನ್ನಾಗಿದ್ದೀನಿ", "ಚೆನ್
 
 
 def whole_word_matching():
-    # "magaḷu" (daughter) is not "maga" (son), although the letters of ಮಗ are inside ಮಗಳು.
+    # "magalu" (daughter) is not "maga" (son), although the letters of ಮಗ are inside ಮಗಳು.
     assert match_score("ಆ ಹುಡುಗ ನನ್ನ ಮಗಳು", SON, "contains") < 0.8
     assert match_score("ನನ್ನ ಮಗಳು", SON, "contains") < 0.8
     assert wrong_word("ಆ ಹುಡುಗ ನನ್ನ ಮಗಳು", SON, "contains") == ("ಮಗ", "ಮಗಳು")
@@ -492,7 +516,7 @@ def whole_word_matching():
     assert is_garbled("� closures �:// �ın readcrigue. ant.")
     assert is_garbled("closures readcrigue ant") and is_garbled("{\"x\": 1}")
     for ok in ("There is no fixed timetable.", "The capital of Karnataka is Bengaluru.", "Well done!",
-               "Say ಆ ಹುಡುಗ ನನ್ನ ಮಗ (ā huḍuga nanna maga), 'that boy is my son'."):
+               "Say ಆ ಹುಡುಗ ನನ್ನ ಮಗ (aa huduga nanna maga), 'that boy is my son'."):
         assert not is_garbled(ok.replace("ಆ ಹುಡುಗ ನನ್ನ ಮಗ", "")), ok
     assert clean_answer("� closures �:// �ın readcrigue. ant.") == ""
     assert parse_llm_json(J("explain", en="� closures �:// �ın"))["say_en"] == ""
@@ -516,7 +540,7 @@ async def strict_checking():
     s = _at(L1b, "check_son_far", lenient)
     t = await s.handle_student("ಆ ಹುಡುಗ ನನ್ನ ಮಗಳು", "kn")
     assert t.action == "retry" and not t.passed and s.step["id"] == "check_son_far", (t.action, s.step["id"])
-    assert '"Magaḷu"' in t.en and '"Maga"' in t.en and "check is done" not in t.en, t.en
+    assert "ಮಗಳು (Magaḷu)" in t.en and "ಮಗ (Maga)" in t.en and "check is done" not in t.en, t.en
     assert s.results.get("check_son_far") is None and s.attempts == 1
     # The right answer then passes.
     t = await s.handle_student("ಆ ಹುಡುಗ ನನ್ನ ಮಗ", "kn")
@@ -566,14 +590,14 @@ push_to_talk_page(); print("push-to-talk page OK")
 
 
 def folded_marks():
-    """Missing fine marks (ṇ/n, ḷ/l, long vowels, aspirates) still pass; a different word does not."""
+    """Missing fine marks (n/n, l/l, long vowels, aspirates) still pass; a different word does not."""
     BRO = ["ಅವರು ನನ್ನ ಅಣ್ಣ", "ನನ್ನ ಅಣ್ಣ"]
-    assert match_score("ಅವರು ನನ್ನ ಅನ್ನ", BRO, "contains") == 1.0             # "anna" for "aṇṇa" (seen live)
+    assert match_score("ಅವರು ನನ್ನ ಅನ್ನ", BRO, "contains") == 1.0             # "anna" for "anna" (seen live)
     assert match_score("ಅವರು ನನ್ನ ಅಣ್ಣ", BRO, "contains") == 1.0
     assert match_score("ಅವರು ನನ್ನ ತಮ್ಮ", BRO, "contains") < 0.8              # younger brother: wrong
-    assert match_score("ನಾನು ಚೆನ್ನಾಗಿದ್ದಿನಿ", FINE, "contains") >= 0.8      # short i for long ī
+    assert match_score("ನಾನು ಚೆನ್ನಾಗಿದ್ದಿನಿ", FINE, "contains") >= 0.8      # short i for long ii
     assert match_score("ದನ್ಯವಾದಗಳು", ["ಧನ್ಯವಾದಗಳು"], "contains") == 1.0      # no aspirate
-    assert match_score("ನನ್ನ ಮಗಲು", ["ನನ್ನ ಮಗಳು"], "contains") == 1.0        # l for ḷ
+    assert match_score("ನನ್ನ ಮಗಲು", ["ನನ್ನ ಮಗಳು"], "contains") == 1.0        # l for l
     assert match_score("ನನ್ನ ಮಗಳು", SON, "contains") < 0.8                    # daughter is still not son
     assert match_score("ಆ ಹುಡುಗ ನನ್ನ ಮಗಲು", SON, "contains") < 0.8
 folded_marks(); print("folded marks OK")
@@ -594,7 +618,7 @@ async def spoken_end_choice():
     """At "next lesson, repeat, or stop?" what the learner says decides; unclear replies are asked again."""
     for said, want in [("ಈಗ ಸಾಕೆ", "stop"), ("ಈಗ ಸಾಕೇ", "stop"), ("ಈಗ ಸಾಕು", "stop"), ("ಸಾಕ", "stop"),
                        ("ಮತ್ತೆ ಸಿಗೋಣ", "stop"), ("ಮತ್ತ", "repeat"), ("ಮತ್ತೆ ಮಾಡೋಣ", "repeat"),
-                       ("ಮುಂದಿನದು", "next"), ("ಮುಂದಿನ ಪಾಟ", "next"), ("Iga sake", "stop"), ("Iga sāku", "stop"),
+                       ("ಮುಂದಿನದು", "next"), ("ಮುಂದಿನ ಪಾಟ", "next"), ("Iga sake", "stop"), ("Iga saaku", "stop"),
                        ("mundina paata", "next"), ("matte", "repeat"), ("next", "next"), ("stop", "stop"),
                        ("ಸ್ಟಾಪ್", "stop"), ("ನೆಕ್ಸ್ಟ್", "next"), ("ರಿಪೀಟ್", "repeat")]:  # last three: English said in Kannada mode
         lang = "kn" if has_kannada(said) else "en"
@@ -641,6 +665,31 @@ def pause_page():
 pause_page(); print("pause page OK")
 
 
+def home_page():
+    """Start screen: two columns like the lesson (watch, pick up, reset all, red Stop | divider | all lessons)."""
+    page = open("index.html", encoding="utf-8").read()
+    home = page[page.index('<section id="homeView"'):page.index('<section id="lessonView"')]
+    left, right = home.split('<div class="home-right">')
+    for needed in ('id="hero"', 'id="resetAllBtn"', 'id="resetAllYes"', 'id="resetAllNo"', 'id="homeStopBtn"'):
+        assert needed in left, needed
+    assert 'id="lessonList"' in right and "All lessons" in right
+    assert "<aside" not in home                                            # the lesson panel stays the only aside
+    assert '$("homeLeft").prepend($("watchCard"))' in page                 # the same round watch, moved
+    assert "border-left: 2px solid var(--border-strong); padding-left: 24px; }" in page   # the divider
+    reset = page[page.index('$("resetAllYes").onclick'):page.index('$("homeStopBtn").onclick')]
+    assert "/api/reset_all" in reset and "startLesson(firstLesson().id, true)" in reset
+    assert 'lessons.find((l) => l.id === "lesson_01a_introduction")' in page
+    stop = page[page.index('$("homeStopBtn").onclick'):]
+    stop = stop[:stop.index("};")]
+    assert "leaveLesson()" in stop and "speechSynthesis.cancel()" in stop
+    # Lesson rows: light green when finished, light yellow when partly done, white otherwise.
+    assert '" row-done" : (c.status === "in_progress" || done) ? " row-partial" : ""' in page
+    assert ".lesson-row.row-done { background:" in page and ".lesson-row.row-partial { background:" in page
+    assert 'if (nDone === ls.length || (skipped && !going)) det.classList.add("group-done")' in page    # collapsed groups coloured too
+    assert ".lesson-group.group-done { background:" in page and ".lesson-group.group-partial { background:" in page
+home_page(); print("home page OK")
+
+
 # ---- What AuTut says aloud, and in which order (English first at lesson start; English answers).
 from tutor import welcome_lines
 
@@ -649,12 +698,14 @@ def _send_turn_fn():
     """app.send_turn without loading the speech models: its source, run against stand-ins."""
     import ast
     src = open("app.py", encoding="utf-8").read()
-    fn = next(n for n in ast.parse(src).body if isinstance(n, ast.AsyncFunctionDef) and n.name == "send_turn")
-    ns = {"json": json, "asyncio": asyncio, "PAUSE": "\n", "kannada_only": kannada_only, "EN_GAP_SECS": 1.0,
-          "PAUSE_SECS": 0.9, "WebSocket": object, "TTS_LAST_ERROR": {"error": None}, "M": {"en_tts": True},
+    fns = [n for n in ast.parse(src).body
+           if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name in ("send_turn", "split_sentences", "_phrase_key")]
+    ns = {"json": json, "asyncio": asyncio, "re": re, "PAUSE": "\n", "kannada_only": kannada_only, "EN_GAP_SECS": 1.0,
+          "PAUSE_SECS": 0.9, "PHRASE_GAP_SECS": 1.0,
+          "INTRO_LEAD_KN": "ಇವತ್ತಿನ ಪಾಠದ ಮುಖ್ಯ ಮಾತುಗಳು.", "INTRO_LEAD_EN": "Key phrases:", "WebSocket": object, "TTS_LAST_ERROR": {"error": None}, "M": {"en_tts": True},
           "synthesize": lambda t: ("KN", t), "synthesize_en": lambda t: ("EN", t),
           "silence_wav": lambda secs: ("GAP", secs)}
-    exec(compile(ast.Module(body=[fn], type_ignores=[]), "app.py", "exec"), ns)
+    exec(compile(ast.Module(body=fns, type_ignores=[]), "app.py", "exec"), ns)
     return ns
 
 
@@ -672,31 +723,21 @@ async def _spoken(turn):
 
 async def speech_order():
     L1 = LS[0]
-    # Lesson start: English first, a pause, then the Kannada.
+    # Lesson start: English only (the learner asked): no Kannada clip at all, not even single words.
     t = LessonSession(L1, fake([])).opening()
-    assert t.speech[0][0] == "en" and t.speech[1] == ("kn", t.kn)
+    assert t.speech == [("en", t.speak_en)], t.speech
     out = await _spoken(t)
-    first_kn = next(i for i, x in enumerate(out) if x[0] == "KN" and "ಇವತ್ತಿನ" in x[1])
-    assert out[0][0] == "EN" and out[first_kn - 1][0] == "GAP", out[:4]
-    assert not any(x[0] == "EN" for x in out[first_kn:]), "no English after the Kannada starts"
-    # A new learner: AuTut introduces itself in English, pause, in Kannada, then the lesson start.
+    assert out and not any(x[0] == "KN" for x in out), out
+    # A new learner: AuTut introduces itself in English, then the lesson start in English.
     t = LessonSession(L1, fake([])).opening(welcome_lessons=5)
     w_kn, w_en = welcome_lines(5)
     assert "five lessons" in w_en and "AuTut" in w_en and "ಐದು ಪಾಠಗಳಿವೆ" in w_kn and "keep trying in Kannada" in w_en
-    assert t.speech[:2] == [("en", w_en), ("kn", w_kn)] and t.speech[2][0] == "en" and t.action == "welcome"
-    assert t.en.startswith(w_en) and t.kn.startswith(w_kn)
+    assert t.speech == [("en", w_en), ("en", t.speak_en)] and t.action == "welcome"
+    assert t.en.startswith(w_en) and t.kn.startswith(w_kn)     # the screen still shows both
     out = await _spoken(t)
-    # Welcome in English, welcome in Kannada, the lesson start in English (its Kannada phrases are said
-    # by the Kannada voice), and last the lesson start in Kannada with no English after it.
     spoken = [x for x in out if x[0] != "GAP"]
     assert spoken[0][0] == "EN" and spoken[0][1].startswith("Hello! My name is AuTut"), spoken[0]
-    i_wkn = spoken.index(("KN", w_kn))
-    assert all(x[0] == "EN" for x in spoken[:i_wkn]) and spoken[i_wkn + 1][0] == "EN"
-    i_lkn = next(i for i, x in enumerate(spoken) if x[0] == "KN" and "ಇವತ್ತಿನ" in x[1])
-    assert i_lkn > i_wkn + 1 and not any(x[0] == "EN" for x in spoken[i_lkn:])
-    # The welcome's Kannada starts after a pause.
-    k = next(i for i, x in enumerate(out) if x == ("KN", w_kn))
-    assert out[k - 1][0] == "GAP" and out[k + 1][0] == "GAP", out[k - 1:k + 2]
+    assert all(x[0] == "EN" for x in spoken), spoken
     # A returning learner gets no introduction.
     assert LessonSession(L1, fake([])).opening().action != "welcome"
     # During the lesson: Kannada only.
@@ -749,3 +790,478 @@ def tts_full_stop():
     body = src[src.index("def synthesize(text: str)"):src.index("\nLLM_JSON_SCHEMA =")]
     assert body.index("kannada_only(text)") < body.index("end_sentence(text)") < body.index("TTS_CACHE")
 tts_full_stop(); print("tts full stop OK")
+
+
+def tts_spaced_stop():
+    """Indic-TTS drops a final inherent 'a' when the full stop touches the word ('ಇದು ಯಾರ ಜಾಗ.'
+    heard as 'idu yaara jaag'); synthesize() spaces the stop off for that backend."""
+    import ast
+    src = open("app.py", encoding="utf-8").read()
+    fn = next(n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == "space_stops")
+    ns = {"re": re}
+    exec(compile(ast.Module(body=[fn], type_ignores=[]), "app.py", "exec"), ns)
+    sp = ns["space_stops"]
+    assert sp("ಇದು ಯಾರ ಜಾಗ.") == "ಇದು ಯಾರ ಜಾಗ ."
+    assert sp("ನಮಸ್ಕಾರ! ಸಿದ್ಧವೇ?") == "ನಮಸ್ಕಾರ ! ಸಿದ್ಧವೇ ?"
+    assert sp("ಜಾಗ .") == "ಜಾಗ ." and sp("ಸ್ವಾಮಿ, ಇದು ಯಾವ ಊರು.") == "ಸ್ವಾಮಿ, ಇದು ಯಾವ ಊರು ."
+    body = src[src.index("def synthesize(text: str)"):src.index("\nLLM_JSON_SCHEMA =")]
+    assert body.index("end_sentence(text)") < body.index("space_stops(text)") < body.index("TTS_CACHE")
+tts_spaced_stop(); print("tts spaced stop OK")
+
+
+def key_phrase_marks():
+    """Lesson start: each key phrase is its own clip with a gap around it, and a "mark" message
+    before it lights that phrase on the card while it plays."""
+    src = open("app.py", encoding="utf-8").read()
+    body = src[src.index("async def send_turn"):src.index("async def send_progress")]
+    assert '"type": "mark"' in body and "PHRASE_GAP_SECS" in body and "kn_pieces" in body
+    page = open("index.html", encoding="utf-8").read()
+    assert 'p.type === "mark"' in page and "decoded.lelaMark = clip.mark" in page
+    assert ".phrase-item.speaking" in page and "it.dataset.i" in page
+key_phrase_marks(); print("key phrase marks OK")
+
+
+async def key_phrase_pacing():
+    """Lesson 2b start: spoken in English only, so no key phrase is said (or lit) during the opening;
+    the card lists them and "repeat after me" says each in Kannada next."""
+    L = next(l for l in LS if l["id"] == "lesson_02b_train")
+    t = LessonSession(L, fake([])).opening(welcome_lessons=3)
+    ns = _send_turn_fn()
+    marks, out = [], []
+    class WS:
+        async def send_text(self, x):
+            d = json.loads(x)
+            if d.get("type") == "mark": marks.append(d["phrase"]); out.append(("MARK", d["phrase"]))
+        async def send_bytes(self, b): out.append(b)
+    await ns["send_turn"](WS(), t)
+    assert t.focus["items"] and not [m for m in marks if m is not None], marks
+    assert not any(x[0] == "KN" for x in out if isinstance(x, tuple)), out
+asyncio.run(key_phrase_pacing()); print("key phrase pacing OK")
+
+
+# "Kannada" misheard as "Canada" by English ASR; "sari" respelled for the English voice.
+def kannada_not_canada():
+    from tutor import fix_kannada, ANSWER_TEXT_PROMPT
+    assert fix_kannada("What is a student in Canada?") == "What is a student in Kannada?"
+    assert fix_kannada("how do I say water in canadian") == "how do I say water in Kannada"
+    assert fix_kannada("What is the Canadian word for book?") == "What is the Kannada word for book?"
+    assert fix_kannada("Kannada is nice") == "Kannada is nice"
+    assert "Canada" in ANSWER_TEXT_PROMPT
+    from english_tts import respell, speakable
+    from flow import READY_LINE_SPOKEN
+    assert "sari" not in READY_LINE_SPOKEN.lower()    # the start line says "okay", no Kannada word
+    assert respell("Say sari, okay. Sorry!") == "Say suh-ree, okay. Sorry!"
+    seen = []
+
+    async def go():
+        from progress import load_lessons
+        s = LessonSession(load_lessons("lessons")[1], fake([]))
+        s.opening()
+        orig = s._answer_turn
+
+        async def spy(text, lang, decision):
+            seen.append(text)
+            return await orig(text, lang, decision)
+        s._answer_turn = spy
+        await s.handle_student("What is a student in Canada?", "en")
+    try:
+        asyncio.run(go())
+    except Exception:
+        pass
+    assert not seen or "Canada" not in seen[0], seen
+kannada_not_canada(); print("kannada not canada OK")
+
+
+# "How do you say student in Kannada?": the English matches the word AuTut teaches.
+def word_question_english():
+    from progress import load_lessons
+
+    async def go(q, translated):
+        async def tr(en):
+            return translated
+        s = LessonSession(load_lessons("lessons")[1], fake(['{"action":"answer","say_kn":"","say_en":"You were supposed to say namaskara.","note":""}']),
+                          translate=tr)
+        s.opening()
+        return await s.handle_student(q, "en")
+    t = asyncio.run(go("How do you say student in Kannada?", "ವಿದ್ಯಾರ್ಥಿನಿ"))
+    assert t.action == "practice" and "namaskara" not in t.en.lower(), t.en
+    assert t.en.startswith("In Kannada, student is ವಿದ್ಯಾರ್ಥಿ (") and "female student is ವಿದ್ಯಾರ್ಥಿನಿ" in t.en, t.en
+    assert t.kn.startswith("ವಿದ್ಯಾರ್ಥಿ."), t.kn
+    t = asyncio.run(go("What is water in Canada?", "ನೀರು"))
+    assert t.en.startswith("In Kannada, water is ನೀರು (") and t.kn.startswith("ನೀರು."), (t.en, t.kn)
+word_question_english(); print("word question english OK")
+
+
+# "ನಿಮ್ಮ ಮನೆಯಲ್ಲಿದೆ" (nimma maneyallide) for "ನಿಮ್ಮ ಮನೆ ಎಲ್ಲಿದೆ?": right, with two words run together.
+# AuTut says so in English and Kannada (both spoken) and goes on, instead of "the word here is Mane".
+def run_together_near_miss():
+    from tutor import run_together
+    L1A = json.load(open("lessons/classroom_01_introducing_yourself.json", encoding="utf-8"))
+    i = next(k for k, st in enumerate(L1A["steps"]) if st["id"] == "ask_house")
+    st = L1A["steps"][i]
+    for said in ("ನಿಮ್ಮ ಮನೆಯಲ್ಲಿದೆ", "ನಿಮ್ಮ ಮನೆಯಲ್ಲಿದೆ?", "ನಿಮ್ಮ ಮನೆಎಲ್ಲಿದೆ", "Nimma maneyallide"):
+        n = run_together(said, st)
+        assert n and (n["a"], n["b"]) == ("ಮನೆ", "ಎಲ್ಲಿದೆ"), (said, n)
+    # Not near-misses: a wrong word stays wrong.
+    for said in ("ನನ್ನ ಮನೆಯಲ್ಲಿದೆ", "ಮನೆಯಲ್ಲಿದೆ", "ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ"):
+        assert run_together(said, st) is None, said
+    son = {"expected_kn": ["ನನ್ನ ಮಗ"], "hint_en": "Say ಆ ಹುಡುಗ ನನ್ನ ಮಗ (aa huduga nanna maga)."}
+    for said in ("ಆ ಹುಡುಗ ನನ್ನಮಗಳು", "ಆ ಹುಡುಗ ನನ್ನ ಮಗಳು", "ನನ್ನಮಗಳು"):
+        assert run_together(said, son) is None, said
+
+    async def go():
+        s = LessonSession(L1A, fake([]))   # no LLM call needed
+        s.step_idx = i
+        return s, await s.handle_student("ನಿಮ್ಮ ಮನೆಯಲ್ಲಿದೆ", "kn")
+    s, t = asyncio.run(go())
+    assert t.passed is True and s.step_idx == i + 1, (t.action, s.step_idx)
+    assert t.en.startswith('Almost right! I heard "Nimma maneyallide"') and '"yallide"' in t.en, t.en
+    assert "the word here is" not in t.en
+    assert t.kn.startswith("ಬಹುತೇಕ ಸರಿ!") and "ನಿಮ್ಮ ಮನೆ ಎಲ್ಲಿದೆ?" in t.kn, t.kn
+    assert t.speech[0][0] == "en" and t.speech[0][1].startswith("Almost right!") and t.speech[1] == ("kn", t.kn)
+    spoken = asyncio.run(_spoken(t))
+    assert spoken[0][0] == "EN" and ("KN", "ಮನೆ") in spoken and ("KN", "ಎಲ್ಲಿದೆ") in spoken, spoken
+run_together_near_miss(); print("run-together near-miss OK")
+
+
+# A retry's coaching is spoken as it is shown: the English first, then the Kannada hint.
+def retry_spoken():
+    s = LessonSession(L, fake([J("retry")]))
+    s.opening()
+    t = asyncio.run(s.handle_student("ಏನೋ", "kn"))
+    assert t.action == "retry" and t.speech and t.speech[0] == ("en", t.en) and t.speech[-1] == ("kn", t.kn), t.speech
+    spoken = asyncio.run(_spoken(t))
+    assert spoken[0][0] == "EN" and spoken[-1][0] == "KN", spoken
+retry_spoken(); print("retry spoken OK")
+
+
+# "What is 'Siddave'?" in the concept intro (the intro ends with ಸಿದ್ಧವೇ?): AuTut explains the word
+# in English and Kannada, then asks "ready?" again. It is not "Sure, slowly" + the whole intro, and
+# no LLM call is needed (ಸಿದ್ಧವೇ is one of AuTut's own words).
+def word_meaning_in_intro():
+    from tutor import word_meaning_asked
+    assert word_meaning_asked("what is 'Siddave'", "en") == ("Siddave", False)
+    assert word_meaning_asked("What does siddave mean?", "en") == ("siddave", True)
+    assert word_meaning_asked("ಸಿದ್ಧವೇ ಅಂದರೆ ಏನು?", "kn") == ("ಸಿದ್ಧವೇ", True)
+    for t in ("What does it mean?", "what is this?", "What is a student in Kannada?", "repeat please"):
+        assert word_meaning_asked(t, "en")[0] is None, t
+    L2B = next(l for l in LS if l["id"].startswith("lesson_02b") or l.get("num") == "2B")
+    for heard, lang in (("what is 'Siddave'", "en"), ("What does Siddhave mean?", "en"),
+                        ("ಸಿದ್ಧವೇ ಅಂದ್ರೆ ಏನು?", "kn")):
+        s = LessonSession(L2B, fake([]))
+        s.opening()
+        t = asyncio.run(s.handle_student(heard, lang))
+        assert t.action == "answer" and s.step["id"] == "intro" and s.attempts == 0, (heard, t.action)
+        assert "ಸಿದ್ಧವೇ (Siddhavē) means 'are you ready?'" in t.en, t.en
+        assert "Key phrases" not in t.en and "Step 1 of 4" not in t.en and "slowly" not in t.en, t.en
+        assert t.kn.startswith("ಸಿದ್ಧವೇ ಅಂದರೆ ತಯಾರಾಗಿದ್ದೀರಾ?") and t.kn.endswith("ಸಿದ್ಧವೇ?"), t.kn
+        if lang == "en":
+            assert t.speech[0] == ("en", t.en.split("\n")[0]) and t.speech[1][0] == "kn", t.speech
+    # "What does X mean?" about a phrase on the cards: its English from the lesson, no LLM call.
+    s = LessonSession(L2B, fake([]))
+    s.opening()
+    t = asyncio.run(s.handle_student("what does idu yara chila mean?", "en"))
+    assert t.action == "answer" and "means 'whose bag is this?'" in t.en, t.en
+    # A real "say it again slowly" in the intro: the intro is said again, but the card stays short.
+    s = LessonSession(L2B, fake([]))
+    s.opening()
+    t = asyncio.run(s.handle_student("ಮತ್ತೊಮ್ಮೆ ನಿಧಾನವಾಗಿ ಹೇಳಿ", "kn"))
+    assert t.action == "explain" and s.step["id"] == "intro", t.action
+    assert "Key phrases" not in t.en and "Step 1 of 4" not in t.en and len(t.en) < 140, t.en
+    assert s.step["tutor_kn"] in t.kn, t.kn
+word_meaning_in_intro(); print("word meaning in intro OK")
+
+
+# Romanized Kannada in AuTut's English is said by the Kannada voice ("Idu" was read "Ai-du").
+def roman_kannada_spoken():
+    from progress import load_lessons
+    from english_tts import segments
+    lessons = load_lessons("lessons")
+    s = LessonSession(lessons[0], fake([]))
+    vocab = s.spoken_vocab("ಇದು ಏನು ಎದು")
+    low = {k.lower(): v for k, v in vocab.items()}
+    assert low.get("idu") == "ಇದು" and low.get("enu") == "ಏನು" and low.get("eenu") == "ಏನು", vocab
+    assert "mane" not in low and "kannada" not in low
+    seg = segments('Not quite: you said "Edu", but the word here is "Idu". Ask ಇದು ಏನು? (idu eenu?), \'what is this?\'. ಏನು (eenu) is \'what\'.', vocab)
+    kn = [x for lang, x in seg if lang == "kn"]
+    assert "ಇದು" in kn and "ಎದು" in kn and not any("Idu" in x or "Edu" in x for lang, x in seg if lang == "en"), seg
+    t = s.annotate(TutorTurn("ಇದು", "idu", "The word here is ಇದು (idu).", "x"))
+    assert t.speak_en_kn and {k.lower(): v for k, v in t.speak_en_kn.items()}.get("idu") == "ಇದು"
+    o = LessonSession(lessons[0], fake([])).opening()
+    assert o.speak_en_kn == {}   # opening: English voice only, no Kannada words swapped in
+roman_kannada_spoken(); print("roman kannada spoken OK")
+
+
+# "Ask ಸ್ವಾಮಿ, ಇದು ಯಾವ ಊರು? (swaami, idu yaava uuru?)": the comma is inside the romanization (not a
+# gloss to read in English), and the lone "Ask" gets a few more words so it isn't husky.
+def short_english_pieces():
+    from english_tts import segments
+    seg = segments("Ask ಸ್ವಾಮಿ, ಇದು ಯಾವ ಊರು? (swaami, idu yaava uuru?), 'sir, which place is this?'.", {})
+    assert seg[0] == ("en", "Please ask") and seg[1][0] == "kn", seg
+    assert not any("idu" in x.lower() or "swami" in x.lower() for lang, x in seg if lang == "en"), seg
+    assert ("en", "meaning my.") in segments("ನನ್ನ (nanna, my) ಪುಸ್ತಕ", {}), segments("ನನ್ನ (nanna, my) ಪುಸ್ತಕ", {})
+    # A short word must not trail off ("our" -> "ou"): every line ends as a finished sentence,
+    # and each clip gets a short silence after it so the last sound is never cut.
+    from english_tts import finish_line, end_cleanly, TAIL_SECS
+    assert finish_line("our") == "our." and finish_line("meaning their,") == "meaning their."
+    assert finish_line("Is it?") == "Is it?" and finish_line("  ") == ""
+    assert finish_line("Today: Grammar: going, will go, went") == "Today. Grammar. Going, will go, went."
+    assert finish_line("Class at 10:30") == "Class at 10:30."
+    import numpy as np
+    w = end_cleanly(np.ones(1000, dtype=np.float32), 1000)
+    assert len(w) == 1000 + int(TAIL_SECS * 1000) and w[500] == 1.0 and w[999] == 0.0 and not w[1000:].any()
+short_english_pieces(); print("short english pieces OK")
+
+
+def test_every_key_phrase_has_its_english_meaning():
+    """Each key phrase (intro list + say-after-me) has an English meaning, so AuTut says it in
+    English too; and a phrase longer than one word isn't glossed by just its first word."""
+    from flow import _phrases
+    bad = []
+    for path in sorted(os.listdir("lessons")):
+        L = json.load(open(os.path.join("lessons", path), encoding="utf-8"))
+        roleplay = [st for st in L["steps"] if st["id"] != "goodbye"]
+        for kn, en, _ in _phrases(L, roleplay):
+            if not en or (len(kn.split()) > 1 and len(en.split()) == 1 and not en.endswith("?")):
+                bad.append((path, kn, en))
+    assert not bad, bad
+    rep = {st["id"]: st for st in next(l for l in LS if l["id"] == "lesson_02d_week")["steps"]}
+    assert rep["rep_today_day"]["phrase_en"] == "today is Monday"
+    assert "(Friday)" in rep["rep_after_thursday"]["tutor_en"] and "(nine)" in rep["rep_after_eight"]["tutor_en"]
+test_every_key_phrase_has_its_english_meaning(); print("key phrase english OK")
+
+
+# "... the word here is ತಾರೀಖು (Taariikhu). Ask ಎಷ್ಟನೇ ತಾರೀಖು?": "Ask" after a sentence also gets filled out.
+def short_english_after_sentence():
+    from english_tts import segments
+    seg = segments("Not quite: you said ತೀರ್ (Tiir), but the word here is ತಾರೀಖು (Taariikhu). Ask ಎಷ್ಟನೇ ತಾರೀಖು? (eshtanee taariikhu?), 'which date?'.", {})
+    assert ("en", "Please ask") in seg, seg
+    assert segments("Almost there. Say ನಮಸ್ಕಾರ (namaskaara).", {})[0] == ("en", "Almost there. Please say")
+short_english_after_sentence(); print("short english after sentence OK")
+
+
+# "Redo my answer": the spacebar let go too soon ("Naanu" only) took AuTut to the next phrase.
+# Taking the answer back puts the lesson where it was and AuTut asks the same thing again.
+async def redo_answer():
+    from tutor import REDO
+    L = _lesson("lesson_02e_learn_teach")
+    s = _at(L, "rep_you_learn", fake([J("retry")] * 4))
+    t1 = await s.handle_student("ನನ್ನ ಕನ್ನಡ ಕಲಿಯುತ್ತೇನೆ", "kn")      # a real try: "Nanna" for "Naanu"
+    assert t1.action == "retry" and s.attempts == 1 and s.step["id"] == "rep_you_learn"
+    before, hist = s.snapshot(), list(s.history)
+    t2 = await s.handle_student("ನಾನು", "kn")                          # cut off: out of tries, moves on
+    assert s.step["id"] != "rep_you_learn" and s.results.get("rep_you_learn") == "shown", (s.step["id"], s.results)
+    s.restore(before)
+    assert s.step["id"] == "rep_you_learn" and s.attempts == 1 and "rep_you_learn" not in s.results
+    assert s.history == hist                                            # the LLM never sees the cut-off answer
+    r = s.redo_turn(t1)
+    assert r.kn.startswith(REDO[0] + PAUSE) and s.step["tutor_kn"] in r.kn and r.en.startswith(REDO[1]), r.kn
+    assert r.student is None and r.passed is None and r.focus is not None
+    t3 = await s.handle_student("ನಾನು ಕನ್ನಡ ಕಲಿಯುತ್ತೇನೆ", "kn")         # the whole answer now
+    assert t3.passed and s.results["rep_you_learn"] == "passed" and s.step["id"] == "rep_who_teaches"
+    # After a long turn (the lesson opening), just the step's question again, not the whole intro.
+    s = LessonSession(L, fake([J("retry")] * 2))
+    o = s.opening(); snap = s.snapshot()
+    await s.handle_student("ಏನೋ", "kn"); s.restore(snap)
+    r = s.redo_turn(o)
+    assert r.kn.startswith(REDO[0] + PAUSE) and r.speech is None and len(r.kn) < len(o.kn), r.kn
+    # The page: a Redo button (and the R key) that drops the old reply until the server says "redo".
+    page = open("index.html", encoding="utf-8").read()
+    for needed in ('id="redoBtn"', "function redoAnswer()", 'ws.send(JSON.stringify({ type: "redo" }))',
+                   "canRedo = !!p.can_redo", "if (discarding) {"):
+        assert needed in page, needed
+    app = open("app.py", encoding="utf-8").read()
+    assert 'data.get("type") == "redo"' in app and "session.restore(undo)" in app
+asyncio.run(redo_answer()); print("redo answer OK")
+
+
+# ---- Prototype: scenario curriculum (tracks, placement, Planner, review, phrase bank, errors, logs)
+from tutor import ERROR_TAGS
+from translit import transliterate
+def romanisation_style():
+    from translit import plain_roman, roman_view
+    assert transliterate("ನಾನು ಚೆನ್ನಾಗಿದ್ದೀನಿ") == "Nānu chennāgiddīni"          # Kannada diacritics
+    assert transliterate("ನಾನು", ascii_only=True) == "Nanu"                            # folded form for matching
+    assert plain_roman("nānu dhanyavādagaḷu, ಚೆನ್ನಾಗಿದ್ದೀನಿ") == "naanu dhanyavaadagalu, ಚೆನ್ನಾಗಿದ್ದೀನಿ"  # script untouched
+    assert roman_view("Say ನಾನು ಚೆನ್ನಾಗಿದ್ದೀನಿ (naanu chennaagiddiini), 'I am fine'.") == "Say nānu chennāgiddīni, 'I am fine'."
+    assert roman_view("family near you (ಇವರು, ivaru)") == "family near you (ivaru)"
+    assert roman_view("the word here is ಇವರು (ivaru, this person).") == "the word here is ivaru (this person)."
+    from translit import _KN_RUN, _same_sound
+    from tutor import _fold
+    for l in LS_ALL:   # every "(roman)" after Kannada in the lessons is the diacritic spelling, and no Kannada in the roman views
+        raw = json.dumps(l, ensure_ascii=False)
+        for m in _KN_RUN.finditer(raw):
+            p = re.match(r"\s*\(([^()]*)\)", raw[m.end():])
+            head = p.group(1).split(",")[0].strip(" ?!.-") if p else ""
+            want = transliterate(m.group(0).strip(" .,!?")).strip(" ?!.")
+            if head and _same_sound(head, want):
+                assert not re.search(r"aa|ii|uu|ee|oo", head) and _fold(head) == head or head.lower() in want.lower(), (l["id"], head, want)
+        for st in l["steps"]:
+            assert not has_kannada(roman_view(st["tutor_en"])) and not has_kannada(roman_view(st["hint_en"])), (l["id"], st["id"])
+    t = LessonSession(LS[0], fake([])).opening().to_json()
+    assert t["english_help_roman"] and not has_kannada(t["english_help_roman"]), t["english_help_roman"]
+    page = open("index.html", encoding="utf-8").read()
+    assert 'let pickedScript = "roman";' in page and 'recall(prefKey("script")) || "roman"' in page
+    assert "function helpText(p)" in page and "helpText(p) || p.romanized" in page
+romanisation_style(); print("romanisation style OK")
+
+
+def schema_v2():
+    from progress import lesson_summary
+    from flow import TRACKS
+    by = {l["id"]: l for l in LS_ALL}
+    assert {track_of(l) for l in LS_ALL} >= {"placement", "basics", "classroom", "family", "shopping", "travel", "religious"}
+    drafts = [l for l in LS_ALL if l.get("reviewed") is False]
+    assert {l["id"] for l in drafts} >= {"classroom_l1_help", "classroom_l1_permission", "classroom_l2_instructions",
+                                          "classroom_l2_classmate", "family_l1_morning", "family_l1_guests",
+                                          "family_l2_kitchen", "family_l2_phone", "placement_check"}
+    for l in LS_ALL:
+        assert l.get("level") in (1, 2, 3) and track_of(l) in TRACKS, l["id"]
+        for r in l.get("requires", []):
+            assert r in by or r in TRACKS, (l["id"], r)
+        for st in l["steps"]:
+            for k in ("id", "tutor_kn", "tutor_en", "goal_en", "hint_kn", "hint_en"):
+                assert st.get(k), (l["id"], st.get("id"), k)
+            for v in st.get("variants", []):
+                assert v["tutor_kn"] and v["expected_kn"] and v["hint_kn"] and v["hint_en"], (l["id"], st["id"])
+                assert kannada_only(v["tutor_kn"]) == v["tutor_kn"], v["tutor_kn"]
+    s = lesson_summary(by["classroom_l2_instructions"])
+    assert s["track"] == "classroom" and s["level"] == 2 and s["reviewed"] is False and s["track_label"] == "Classroom"
+    assert not has_kannada(s["summary_roman"]) and s["title_roman"]
+schema_v2(); print("schema v2 OK")
+
+
+async def phrase_bank_variants():
+    from flow import pick_variants
+    L = next(l for l in LS_ALL if l["id"] == "classroom_l2_instructions")
+    seen = set()
+    for seed in range(12):
+        run = pick_variants(L, f"2026-11-30T0{seed % 10}:00:{seed:02d}")
+        st = next(x for x in run["steps"] if x["id"] == "which_page")
+        seen.add(st["tutor_kn"])
+        assert run == pick_variants(L, f"2026-11-30T0{seed % 10}:00:{seed:02d}")   # same run, same pick
+    assert len(seen) >= 2, seen
+    # A whole run plays through with the picked variants (including the mastery copies).
+    run = pick_variants(L, "seed-1")
+    s = LessonSession(run, fake([J("advance")] * 40))
+    s.opening()
+    while not s.done:
+        st = s.step
+        await s.handle_student(st["expected_kn"][0], "kn")
+    assert all(r == "first_try" for r in s.results.values()), s.results
+asyncio.run(phrase_bank_variants()); print("phrase bank variants OK")
+
+
+async def assessor_tags():
+    L = next(l for l in LS_ALL if l["id"] == "lesson_01b_family")
+    s = _at(L, "father_near", fake([J("retry")] * 5))
+    await s.handle_student("ಇವರು ನನ್ನ ಅಣ್ಣ", "kn")          # brother for father: a wrong key word
+    await s.handle_student("ಏನೋ ಗೊತ್ತಿಲ್ಲಪ್ಪ ನನಗೆ", "kn")    # something else entirely
+    tags = [e["tag"] for e in s.errors]
+    assert tags and tags[0] in ("wrong_word", "close", "off_target") and all(t in ERROR_TAGS for t in tags), s.errors
+    assert all(e["step"] == "father_near" and e["expected"] for e in s.errors)
+    snap = s.snapshot(); n = len(s.errors)
+    await s.handle_student("ಬೇರೆ", "kn"); s.restore(snap)
+    assert len(s.errors) == n                                 # "Redo my answer" takes the tag back too
+    # A classroom answer that contains a "help" word is graded as an answer, not taken as a question.
+    C = next(l for l in LS_ALL if l["id"] == "classroom_l1_help")
+    s = _at(C, "not_understood", fake([]))
+    t = await s.handle_student("ನನಗೆ ಅರ್ಥ ಆಗ್ಲಿಲ್ಲ", "kn")
+    assert t.passed and s.results.get("not_understood") == "first_try", (t.action, t.en)
+asyncio.run(assessor_tags()); print("assessor tags OK")
+
+
+async def planner_review_placement():
+    from datetime import datetime, timedelta, timezone
+    from flow import with_review
+    from planner import next_unit, review_items, update_review
+    P = LS_ALL[0]
+    basics = [l for l in LS_ALL if track_of(l) == "basics"]
+    first_scn = next(l for l in LS_ALL if track_of(l) not in ("placement", "basics"))
+    with tempfile.TemporaryDirectory() as d:
+        store = ProgressStore(d, LS_ALL)
+        assert store.next_lesson("Mia") == basics[0]["id"]                 # never the placement check itself
+        # Placement check: all right first time -> basics skipped.
+        store.start("Mia", P["id"])
+        s = LessonSession(P, fake([]))
+        s.opening()
+        while not s.done:
+            await s.handle_student(s.step["expected_kn"][0], "kn")
+            store.update("Mia", P["id"], s)
+        pl = store.learner("Mia")["placement"]
+        assert pl["skip_basics"] and pl["right"] == pl["total"] == 8, pl
+        assert store.next_lesson("Mia") == first_scn["id"], store.next_lesson("Mia")
+        # A learner who misses most of it starts with the basics.
+        store.start("Ola", P["id"])
+        s = LessonSession(P, fake([J("retry")] * 20))
+        s.opening()
+        while not s.done:
+            await s.handle_student("ಗೊತ್ತಿಲ್ಲ", "kn")
+            store.update("Ola", P["id"], s)
+        assert not store.learner("Ola")["placement"]["skip_basics"] and store.next_lesson("Ola") == basics[0]["id"]
+        # Finish lesson 1 needing help on one step: that step comes back as a review in the next lesson.
+        L1 = basics[0]
+        store.start("Mia", L1["id"])
+        s = LessonSession(L1, fake([J("retry")] * 10 + [J("advance")] * 40))
+        s.opening()
+        missed = None
+        while not s.done:
+            st = s.step
+            if st.get("phase") == "roleplay" and missed is None and st.get("match") != "llm" and st["id"] != "goodbye":
+                missed = st["id"]
+                for _ in range(st.get("max_attempts", 3)):
+                    await s.handle_student("ಏನೋ ಬೇರೆ ಮಾತು", "kn")
+            else:
+                await s.handle_student(st["expected_kn"][0] if st.get("expected_kn") else "ಸರಿ", "kn")
+            store.update("Mia", L1["id"], s)
+        card = store.cards("Mia")[L1["id"]]
+        assert card["status"] == "completed" and card["errors"], card
+        assert store.learner("Mia")["error_counts"], store.learner("Mia")
+        items = review_items(LS_ALL, store.cards("Mia"), store.learner("Mia"), exclude=first_scn["id"])
+        assert items and items[0][0] == L1["id"] and items[0][1]["id"] == missed, items
+        nxt = first_scn
+        store.start("Mia", nxt["id"])
+        store.set_review_items("Mia", nxt["id"], [f"{lid}:{st['id']}" for lid, st in items])
+        run = with_review(nxt, items)
+        assert [x["phase"] for x in run["steps"]][-1] == "close" and run["steps"][-2]["phase"] == "review"
+        assert store.cards("Mia")[nxt["id"]]["total"] == len(run["steps"])
+        s = LessonSession(run, fake([J("advance")] * 60))
+        s.opening()
+        while not s.done:
+            st = s.step
+            await s.handle_student(st["expected_kn"][0] if st.get("expected_kn") else "ಸರಿ", "kn")
+            store.update("Mia", nxt["id"], s)
+        rv = store.learner("Mia")["reviews"][f"{L1['id']}:{missed}"]
+        assert rv["box"] == 1 and rv["last_result"] == "first_try", rv
+        # Reviewed right first time -> not due again for a day.
+        assert not review_items(LS_ALL, store.cards("Mia"), store.learner("Mia"), exclude="x")
+        later = datetime.now(timezone.utc) + timedelta(days=2)
+        assert review_items(LS_ALL, store.cards("Mia"), store.learner("Mia"), exclude="x", now=later)
+        boxes = {}
+        update_review(boxes, "a:b", "first_try"); update_review(boxes, "a:b", "first_try")
+        assert boxes["a:b"]["box"] == 2
+        update_review(boxes, "a:b", "shown"); assert boxes["a:b"]["box"] == 1
+        # Reset all also forgets the placement result and the reviews.
+        store.reset_all("Mia")
+        assert store.learner("Mia") == {"placement": None, "reviews": {}, "error_counts": {}}
+asyncio.run(planner_review_placement()); print("planner, review and placement OK")
+
+
+def session_logs():
+    from session_log import SessionLog
+    with tempfile.TemporaryDirectory() as d:
+        log = SessionLog(d, "mia", "family_l1_morning")
+        log.start(user="Mia", step=0)
+        name = log.audio(b"RIFF....WAVE", "kn")
+        log.turn(student="ಹೂಂ ಬೇಕು", lang="kn", typed=False, audio=name, step={"id": "coffee", "phase": "roleplay"},
+                 turn_json={"teacher_kannada": "ಚೆನ್ನಾಗಿದೆ!", "english_help": "Well done!", "action": "advance",
+                            "passed": True, "score": 1.0}, errors=[])
+        log.end(step=1, done=False)
+        lines = [json.loads(x) for x in open(log.path, encoding="utf-8")]
+        assert [x["event"] for x in lines] == ["start", "turn", "end"] and lines[1]["audio"] == name
+        assert os.path.exists(os.path.join(log.dir, name))
+        off = SessionLog(d, "bo", "x", enabled=False); off.start(); assert not os.path.exists(off.path)
+    app = open("app.py", encoding="utf-8").read()
+    for needed in ("log.audio, msg[\"bytes\"]", "log.turn(", "lesson_for_run(user, lesson, card)", "LELA_LOG_SESSIONS"):
+        assert needed in app, needed
+session_logs(); print("session logs OK")

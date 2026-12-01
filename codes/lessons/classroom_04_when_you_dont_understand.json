@@ -1,0 +1,131 @@
+{
+  "id": "classroom_l1_help",
+  "title": "In class: when you don't understand",
+  "track": "classroom",
+  "level": 1,
+  "register": "colloquial",
+  "reviewed": false,
+  "requires": [],
+  "functions": [
+    "greet a teacher",
+    "answer the register",
+    "say you did not understand",
+    "ask to repeat or slow down"
+  ],
+  "summary_en": "Greet the teacher, answer the register, and say that you didn't understand, ask her to repeat or slow down.",
+  "steps": [
+    {
+      "id": "greet_teacher",
+      "tutor_kn": "ನಾನು ನಿಮ್ಮ ಕನ್ನಡ ಮೇಡಂ. ಕ್ಲಾಸಿಗೆ ಬಂದಾಗ ನನಗೆ ನಮಸ್ಕಾರ ಹೇಳಿ.",
+      "tutor_en": "I am your Kannada teacher. When you come to class, greet me.",
+      "goal_en": "The student greets the teacher: ನಮಸ್ಕಾರ ಮೇಡಂ.",
+      "expected_kn": [
+        "ನಮಸ್ಕಾರ ಮೇಡಂ",
+        "ನಮಸ್ಕಾರ ಮೇಡಮ್",
+        "ನಮಸ್ಕಾರ"
+      ],
+      "match": "contains",
+      "hint_kn": "ನಮಸ್ಕಾರ ಮೇಡಂ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ನಮಸ್ಕಾರ ಮೇಡಂ (namaskāra mēḍam), 'hello, madam'. Say ಸರ್ (sar) for a man teacher.",
+      "repeat_en": "hello, madam",
+      "max_attempts": 3
+    },
+    {
+      "id": "register",
+      "tutor_kn": "ಹಾಜರಿ ತಗೋತೀನಿ. ಅನು?",
+      "tutor_en": "I am taking the register. Anu? Answer as Anu.",
+      "goal_en": "The student answers the register: ಹಾಜರ್ ಮೇಡಂ or ಪ್ರೆಸೆಂಟ್ ಮೇಡಂ.",
+      "expected_kn": [
+        "ಹಾಜರ್",
+        "ಪ್ರೆಸೆಂಟ್",
+        "ಪ್ರೆಸೆಂಟ್ ಮೇಡಂ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಹಾಜರ್ ಮೇಡಂ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಹಾಜರ್ ಮೇಡಂ (hājar mēḍam), 'present, madam'. ಪ್ರೆಸೆಂಟ್ ಮೇಡಂ (preseṇṭ mēḍam) is just as common.",
+      "repeat_en": "present, madam",
+      "max_attempts": 3
+    },
+    {
+      "id": "not_understood",
+      "tutor_kn": "ಇವತ್ತು ನಾವು ಕ್ರಿಯಾಪದಗಳ ಬಗ್ಗೆ ಕಲಿಯೋಣ. ನಿಮಗೆ ಅರ್ಥ ಆಯ್ತಾ?",
+      "tutor_en": "Today let us learn about verbs. Did you understand? Say that you did not.",
+      "goal_en": "The student says they did not understand: ನನಗೆ ಅರ್ಥ ಆಗ್ಲಿಲ್ಲ.",
+      "expected_kn": [
+        "ಅರ್ಥ ಆಗ್ಲಿಲ್ಲ",
+        "ಅರ್ಥ ಆಗಲಿಲ್ಲ",
+        "ಅರ್ಥವಾಗಲಿಲ್ಲ"
+      ],
+      "match": "contains",
+      "hint_kn": "ನನಗೆ ಅರ್ಥ ಆಗ್ಲಿಲ್ಲ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ನನಗೆ ಅರ್ಥ ಆಗ್ಲಿಲ್ಲ (nanage artha āglilla), 'I didn't understand'. ಆಗ್ಲಿಲ್ಲ (āglilla) is the spoken form of ಆಗಲಿಲ್ಲ (āgalilla).",
+      "repeat_en": "I didn't understand",
+      "max_attempts": 3
+    },
+    {
+      "id": "say_again",
+      "tutor_kn": "ಸರಿ. ನಾನು ಇನ್ನೊಂದು ಸಲ ಹೇಳಬೇಕಾ? ನನ್ನನ್ನು ಕೇಳಿ.",
+      "tutor_en": "Okay. Shall I say it again? Ask me to.",
+      "goal_en": "The student asks the teacher to say it once more: ಇನ್ನೊಂದ್ಸಲ ಹೇಳ್ತೀರಾ?",
+      "expected_kn": [
+        "ಇನ್ನೊಂದ್ಸಲ ಹೇಳ್ತೀರಾ",
+        "ಇನ್ನೊಂದು ಸಲ ಹೇಳ್ತೀರಾ",
+        "ಇನ್ನೊಂದು ಸಲ ಹೇಳಿ",
+        "ಇನ್ನೊಂದ್ಸಲ ಹೇಳಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಇನ್ನೊಂದ್ಸಲ ಹೇಳ್ತೀರಾ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಇನ್ನೊಂದ್ಸಲ ಹೇಳ್ತೀರಾ (innondsala hēḷtīrā), 'could you say it once more?'. ಹೇಳ್ತೀರಾ? (hēḷtīrā?) is a polite 'will you say?'.",
+      "repeat_en": "could you say it once more?",
+      "max_attempts": 3
+    },
+    {
+      "id": "slowly",
+      "tutor_kn": "ಕ್ರಿಯಾಪದ ಅಂದರೆ ಕೆಲಸ ತೋರಿಸುವ ಪದ. ತುಂಬಾ ವೇಗವಾಗಿ ಹೇಳಿದೆನಾ? ನಿಧಾನವಾಗಿ ಹೇಳಲು ಕೇಳಿ.",
+      "tutor_en": "A verb is a word that shows an action. Did I say it too fast? Ask me to say it slowly.",
+      "goal_en": "The student asks the teacher to speak a little slowly: ಸ್ವಲ್ಪ ನಿಧಾನವಾಗಿ ಹೇಳಿ.",
+      "expected_kn": [
+        "ಸ್ವಲ್ಪ ನಿಧಾನವಾಗಿ ಹೇಳಿ",
+        "ನಿಧಾನವಾಗಿ ಹೇಳಿ",
+        "ಸ್ವಲ್ಪ ನಿಧಾನ ಹೇಳಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಸ್ವಲ್ಪ ನಿಧಾನವಾಗಿ ಹೇಳಿ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಸ್ವಲ್ಪ ನಿಧಾನವಾಗಿ ಹೇಳಿ (svalpa nidhānavāgi hēḷi), 'please say it a little slowly'. ಸ್ವಲ್ಪ (svalpa) means 'a little'.",
+      "repeat_en": "please say it a little slowly",
+      "max_attempts": 3
+    },
+    {
+      "id": "understood",
+      "tutor_kn": "ಕ್ರಿಯಾಪದ ಅಂದರೆ ಕೆಲಸ ತೋರಿಸುವ ಪದ. ಈಗ ಅರ್ಥ ಆಯ್ತಾ?",
+      "tutor_en": "A verb is a word that shows an action. Do you understand now?",
+      "goal_en": "The student says yes, they understand now: ಹೂಂ, ಈಗ ಅರ್ಥ ಆಯ್ತು.",
+      "expected_kn": [
+        "ಅರ್ಥ ಆಯ್ತು",
+        "ಅರ್ಥವಾಯಿತು",
+        "ಅರ್ಥ ಆಯಿತು"
+      ],
+      "match": "contains",
+      "hint_kn": "ಹೂಂ, ಈಗ ಅರ್ಥ ಆಯ್ತು ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಹೂಂ, ಈಗ ಅರ್ಥ ಆಯ್ತು (hūm, īga artha āytu), 'yes, now I understand'. ಹೂಂ (hūm) is the everyday 'yes'.",
+      "repeat_en": "yes, now I understand",
+      "max_attempts": 3
+    },
+    {
+      "id": "goodbye",
+      "tutor_kn": "ಇವತ್ತಿನ ಕ್ಲಾಸ್ ಮುಗೀತು. ನಾಳೆ ಸಿಗೋಣ!",
+      "tutor_en": "Today's class is over. See you tomorrow! Thank the teacher.",
+      "goal_en": "The student says goodbye: ಧನ್ಯವಾದಗಳು ಮೇಡಂ.",
+      "expected_kn": [
+        "ಧನ್ಯವಾದಗಳು ಮೇಡಂ",
+        "ಧನ್ಯವಾದಗಳು",
+        "ಥ್ಯಾಂಕ್ಸ್ ಮೇಡಂ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಧನ್ಯವಾದಗಳು ಮೇಡಂ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಧನ್ಯವಾದಗಳು ಮೇಡಂ (dhanyavādagaḷu mēḍam), 'thank you, madam'.",
+      "repeat_en": "thank you, madam",
+      "max_attempts": 3
+    }
+  ]
+}

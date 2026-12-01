@@ -1,0 +1,139 @@
+{
+  "id": "classroom_l2_classmate",
+  "title": "After class: notes and plans with a classmate",
+  "track": "classroom",
+  "level": 2,
+  "register": "colloquial",
+  "reviewed": false,
+  "requires": [
+    "classroom_l1_permission"
+  ],
+  "functions": [
+    "ask a friend for something",
+    "say when you will do something",
+    "make a plan"
+  ],
+  "summary_en": "Talk to a classmate: ask for yesterday's notes, say when you will return them, and plan to study together. Your friend's answers change each time.",
+  "steps": [
+    {
+      "id": "ask_notes",
+      "tutor_kn": "ಹಾಯ್! ನಿನ್ನೆ ನೀನು ಕ್ಲಾಸಿಗೆ ಬಂದಿರಲಿಲ್ಲ ಅಲ್ವಾ?",
+      "tutor_en": "Hi! You didn't come to class yesterday, right? Ask your friend for yesterday's notes.",
+      "goal_en": "The student asks for the notes: ನಿನ್ನೆ ನೋಟ್ಸ್ ಕೊಡ್ತೀಯಾ?",
+      "expected_kn": [
+        "ನೋಟ್ಸ್ ಕೊಡ್ತೀಯಾ",
+        "ನೋಟ್ಸ್ ಕೊಡ್ತೀಯ",
+        "ನೋಟ್ಸ್ ಕೊಡು"
+      ],
+      "match": "contains",
+      "hint_kn": "ನಿನ್ನೆ ನೋಟ್ಸ್ ಕೊಡ್ತೀಯಾ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ನಿನ್ನೆ ನೋಟ್ಸ್ ಕೊಡ್ತೀಯಾ (ninne nōṭs koḍtīyā), 'will you give me yesterday's notes?'.",
+      "repeat_en": "will you give me yesterday's notes?",
+      "max_attempts": 3
+    },
+    {
+      "id": "return_when",
+      "tutor_kn": "ಹೂಂ, ತಗೋ. ಯಾವಾಗ ವಾಪಸ್ ಕೊಡ್ತೀಯಾ?",
+      "tutor_en": "Sure, take them. When will you give them back? Say tomorrow.",
+      "goal_en": "The student says they will return them tomorrow: ನಾಳೆ ಕೊಡ್ತೀನಿ.",
+      "expected_kn": [
+        "ನಾಳೆ ಕೊಡ್ತೀನಿ",
+        "ನಾಳೆ ವಾಪಸ್ ಕೊಡ್ತೀನಿ",
+        "ನಾಳೆ ಕೊಡುತ್ತೇನೆ"
+      ],
+      "match": "contains",
+      "hint_kn": "ನಾಳೆ ವಾಪಸ್ ಕೊಡ್ತೀನಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ನಾಳೆ ವಾಪಸ್ ಕೊಡ್ತೀನಿ (nāḷe vāpas koḍtīni), 'I will give them back tomorrow'. ವಾಪಸ್ (vāpas) means 'back'.",
+      "repeat_en": "I will give them back tomorrow",
+      "max_attempts": 3,
+      "variants": [
+        {
+          "tutor_kn": "ಹೂಂ, ತಗೋ. ಆದರೆ ನನಗೆ ಸಂಜೆ ಬೇಕು. ಯಾವಾಗ ವಾಪಸ್ ಕೊಡ್ತೀಯಾ?",
+          "tutor_en": "Sure, take them. But I need them in the evening. When will you give them back? Say this evening.",
+          "goal_en": "The student says they will return them this evening: ಸಂಜೆ ಕೊಡ್ತೀನಿ.",
+          "expected_kn": [
+            "ಸಂಜೆ ಕೊಡ್ತೀನಿ",
+            "ಸಂಜೆ ವಾಪಸ್ ಕೊಡ್ತೀನಿ",
+            "ಇವತ್ತು ಸಂಜೆ ಕೊಡ್ತೀನಿ"
+          ],
+          "hint_kn": "ಸಂಜೆ ವಾಪಸ್ ಕೊಡ್ತೀನಿ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಸಂಜೆ ವಾಪಸ್ ಕೊಡ್ತೀನಿ (sanje vāpas koḍtīni), 'I will give them back in the evening'. ಸಂಜೆ (sanje) means 'evening'."
+        }
+      ]
+    },
+    {
+      "id": "study_together",
+      "tutor_kn": "ಸರಿ. ಪರೀಕ್ಷೆಗೆ ನೀನು ಹೇಗೆ ಓದ್ತಿದ್ದೀಯಾ?",
+      "tutor_en": "Okay. How are you studying for the test? Suggest that you study together.",
+      "goal_en": "The student suggests studying together: ಒಟ್ಟಿಗೆ ಓದೋಣವಾ?",
+      "expected_kn": [
+        "ಒಟ್ಟಿಗೆ ಓದೋಣವಾ",
+        "ಒಟ್ಟಿಗೆ ಓದೋಣ",
+        "ಜೊತೆಗೆ ಓದೋಣ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಒಟ್ಟಿಗೆ ಓದೋಣವಾ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಒಟ್ಟಿಗೆ ಓದೋಣವಾ (oṭṭige ōdōṇavā), 'shall we study together?'. -ಓಣ (-ōṇa) is 'let us'; -ಓಣವಾ? (-ōṇavā?) is 'shall we?'.",
+      "repeat_en": "shall we study together?",
+      "max_attempts": 3
+    },
+    {
+      "id": "where_meet",
+      "tutor_kn": "ಒಳ್ಳೇ ಐಡಿಯಾ! ಎಲ್ಲಿ ಸೇರೋಣ? ಲೈಬ್ರರಿಯಲ್ಲಾ?",
+      "tutor_en": "Good idea! Where shall we meet? In the library? Say yes, in the library.",
+      "goal_en": "The student agrees: ಹೂಂ, ಲೈಬ್ರರಿಯಲ್ಲಿ ಸೇರೋಣ.",
+      "expected_kn": [
+        "ಲೈಬ್ರರಿಯಲ್ಲಿ ಸೇರೋಣ",
+        "ಲೈಬ್ರರಿಯಲ್ಲಿ",
+        "ಲೈಬ್ರರಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಹೂಂ, ಲೈಬ್ರರಿಯಲ್ಲಿ ಸೇರೋಣ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಹೂಂ, ಲೈಬ್ರರಿಯಲ್ಲಿ ಸೇರೋಣ (hūm, laibrariyalli sērōṇa), 'yes, let's meet in the library'.",
+      "repeat_en": "yes, let's meet in the library",
+      "max_attempts": 3,
+      "variants": [
+        {
+          "tutor_kn": "ಒಳ್ಳೇ ಐಡಿಯಾ! ಎಲ್ಲಿ ಸೇರೋಣ? ಕ್ಯಾಂಟೀನಲ್ಲಾ?",
+          "tutor_en": "Good idea! Where shall we meet? In the canteen? Say yes, in the canteen.",
+          "goal_en": "The student agrees: ಹೂಂ, ಕ್ಯಾಂಟೀನಲ್ಲಿ ಸೇರೋಣ.",
+          "expected_kn": [
+            "ಕ್ಯಾಂಟೀನಲ್ಲಿ ಸೇರೋಣ",
+            "ಕ್ಯಾಂಟೀನಲ್ಲಿ",
+            "ಕ್ಯಾಂಟೀನ್"
+          ],
+          "hint_kn": "ಹೂಂ, ಕ್ಯಾಂಟೀನಲ್ಲಿ ಸೇರೋಣ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಹೂಂ, ಕ್ಯಾಂಟೀನಲ್ಲಿ ಸೇರೋಣ (hūm, kyāṇṭīnalli sērōṇa), 'yes, let's meet in the canteen'."
+        },
+        {
+          "tutor_kn": "ಒಳ್ಳೇ ಐಡಿಯಾ! ಎಲ್ಲಿ ಸೇರೋಣ? ನಮ್ಮ ಮನೇಲಾ?",
+          "tutor_en": "Good idea! Where shall we meet? At my house? Say yes, at your house.",
+          "goal_en": "The student agrees: ಹೂಂ, ನಿಮ್ಮ ಮನೇಲಿ ಸೇರೋಣ.",
+          "expected_kn": [
+            "ನಿಮ್ಮ ಮನೇಲಿ ಸೇರೋಣ",
+            "ನಿನ್ನ ಮನೇಲಿ",
+            "ಮನೇಲಿ ಸೇರೋಣ"
+          ],
+          "hint_kn": "ಹೂಂ, ನಿಮ್ಮ ಮನೇಲಿ ಸೇರೋಣ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಹೂಂ, ನಿಮ್ಮ ಮನೇಲಿ ಸೇರೋಣ (hūm, nimma manēli sērōṇa), 'yes, let's meet at your house'. ಮನೇಲಿ (manēli) is the spoken form of ಮನೆಯಲ್ಲಿ (maneyalli), 'at home'."
+        }
+      ]
+    },
+    {
+      "id": "goodbye",
+      "tutor_kn": "ಸರಿ, ನಾಳೆ ಸಿಗೋಣ!",
+      "tutor_en": "Okay, see you tomorrow! Say see you, bye.",
+      "goal_en": "The student says goodbye: ಸರಿ, ನಾಳೆ ಸಿಗೋಣ, ಬೈ.",
+      "expected_kn": [
+        "ಸಿಗೋಣ",
+        "ಬೈ",
+        "ನಾಳೆ ಸಿಗೋಣ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಸರಿ, ನಾಳೆ ಸಿಗೋಣ, ಬೈ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಸರಿ, ನಾಳೆ ಸಿಗೋಣ, ಬೈ (sari, nāḷe sigōṇa, bai), 'okay, see you tomorrow, bye'.",
+      "repeat_en": "okay, see you tomorrow, bye",
+      "max_attempts": 3
+    }
+  ]
+}

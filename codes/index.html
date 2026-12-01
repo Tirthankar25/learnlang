@@ -105,7 +105,8 @@
     .hero .hint { font-size: 0.82rem; color: var(--faint); }
     .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; }
     .lesson-list { display: flex; flex-direction: column; gap: 10px; }
-    .lesson-group { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); overflow: hidden; }
+    .lesson-group { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); overflow: hidden;
+                    flex-shrink: 0; }   /* in the scrolling list a group must keep its full height, never be squashed */
     .lesson-group > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
     .lesson-group > summary::-webkit-details-marker { display: none; }
     .lesson-group > summary::before { content: "▸"; color: var(--muted); transition: transform 0.15s; }
@@ -124,6 +125,10 @@
     .tag { font-size: 0.72rem; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
     .tag.in_progress { background: var(--amber-soft); color: var(--amber); }
     .tag.completed { background: var(--emerald-soft); color: var(--emerald); }
+    .tag.level { background: transparent; border: 1px solid var(--border); }
+    .tag.draft { background: #fff4e5; color: #b45309; }
+    .group-note { font-size: 0.8rem; color: var(--muted); padding: 0 6px 4px; }
+    .log-note { font-size: 0.75rem; color: var(--faint); }
 
     /* ---------- lesson: zone A, the syllabus spine */
     #whoView, #homeView { width: 100%; max-width: 760px; margin-left: auto; margin-right: auto; }
@@ -226,6 +231,8 @@
     .phrase-item .k { font-family: var(--font-kn); color: #c9d1d9; font-size: 0.95rem; grid-column: 1; }
     .phrase-item .e { color: var(--muted); font-size: 0.85rem; grid-column: 1; }
     .phrase-item .chip { grid-column: 2; grid-row: 1 / span 3; }
+    .phrase-item { transition: background 0.2s, border-color 0.2s, box-shadow 0.2s; }
+    .phrase-item.speaking { border-color: var(--accent, #58a6ff); box-shadow: 0 0 0 2px var(--accent, #58a6ff); background: rgba(88, 166, 255, 0.12); }
 
     .check { position: absolute; top: -14px; right: -6px; width: 40px; height: 40px; border-radius: 50%; background: var(--emerald);
              color: #04140e; display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; box-shadow: 0 6px 20px rgba(16,185,129,0.45);
@@ -281,6 +288,9 @@
     .seg-toggle button.on { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--border-strong); }
     .seg-toggle .kn { line-height: 1; }
     .text-row { display: flex; gap: 8px; width: 100%; }
+    .redo-row { display: flex; justify-content: center; margin-top: -4px; }
+    .redo-row .btn { display: inline-flex; align-items: center; gap: 6px; }
+    .redo-row kbd { font: 600 0.72rem/1 inherit; padding: 2px 6px; border-radius: 5px; border: 1px solid var(--border-strong); color: var(--muted); }
     .done-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
     .done-row .chosen { box-shadow: 0 0 0 3px var(--amber); }
 
@@ -382,6 +392,53 @@
       .chat-panel .feed { flex: 1; max-height: none; min-height: 0; }
     }
 
+    /* ---------- home (start screen): left group (clock, pick up, reset all, Stop) | divider | all lessons */
+    .home { display: flex; flex-direction: column; gap: 16px; }
+    .home-left { display: flex; flex-direction: column; gap: 14px; }
+    .home-right { display: flex; flex-direction: column; gap: 10px; }
+    .home-left { gap: 12px; }
+    .home .watch-card { padding: 10px 14px; }
+    .home .watch { width: 88px; height: 88px; }
+    .home .hero { padding: 16px 18px; gap: 10px; }
+    .home .hero h2 { font-size: 1.1rem; }
+    .home .hero .btn { padding: 11px 20px; }
+    .reset-all { padding: 10px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .reset-all .btn { width: 100%; }
+    .reset-all p { font-size: 0.85rem; color: var(--muted); }
+    .reset-all .ask-row { display: flex; gap: 8px; }
+    .reset-all .ask-row .btn { width: auto; flex: 1; }
+    .btn-danger { background: linear-gradient(180deg, #f87171 0%, #dc2626 55%, #b91c1c 100%); color: #fff; border-color: #991b1b;
+                  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 2px 0 #991b1b, 0 6px 14px rgba(220,38,38,0.25); }
+    .home-stop { flex-direction: column; align-items: center; gap: 8px; padding: 8px 0 4px; }
+    .stop-note { font-size: 0.8rem; color: var(--muted); min-height: 1.2em; }
+    .lessons-count { font-size: 0.8rem; color: var(--muted); }
+    @media (min-width: 900px) {
+      #homeView.home { max-width: none; display: grid; grid-template-columns: 380px 1fr; gap: 24px; align-items: stretch;
+                       height: calc(100vh - 92px); }
+      body.in-home .topbar .clock { visibility: hidden; }   /* the round watch on the left replaces it */
+      .home-left { min-height: 0; overflow-y: auto; padding: 2px 4px 8px 2px; }
+      .home-left .hero-actions { flex-direction: column; }
+      .home-left .hero-actions .btn { width: 100%; }
+      .home-right { min-height: 0; border-left: 2px solid var(--border-strong); padding-left: 24px; }
+      .home-right .section-head { margin-top: 0; }
+      /* a plain block list (not flex), so no group can ever be squashed to fit: the list scrolls instead */
+      .home-right .lesson-list { flex: 1; min-height: 0; overflow-y: auto; display: block; padding: 2px 6px 10px 2px; }
+      .home-right .lesson-list > * + * { margin-top: 8px; }
+      /* compact rows so the open group and all the other groups fit on a laptop screen */
+      .home-right .lesson-group > summary { padding: 10px 14px; }
+      .home-right .group-body { gap: 6px; padding: 0 8px 8px; }
+      .home-right .lesson-row { padding: 8px 12px; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; }
+      .home-right .lesson-row h3 { font-size: 0.93rem; }
+      .home-right .lesson-row .meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+      .home-right .lesson-row .mini { margin-top: 5px; }
+      .home-right .row-actions { flex-direction: row; align-items: center; gap: 12px; }
+    }
+
+    .lesson-group.group-done { background: #ecfdf3; border-color: rgba(5,150,105,0.28); }
+    .lesson-group.group-partial { background: #fefce8; border-color: rgba(202,138,4,0.30); }
+    .lesson-row.row-done { background: #ecfdf3; border-color: rgba(5,150,105,0.28); }
+    .lesson-row.row-partial { background: #fefce8; border-color: rgba(202,138,4,0.30); }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
@@ -411,26 +468,51 @@
       <div class="field">
         <label>How should phrases be written?</label>
         <div class="choice-grid" id="scriptChoice">
-          <button type="button" class="choice on" data-script="both"><strong>English letters + <span class="kn">ಕನ್ನಡ</span></strong><span>Learn the script as you go</span></button>
-          <button type="button" class="choice" data-script="roman"><strong>English letters only</strong><span>Turn the script on any time</span></button>
+          <button type="button" class="choice on" data-script="roman"><strong>English letters only</strong><span>Recommended. Turn the script on any time</span></button>
+          <button type="button" class="choice" data-script="both"><strong>English letters + <span class="kn">ಕನ್ನಡ</span></strong><span>Learn the script as you go</span></button>
         </div>
       </div>
       <button class="btn btn-primary" type="submit">Start learning</button>
       <p style="font-size:0.8rem; color: var(--faint);">Each name keeps its own progress in this app.</p>
+      <p class="log-note">Your answers (voice and text) are recorded to help improve AuTut.</p>
     </form>
   </section>
 
   <!-- 2. Home: resume hero + all lessons -->
-  <section id="homeView" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
-    <div class="card hero" id="hero"></div>
-    <div class="section-head"><span class="eyebrow">All lessons</span></div>
-    <div id="lessonList" class="lesson-list"><p class="pos">Loading lessons…</p></div>
+  <section id="homeView" class="home hidden">
+    <div class="home-left" id="homeLeft">
+      <!-- the round watch (below, in the lesson panel) is moved here while this screen shows -->
+      <div class="card hero" id="hero"></div>
+      <!-- Conversation mode: free spoken Kannada with AuTutA on a scenario (conversation.html / conversation.py) -->
+      <a class="card btn btn-primary" id="talkLink" href="/conversation" style="display:block; text-align:center; text-decoration:none; padding:14px 16px;">Talk with AuTutA: free conversation on a scenario</a>
+      <div class="card reset-all" id="resetAllBox">
+        <button type="button" class="btn btn-ghost btn-sm" id="resetAllBtn">Reset all scores and start from Classroom 1</button>
+        <div class="hidden" id="resetAllAsk">
+          <p>This wipes progress and scores for every lesson for <strong id="resetAllName"></strong>, then starts <span id="resetAllFirst">Classroom 1</span>. It can't be undone.</p>
+          <div class="ask-row">
+            <button type="button" class="btn btn-danger btn-sm" id="resetAllYes">Yes, reset everything</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="resetAllNo">Cancel</button>
+          </div>
+        </div>
+      </div>
+      <div class="pause-box home-stop">
+        <button class="pause-btn" id="homeStopBtn" type="button" aria-label="Stop all speech and sound">
+          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+          <span>Stop</span>
+        </button>
+        <div class="stop-note" id="stopNote" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="home-right">
+      <div class="section-head"><span class="eyebrow">All lessons</span><span class="lessons-count" id="lessonsCount"></span></div>
+      <div id="lessonList" class="lesson-list"><p class="pos">Loading lessons…</p></div>
+    </div>
   </section>
 
   <!-- 3. The lesson: spine (A), stage (B), dock (C) -->
   <section id="lessonView" class="lesson hidden">
     <aside class="panel">
-    <div class="card watch-card" aria-label="Clock">
+    <div class="card watch-card" id="watchCard" aria-label="Clock">
       <svg class="watch" id="watch" viewBox="0 0 100 100" role="img" aria-labelledby="watchText">
         <title id="watchText">Clock</title>
         <circle cx="50" cy="50" r="47" class="watch-rim"/>
@@ -463,6 +545,12 @@
     <footer class="card dock" id="dock">
       <div class="heard" id="heard" aria-live="polite"></div>
       <div class="dock-hint" id="dockHint"></div>
+      <div class="redo-row hidden" id="redoRow">
+        <button class="btn btn-ghost btn-sm" id="redoBtn" type="button" title="Ended your answer by mistake? Take it back and answer again (R key)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+          Redo my answer <kbd>R</kbd>
+        </button>
+      </div>
       <div class="dock-row" id="voiceRow">
         <div class="side-btn">
           <button class="icon-btn" id="replayBtn" type="button" aria-label="Replay AuTut" disabled>
@@ -479,7 +567,7 @@
         </div>
       </div>
       <div class="seg-toggle" id="langToggle" role="group" aria-label="What are you saying?">
-        <button type="button" class="on" data-lang="kn">Answer in <span class="kn">ಕನ್ನಡ</span></button>
+        <button type="button" class="on" data-lang="kn">Answer in Kannada</button>
         <button type="button" data-lang="en">Ask in English</button>
       </div>
       <form id="textRow" class="text-row hidden">
@@ -539,8 +627,10 @@
 <script>
   const $ = (id) => document.getElementById(id);
   const PHASES = ["concept", "repeat", "roleplay", "mastery"];
-  const PHASE_NAME = { concept: "Intro", repeat: "Repeat after me", roleplay: "Roleplay", mastery: "Mastery check", close: "Wrap-up", end: "Complete" };
-  const UNIT = { repeat: "Phrase", roleplay: "Exchange", mastery: "Question" };
+  const PHASE_NAME = { concept: "Intro", repeat: "Repeat after me", roleplay: "Roleplay", mastery: "Mastery check", review: "Quick review", close: "Wrap-up", end: "Complete" };
+  const UNIT = { repeat: "Phrase", roleplay: "Exchange", mastery: "Question", review: "Review" };
+  // Review steps (from earlier lessons) come after the mastery check and fill its segment.
+  function segPhase(ph) { return ph === "review" ? "mastery" : ph; }
   const DETOUR = new Set(["answer", "explain", "practice"]);
 
   // ---- state
@@ -554,12 +644,19 @@
   let currentSrc = null;
   const SLOW_RATE = 0.85;           // the "Slow" replay speed
   let lastTurnAudio = [];          // decoded clips of AuTut's last turn, for Replay / Slow
+  let nextMark = null;             // key phrase (card index) the next clip says, from a "mark" message
   const phraseAudio = new Map();   // Kannada phrase -> AudioBuffer (from /tts_test), for the card's chips
   let learner = "", lessons = [], progress = {}, suggested = null, current = null;
+  let tracks = [], placement = null;
   let lessonDone = false, lastCard = null, position = null;
-  let lang = "kn", mode = "voice", script = "both";
+  let lang = "kn", mode = "voice", script = "roman";   // English letters only, unless the learner turns the script on
   let orbState = "idle";
   let heardThisTurn = false;       // the learner's words are already in the conversation for this turn
+  // "Redo my answer": take back an answer ended by mistake (spacebar let go too soon, a stray click).
+  let answerPending = false;       // an answer was sent and AuTut's reply to it hasn't come yet
+  let canRedo = false;             // AuTut's last reply answered something that can be taken back
+  let discarding = false;          // taken back: drop the old reply until the server says "redo"
+  let answerFeedMark = -1;         // where the taken-back answer starts in the conversation
 
   // ---- small helpers
   function store(key, value) { try { value == null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch (e) {} }
@@ -568,6 +665,10 @@
   function show(view) {
     for (const v of ["whoView", "homeView", "lessonView"]) $(v).classList.toggle("hidden", v !== view);
     document.body.classList.toggle("in-lesson", view === "lessonView");  // the round watch replaces the top clock
+    document.body.classList.toggle("in-home", view === "homeView");
+    // One round watch: at the top of the home screen's left column, or of the lesson's left panel.
+    if (view === "homeView") $("homeLeft").prepend($("watchCard"));
+    else if (view === "lessonView") document.querySelector("#lessonView .panel").prepend($("watchCard"));
   }
   function banner(text) { $("banner").textContent = text || ""; $("banner").classList.toggle("hidden", !text); }
   function ago(iso) {
@@ -582,7 +683,7 @@
   function prefKey(k) { return `lela_${k}:${learner.toLowerCase()}`; }
 
   // ---- onboarding
-  let pickedScript = "both";
+  let pickedScript = "roman";
   for (const b of $("scriptChoice").children) b.onclick = () => {
     pickedScript = b.dataset.script;
     for (const x of $("scriptChoice").children) x.classList.toggle("on", x === b);
@@ -604,12 +705,13 @@
   async function loadHome() {
     show("homeView");
     $("whoChip").classList.remove("hidden"); $("whoName").textContent = learner;
-    script = recall(prefKey("script")) || "both";
+    script = recall(prefKey("script")) || "roman";
     mode = recall(prefKey("mode")) || "voice";
     try {
       const r = await fetch("/api/lessons?user=" + encodeURIComponent(learner));
       const data = await r.json();
       lessons = data.lessons; progress = data.progress || {}; suggested = data.suggested;
+      tracks = data.tracks || []; placement = data.placement || null;
       openGroups.clear();  // reopen the group you're on
     } catch (err) {
       $("lessonList").replaceChildren(el("p", "pos", "Could not load lessons: " + err.message));
@@ -621,8 +723,8 @@
   function cardOf(l) { return progress[l.id] || { status: "not_started", total: l.steps, results: {}, step: 0 }; }
   function partOf(l, card) {
     const ph = (l.step_phases || [])[card.step || 0] || "concept";
-    const i = PHASES.indexOf(ph);
-    return i >= 0 ? `Part ${i + 1} of 4, ${PHASE_NAME[ph].toLowerCase()}` : PHASE_NAME[ph] || "";
+    const i = PHASES.indexOf(segPhase(ph));
+    return i >= 0 ? `Step ${i + 1} of 4: ${PHASE_NAME[ph].toLowerCase()}` : PHASE_NAME[ph] || "";
   }
 
   // The lesson after the last one (in course order) this learner has finished; null if none finished.
@@ -643,47 +745,101 @@
   function renderHero() {
     const hero = $("hero"); hero.replaceChildren();
     if (!lessons.length) { hero.append(el("p", null, "No lessons found.")); return; }
+    const course = lessons.filter((l) => l.track !== "placement");
+    const check = lessons.find((l) => l.track === "placement");
     const resumable = lessons.map((l) => [l, cardOf(l)])
       .filter(([, c]) => c.status === "in_progress")
       .sort((a, b) => (b[1].last_played || "").localeCompare(a[1].last_played || ""));
-    const next = nextAfterCompleted(), first = lessons[0];
+    // The Planner's pick (server): the next lesson not started whose earlier units are done.
+    const sug = course.find((l) => l.id === suggested && cardOf(l).status !== "in_progress");
+    const next = sug || nextAfterCompleted(), first = course[0] || lessons[0];
+    const anyPlayed = lessons.some((l) => { const c = cardOf(l); return c.completions || stepsDone(c) > 0; });
     const acts = el("div", "hero-actions");
+    const blurb = "Short parts: intro, repeat after me, roleplay and a mastery check.";
     if (resumable.length) {
       const [l, c] = resumable[0];
       hero.append(el("span", "eyebrow", "Pick up where you left off"));
-      hero.append(el("h2", null, `Welcome back, ${learner}. You were practising ${l.title}.`));
-      hero.append(el("p", null, `Lesson ${l.num} · ${partOf(l, c)} · ${ago(c.last_played)}`));
-      acts.append(heroButton(`Continue with lesson ${l.num}`, "btn-primary", () => startLesson(l.id, false)));
+      hero.append(el("h2", null, `Welcome back, ${learner}. You were practising ${titleOf(l)}.`));
+      hero.append(el("p", null, `${l.label} · ${partOf(l, c)} · ${ago(c.last_played)}`));
+      acts.append(heroButton(`Continue with ${l.label}`, "btn-primary", () => startLesson(l.id, false)));
       if (next && next.id !== l.id)
-        acts.append(heroButton(`Start next lesson (${next.num})`, "btn-ghost", () => startLesson(next.id, false)));
-    } else if (next) {
-      hero.append(el("span", "eyebrow", "Up next"));
-      hero.append(el("h2", null, `Welcome back, ${learner}. Next up is lesson ${next.num}: ${next.title}`));
-      hero.append(el("p", null, next.summary || "Four short parts: intro, repeat after me, roleplay and a mastery check."));
-      acts.append(heroButton(`Start next lesson (${next.num})`, "btn-primary", () => startLesson(next.id, false)));
+        acts.append(heroButton(`Start ${next.label}`, "btn-ghost", () => startLesson(next.id, false)));
+    } else if (next && anyPlayed) {
+      hero.append(el("span", "eyebrow", "Up next · " + (next.track_label || "")));
+      hero.append(el("h2", null, `Welcome back, ${learner}. Next up is ${next.label}: ${titleOf(next)}`));
+      hero.append(el("p", null, summaryOf(next) || blurb));
+      acts.append(heroButton(`Start ${next.label}`, "btn-primary", () => startLesson(next.id, false)));
     } else {
+      const go = next || first;
       hero.append(el("span", "eyebrow", "Let's begin"));
-      hero.append(el("h2", null, `Hi ${learner}. Lesson ${first.num}: ${first.title}`));
-      hero.append(el("p", null, first.summary || "Four short parts: intro, repeat after me, roleplay and a mastery check."));
+      hero.append(el("h2", null, `Hi ${learner}. ${go.label}: ${titleOf(go)}`));
+      hero.append(el("p", null, summaryOf(go) || blurb));
+      acts.append(heroButton(`Start ${go.label}`, "btn-primary", () => startLesson(go.id, false)));
     }
-    const anyPlayed = lessons.some((l) => { const c = cardOf(l); return c.completions || stepsDone(c) > 0; });
-    acts.append(heroButton(anyPlayed ? "Start from beginning" : `Start lesson ${first.num}`,
-                           acts.children.length ? "btn-ghost" : "btn-primary",
-                           () => startLesson(first.id, anyPlayed)));
+    if (placement) {
+      hero.append(el("p", "pos", `Placement check: ${placement.right} of ${placement.total} right first time. ` +
+        (placement.skip_basics ? "The Basics are skipped; you start on the scenarios." : "Start with the Basics.")));
+    } else if (check && !anyPlayed) {
+      acts.append(heroButton("I already understand some Kannada: take the placement check", "btn-ghost", () => startLesson(check.id, false)));
+    }
+    if (anyPlayed) acts.append(heroButton("Start from beginning", "btn-ghost", () => startLesson(first.id, true)));
     hero.append(acts);
-    hero.append(el("p", "hint", "Or start any lesson below with its Start button."));
+    hero.append(el("p", "hint", "Or pick any lesson from All lessons."));
+    $("resetAllBtn").textContent = `Reset all scores and start from ${firstLesson().label}`;
+    $("resetAllFirst").textContent = `${firstLesson().label}`;
+    $("resetAllName").textContent = learner;
+    const nDone = lessons.filter((l) => cardOf(l).completions).length;
+    $("lessonsCount").textContent = `${nDone} of ${lessons.length} done`;
   }
 
-  // Lessons grouped by number (1, 2, 3...), each group a pull-down holding its sub-lessons (1a, 1b...).
+  // ---- home: reset every lesson for this learner, then start from the first class lesson (Classroom 1)
+  function firstLesson() { return lessons.find((l) => l.id === "lesson_01a_introduction") || lessons.find((l) => l.track !== "placement") || lessons[0]; }
+  function askResetAll(on) {
+    $("resetAllBtn").classList.toggle("hidden", on); $("resetAllAsk").classList.toggle("hidden", !on);
+    if (on) $("resetAllNo").focus();
+  }
+  $("resetAllBtn").onclick = () => askResetAll(true);
+  $("resetAllNo").onclick = () => askResetAll(false);
+  $("resetAllYes").onclick = async () => {
+    askResetAll(false);
+    try {
+      const r = await fetch(`/api/reset_all?user=${encodeURIComponent(learner)}`, { method: "POST" });
+      const data = await r.json();
+      if (!data.ok) throw new Error(data.error || "reset failed");
+      progress = data.progress || {};
+    } catch (err) { banner("Could not reset the scores: " + err.message); return; }
+    banner(""); openGroups.clear();
+    startLesson(firstLesson().id, true);
+  };
+
+  // ---- home: the red Stop button silences anything still speaking or playing
+  $("homeStopBtn").onclick = () => {
+    leaveLesson();                                   // closes any lesson connection and its queued voice
+    if (audioCtx && audioCtx.state === "running") audioCtx.suspend().catch(() => {});  // resumed on the next play
+    for (const m of document.querySelectorAll("audio, video")) { try { m.pause(); } catch (e) {} }
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    $("stopNote").textContent = "All speech and sound stopped.";
+    clearTimeout($("stopNote")._t); $("stopNote")._t = setTimeout(() => { $("stopNote").textContent = ""; }, 3000);
+  };
+
+  // Lessons grouped by track (placement check, basics, then the scenarios), each group a pull-down.
   // The group with the lesson you're on (or the next one) starts open; the open/closed state is kept.
   const openGroups = new Set();
-  function groupOf(l) { return String(l.num).replace(/[a-z]+$/i, ""); }
+  function groupOf(l) { return l.track || "basics"; }
+  function groupLabel(g) { const t = tracks.find((x) => x.id === g); return t ? t.label : g; }
   function renderList() {
     const list = $("lessonList"); list.replaceChildren();
     const groups = new Map();
-    for (const l of lessons) { const g = groupOf(l); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(l); }
+    // The placement check is for a new learner: once any lesson has been started (and the check was
+    // never taken), it is no longer listed. The hero offers it only before the first lesson, too.
+    const begun = lessons.some((l) => l.track !== "placement" && (cardOf(l).completions || stepsDone(cardOf(l)) > 0 || cardOf(l).status !== "not_started"));
+    const hidePlacement = begun && !placement && !lessons.some((l) => l.track === "placement" && cardOf(l).status !== "not_started");
+    for (const l of lessons) {
+      if (hidePlacement && l.track === "placement") continue;
+      const g = groupOf(l); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(l);
+    }
     if (!openGroups.size) {
-      const cur = lessons.find((l) => cardOf(l).status === "in_progress") || nextAfterCompleted() || lessons[0];
+      const cur = lessons.find((l) => cardOf(l).status === "in_progress") || lessons.find((l) => l.id === suggested) || nextAfterCompleted() || lessons[0];
       if (cur) openGroups.add(groupOf(cur));
     }
     for (const [g, ls] of groups) {
@@ -692,9 +848,17 @@
       const sum = el("summary");
       const nDone = ls.filter((l) => cardOf(l).completions).length;
       const going = ls.some((l) => cardOf(l).status === "in_progress");
-      sum.append(el("h3", null, `Lesson ${g}`));
-      sum.append(el("span", "meta", `${nDone} of ${ls.length} done` + (going ? " · in progress" : "")));
+      // Group colour, seen even when collapsed: green when every part is done, yellow when some are.
+      const started = going || ls.some((l) => stepsDone(cardOf(l)) > 0);
+      const skipped = g === "basics" && placement && placement.skip_basics;
+      if (nDone === ls.length || (skipped && !going)) det.classList.add("group-done");
+      else if (nDone || started) det.classList.add("group-partial");
+      sum.append(el("h3", null, groupLabel(g)));
+      sum.append(el("span", "meta", skipped ? "Skipped by the placement check" :
+                                    `${nDone} of ${ls.length} done` + (going ? " · in progress" : "")));
       const body = el("div", "group-body");
+      if (g === "placement") body.append(el("div", "group-note", "For learners who already understand some Kannada: pass it and AuTut skips the Basics."));
+      if (skipped) body.append(el("div", "group-note", "You can still open any Basics lesson to practise."));
       det.append(sum, body); list.append(det);
       renderRows(body, ls);
     }
@@ -703,14 +867,16 @@
   function renderRows(list, ls) {
     for (const l of ls) {
       const c = cardOf(l), done = stepsDone(c);
-      const row = el("div", "card lesson-row");
-      row.append(el("div", "num", l.num));
+      // Row colour: light green once finished, light yellow when partly done, white when not started.
+      const shade = c.completions || c.status === "completed" ? " row-done" : (c.status === "in_progress" || done) ? " row-partial" : "";
+      const row = el("div", "card lesson-row" + shade);
+      row.append(el("div", "num", l.num));   // short code: track letter + number ("F8")
       const mid = el("div");
-      mid.append(el("h3", null, l.title));
+      mid.append(el("h3", null, titleOf(l)));
       const bits = [];
       if (c.completions) bits.push(`Finished ${c.completions}×` + (c.mastery ? `, best mastery ${c.best_mastery}/${c.mastery.total}` : ""));
       else if (done) bits.push(`${done} of ${c.total} steps`);
-      else if (l.summary) bits.push(l.summary);
+      else if (summaryOf(l)) bits.push(summaryOf(l));
       if (c.last_played) bits.push(ago(c.last_played));
       mid.append(el("div", "meta", bits.join(" · ")));
       if (done) {
@@ -720,6 +886,10 @@
       row.append(mid);
       const act = el("div", "row-actions");
       const label = { not_started: "New", in_progress: "In progress", completed: "Completed" }[c.status];
+      if (l.level && l.track !== "placement") act.append(el("span", "tag level", "Level " + l.level));
+      if (l.reviewed === false) {   // drafted without a native speaker's check yet
+        const d = el("span", "tag draft", "Draft"); d.title = "Not yet checked by a native speaker"; act.append(d);
+      }
       act.append(el("span", "tag " + c.status, label));
       const go = el("button", "link", c.status === "in_progress" ? "Continue" : c.completions ? "Practise" : "Start");
       go.type = "button"; go.onclick = () => startLesson(l.id, false);
@@ -775,7 +945,7 @@
   function setPill(text, cls = "") { $("statePill").textContent = text; $("statePill").className = "pill " + cls; }
   function renderSpine() {
     const ph = lessonDone ? "end" : (position && position.phase) || "concept";
-    const at = ph === "end" || ph === "close" ? 4 : PHASES.indexOf(ph);
+    const at = ph === "end" || ph === "close" ? 4 : PHASES.indexOf(segPhase(ph));
     for (const seg of $("segs").children) {
       const i = PHASES.indexOf(seg.dataset.phase);
       let fill = 0;
@@ -790,8 +960,9 @@
       text = `Lesson complete · ${c.first_try ?? 0} of ${c.total ?? 0} right first time` + (c.mastery ? ` · mastery ${c.mastery.right}/${c.mastery.total}` : "");
     } else if (ph === "close") text = "Wrap-up";
     else if (at >= 0) {
-      text = `Part ${at + 1} of 4`;
-      if (UNIT[ph] && position && position.n > 1) text += ` · ${UNIT[ph]} ${position.i} of ${position.n}`;
+      // The pill names the step and the bar above shows which of the four it is, so only the
+      // count inside the step goes here ("Phrase 3 of 8"); "Part 1 of 4" read like a lesson number.
+      if (UNIT[ph] && position && position.n > 1) text = `${UNIT[ph]} ${position.i} of ${position.n}`;
     }
     $("posText").textContent = text;
   }
@@ -800,6 +971,10 @@
   function setOrb(state, label) { orbState = state; $("orb").dataset.state = state; $("orbLabel").textContent = label; }
 
   function scriptOn() { return script !== "roman"; }
+  // What AuTut writes, in English letters only when the script is off (the server sends both).
+  function helpText(p) { return (!scriptOn() && p.english_help_roman != null) ? p.english_help_roman : (p.english_help || ""); }
+  function titleOf(l) { return l ? (scriptOn() ? l.title : (l.title_roman || l.title)) : ""; }
+  function summaryOf(l) { return l ? (scriptOn() ? l.summary : (l.summary_roman || l.summary)) : ""; }
   function applyScript() {
     $("scriptBtn").classList.toggle("on", scriptOn());
     for (const n of document.querySelectorAll("[data-kn]")) n.classList.toggle("hidden", !scriptOn());
@@ -819,7 +994,7 @@
     if (lessonDone) {
       const c = lastCard || {};
       box.append(el("span", "eyebrow", "Lesson complete"));
-      box.append(el("div", "roman q", current ? current.title : ""));
+      box.append(el("div", "roman q", titleOf(current)));
       box.append(el("div", "meaning", `${c.first_try ?? 0} of ${c.total ?? 0} steps right first time` + (c.mastery ? `, mastery check ${c.mastery.right} of ${c.mastery.total}` : "")));
       box.append(el("div", "meaning", "Say next, repeat or stop, or tap a button below."));
       return;
@@ -829,7 +1004,7 @@
       box.append(el("span", "eyebrow", "Today's key phrases"));
       const list = el("div", "phrase-list");
       for (const p of f.items) {
-        const it = el("div", "phrase-item");
+        const it = el("div", "phrase-item"); it.dataset.i = String(f.items.indexOf(p));
         it.append(el("div", "r", p.roman)); it.append(knLine(p.kn, "k")); if (p.en) it.append(el("div", "e", p.en));
         it.append(phraseChip(p.kn, 1));
         list.append(it);
@@ -883,7 +1058,7 @@
     if (detour) {
       const where = position && UNIT[position.phase] ? `${UNIT[position.phase]} ${position.i}` : PHASE_NAME[(position || {}).phase] || "the lesson";
       $("detourLabel").textContent = p.focus && p.focus.kind === "practice" ? "Quick detour · practise this phrase" : `Quick detour · back to ${where} next`;
-      $("detourBody").textContent = p.english_help || "";
+      $("detourBody").textContent = helpText(p);
     }
     addTutorMsg(p, detour);
     if (lessonDone) setPill("Complete", "pill-done");
@@ -897,7 +1072,7 @@
   function addTutorMsg(p, detour) {
     const m = el("div", "msg tutor" + (detour ? " detour-msg" : ""));
     m.append(el("span", "who", detour ? "AuTut · detour" : "AuTut"));
-    m.append(document.createTextNode(p.english_help || p.romanized || ""));
+    m.append(document.createTextNode(helpText(p) || p.romanized || ""));
     if (p.teacher_kannada) {
       const d = el("details", "words"); d.append(el("summary", null, "AuTut's words"));
       d.append(el("div", "r", p.romanized || ""));
@@ -936,10 +1111,20 @@
     const ids = { next: "nextBtn", repeat: "repeatBtn", stop: "doneBackBtn" };
     for (const [c, id] of Object.entries(ids)) $(id).classList.toggle("chosen", c === choice);
   }
-  function doChoice(choice) {
+  async function doChoice(choice) {
     const i = lessons.findIndex((l) => l.id === current.id), id = current.id;
     leaveLesson();
-    if (choice === "next" && i + 1 < lessons.length) startLesson(lessons[i + 1].id, false);
+    if (choice === "next") {
+      // The Planner's next lesson (it skips the Basics after a passed placement check).
+      let nextId = null;
+      try {
+        const data = await (await fetch("/api/lessons?user=" + encodeURIComponent(learner))).json();
+        progress = data.progress || progress; placement = data.placement || placement; suggested = data.suggested;
+        if (data.suggested && data.suggested !== id) nextId = data.suggested;
+      } catch (e) {}
+      if (!nextId && i + 1 < lessons.length) nextId = lessons[i + 1].id;
+      if (nextId) startLesson(nextId, false); else loadHome();
+    }
     else if (choice === "repeat") startLesson(id, true);
     else loadHome();
   }
@@ -976,6 +1161,7 @@
     $("replayBtn").disabled = paused || busy || !lastTurnAudio.length;
     $("slowBtn").disabled = paused || busy || !lastTurnAudio.length;
     $("pauseBtn").disabled = !open;
+    $("redoRow").classList.toggle("hidden", !open || paused || discarding || recording() || !(answerPending || canRedo));
     let hint = "";
     if (!open) hint = "";
     else if (paused) hint = "Paused. Press Resume to carry on";
@@ -1026,8 +1212,8 @@
     }
     lessonDone = false; lastTurnAudio = []; position = { phase: "concept", i: 1, n: 1 };
     highlightChoice(null); setLang("kn");
-    $("lessonNum").textContent = `Lesson ${current.num}`;
-    $("lessonTitle").textContent = current.title;
+    $("lessonNum").textContent = `${current.label || current.num}`;
+    $("lessonTitle").textContent = titleOf(current);
     $("focus").replaceChildren(el("div", "meaning", "AuTut is getting ready…")); $("detour").classList.add("hidden");
     $("feed").replaceChildren(); heardThisTurn = false; askReset(false);
     $("heard").textContent = ""; $("audioNote").textContent = "";
@@ -1046,6 +1232,7 @@
     playQueue.length = 0;
     if (currentSrc) { try { currentSrc.stop(); } catch (e) {} }
     turnEnded = true; playing = false; busy = false; pendingChoice = null;
+    answerPending = canRedo = discarding = false; answerFeedMark = -1;
     paused = false; heldMsgs = []; resumeFrom = -1; showPaused(false);
   }
 
@@ -1060,15 +1247,25 @@
 
     sock.onmessage = (event) => {
       if (ws !== sock) return;                     // a message from a lesson the learner already left
-      if (paused && !(event.data instanceof ArrayBuffer)) { heldMsgs.push(event); return; }  // wait for Resume
+      if (discarding) {                            // the reply to a taken-back answer: dropped
+        if (!(event.data instanceof ArrayBuffer) && event.data.startsWith('{"type": "redo"')) {
+          discarding = false;
+          if (!JSON.parse(event.data).ok) addSysMsg("That answer could not be taken back.");
+        }
+        return;
+      }
+      // A "mark" tags the clip right after it, so it is never held back (the clip isn't either).
+      if (paused && !(event.data instanceof ArrayBuffer) && !event.data.startsWith('{"type": "mark"')) { heldMsgs.push(event); return; }  // wait for Resume
       onTutorMessage(event);
     };
     function onTutorMessage(event) {
       if (event.data instanceof ArrayBuffer) {
         if (mode === "read") return;               // Read & Tap: text only
-        playQueue.push(event.data); playNext(); return;
+        const mark = nextMark; nextMark = null;
+        playQueue.push({ data: event.data, mark }); playNext(); return;
       }
       const p = JSON.parse(event.data);
+      if (p.type === "mark") { nextMark = p.phrase; return; }
       if (p.type === "progress") { lastCard = p.card; progress[current.id] = p.card; renderSpine(); return; }
       if (p.type === "partial") { partialInFlight = false; if (recording() && p.student_display) showHeard(p.student_display, true); return; }
       if (p.type === "turn_end") {
@@ -1081,6 +1278,7 @@
       if (p.type === "heard") { setOrb("thinking", "Checking your answer…"); return; }
       heardThisTurn = false;
       lastTurnAudio = [];
+      answerPending = false; canRedo = !!p.can_redo;
       if (p.lesson_done) {
         lessonDone = true;
         $("doneRow").classList.remove("hidden");
@@ -1109,13 +1307,22 @@
   }
 
   // ---- audio out: AuTut's clips play one after another; Replay and Slow reuse them
+  // Lights up the key phrase on the card that the clip now playing says (null: none).
+  function markPhrase(i) {
+    document.querySelectorAll(".phrase-item.speaking").forEach((n) => n.classList.remove("speaking"));
+    if (i === null || i === undefined) return;
+    const it = document.querySelector(`.phrase-item[data-i="${i}"]`);
+    if (it) { it.classList.add("speaking"); it.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  }
+
   async function playBuffer(buf, rate = 1) {
+    markPhrase(buf.lelaMark);
     const src = audioCtx.createBufferSource();
     src.buffer = buf; src.playbackRate.value = rate;
     src.connect(playAnalyser);
     currentSrc = src;
     await new Promise((resolve) => { src.onended = resolve; src.start(0); });
-    if (currentSrc === src) currentSrc = null;
+    if (currentSrc === src) { currentSrc = null; if (buf.lelaMark != null) markPhrase(null); }
   }
 
   async function playNext() {
@@ -1123,10 +1330,14 @@
     playing = true;
     try {
       if (audioCtx.state === "suspended") await audioCtx.resume();
-      const decoded = await audioCtx.decodeAudioData(playQueue.shift());
-      lastTurnAudio.push(decoded);
-      setOrb("speaking", "AuTut is speaking");
-      await playBuffer(decoded);
+      const clip = playQueue.shift();
+      const decoded = await audioCtx.decodeAudioData(clip.data);
+      decoded.lelaMark = clip.mark;              // Replay / Resume light the same phrase again
+      if (!discarding) {                         // not the reply to an answer just taken back
+        lastTurnAudio.push(decoded);
+        setOrb("speaking", "AuTut is speaking");
+        await playBuffer(decoded);
+      }
     } catch (err) {
       console.error("Audio playback failed:", err);
       $("audioNote").textContent = "Browser could not play the tutor audio: " + err.message;
@@ -1139,8 +1350,8 @@
   async function replay(rate) {
     if (busy || !lastTurnAudio.length) return;
     busy = true; updateDock(); setOrb("speaking", rate < 1 ? "Slowly…" : "Replaying");
-    for (const b of lastTurnAudio) { if (paused) return; await playBuffer(b, rate); }
-    if (!paused) setBusy(false);
+    for (const b of lastTurnAudio) { if (paused || discarding) return; await playBuffer(b, rate); }
+    if (!paused && !discarding) setBusy(false);
   }
 
   // ---- pause / resume
@@ -1264,7 +1475,8 @@
 
   function finishRecording() {
     if (!recording()) return;
-    turnEnded = false;
+    turnEnded = false; canRedo = false;
+    answerFeedMark = $("feed").children.length;
     stopRecorder(false);
     busy = true; updateDock();
     setOrb("thinking", "Checking your answer…");
@@ -1288,7 +1500,8 @@
     const buf = await blob.arrayBuffer();       // read first, then send both frames back to back
     ws.send(JSON.stringify({ type: "audio_lang", lang: recLang }));
     ws.send(buf);
-    setLang("kn");
+    answerPending = true;                        // sent: from now on it can be taken back
+    setLang("kn"); updateDock();
   }
 
   // No silence cut-off (it cut learners off mid-answer while they thought). Only a safety cap.
@@ -1351,10 +1564,36 @@
     e.preventDefault();
     const text = $("textInput").value.trim();
     if (!text || busy || ws?.readyState !== WebSocket.OPEN) return;
+    answerFeedMark = $("feed").children.length;
     ws.send(JSON.stringify({ type: "text", text }));
     $("textInput").value = "";
+    answerPending = true; canRedo = false;
     turnEnded = false; busy = true; updateDock();
     setOrb("thinking", "Thinking…");
+  });
+
+  // ---- "Redo my answer": take back the last answer (ended by mistake) and its feedback;
+  // AuTut asks the same thing again. Works while AuTut is still checking or replying, too.
+  function redoAnswer() {
+    if (!ws || ws.readyState !== WebSocket.OPEN || paused || recording() || discarding) return;
+    if (!(answerPending || canRedo)) return;
+    discarding = true; answerPending = canRedo = false;
+    playQueue.length = 0; nextMark = null; pendingChoice = null; turnEnded = false;
+    if (currentSrc) { try { currentSrc.stop(); } catch (e) {} }
+    lastTurnAudio = []; heardThisTurn = false;
+    const feed = $("feed");
+    if (answerFeedMark >= 0) while (feed.children.length > answerFeedMark) feed.lastChild.remove();
+    answerFeedMark = -1;
+    $("heard").textContent = "";
+    addSysMsg("Answer taken back. AuTut will ask again.");
+    busy = true; setOrb("thinking", "Taking that answer back…"); updateDock();
+    ws.send(JSON.stringify({ type: "redo" }));
+  }
+  $("redoBtn").onclick = redoAnswer;
+  document.addEventListener("keydown", (e) => {
+    if ((e.key !== "r" && e.key !== "R") || e.repeat || e.metaKey || e.ctrlKey || e.altKey || typingTarget(e.target)) return;
+    if ($("lessonView").classList.contains("hidden") || $("redoRow").classList.contains("hidden")) return;
+    e.preventDefault(); redoAnswer();
   });
 
   // ---- start where the learner left off: remembered name -> home

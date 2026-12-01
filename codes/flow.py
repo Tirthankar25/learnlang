@@ -20,6 +20,7 @@ Optional fields in a lesson file to take control by hand:
   "key_phrases": [{"kn": "...", "en": "meaning"}]   replaces the derived phrase list (intro + repetition)
   "mastery": ["step_id", ...]                        which roleplay steps the mastery check re-asks
   "repeat_kn" on a step                              the phrase to repeat for that step
+  "repeat_en" on a step                              its English meaning (else taken from hint_en)
   any step with a "phase" field                     the file is already structured: used as is
 """
 
@@ -30,28 +31,58 @@ import re
 from translit import transliterate
 
 FLOW_VERSION = 2            # progress cards from before the flow resume at step 0
-PHASES = ("concept", "repeat", "roleplay", "mastery", "close")
+PHASES = ("concept", "repeat", "roleplay", "mastery", "review", "close")
 PHASE_LABELS = {
     "concept": "Concept intro",
     "repeat": "Guided repetition",
     "roleplay": "Micro-roleplay",
     "mastery": "Mastery check",
+    "review": "Quick review",
     "close": "Wrap-up",
 }
+
+# Curriculum tracks (lesson schema v2, "track" in a lesson file), in teaching order: an optional
+# placement check, the basics, then the scenarios. Lessons without a track count as basics.
+TRACKS = ("placement", "basics", "classroom", "family", "shopping", "travel", "education",
+          "religious", "entertainment")
+TRACK_LABELS = {
+    "placement": "Placement check",
+    "basics": "Basics",
+    "classroom": "Classroom",
+    "family": "Family and household",
+    "shopping": "Shopping",
+    "travel": "Travelling",
+    "education": "Education, school and functions",
+    "religious": "Temple, church, mosque and other places of worship",
+    "entertainment": "Entertainment",
+}
+# Lesson files are named <track>_<NN>_<topic>.json (classroom_04_when_you_dont_understand.json);
+# a lesson's short code is its track letter + NN ("C4"), its label the track name + NN ("Classroom 4").
+TRACK_CODES = {"placement": "P", "basics": "B", "classroom": "C", "family": "F", "shopping": "S",
+               "travel": "T", "education": "E", "religious": "R", "entertainment": "M"}
+TRACK_SHORT = {"placement": "Placement check", "basics": "Basics", "classroom": "Classroom", "family": "Family",
+               "shopping": "Shopping", "travel": "Travel", "education": "Education", "religious": "Worship",
+               "entertainment": "Entertainment"}
+REVIEW_PREFIX = "review__"   # review step ids: review__<lesson id>__<step id>
 MASTERY_MAX = 3
 
 # What AuTut says when a new phase starts (spoken before the phase's first question).
 PHASE_START = {
-    "repeat": ("ಮೊದಲು ಅಭ್ಯಾಸ ಮಾಡೋಣ.", "Part 2 of 4, guided repetition: say each phrase after me."),
-    "roleplay": ("ಈಗ ಒಂದು ಸಣ್ಣ ಸಂಭಾಷಣೆ ಮಾಡೋಣ.", "Part 3 of 4, micro-roleplay: now let's have a short conversation."),
-    "mastery": ("ಈಗ ಒಂದು ಚಿಕ್ಕ ಪರೀಕ್ಷೆ. ನೀವೇ ಉತ್ತರ ಹೇಳಿ.", "Part 4 of 4, mastery check: answer on your own this time."),
+    "repeat": ("ಮೊದಲು ಅಭ್ಯಾಸ ಮಾಡೋಣ.", "Step 2 of 4, guided repetition: say each phrase after me."),
+    "roleplay": ("ಈಗ ಒಂದು ಸಣ್ಣ ಸಂಭಾಷಣೆ ಮಾಡೋಣ.", "Step 3 of 4, micro-roleplay: now let's have a short conversation."),
+    "mastery": ("ಈಗ ಒಂದು ಚಿಕ್ಕ ಪರೀಕ್ಷೆ. ನೀವೇ ಉತ್ತರ ಹೇಳಿ.", "Step 4 of 4, mastery check: answer on your own this time."),
+    "review": ("ಈಗ ಹಿಂದಿನ ಪಾಠಗಳಿಂದ ಒಂದು ಸಣ್ಣ ಪುನರಾವರ್ತನೆ.", "Quick review: a question or two from earlier lessons."),
     "close": ("ಪರೀಕ್ಷೆ ಮುಗಿಯಿತು.", "The check is done."),
 }
 
 # The intro's last line: shown with the Kannada word, but spoken in English only (the English voice
 # says the word itself, so the Kannada voice does not cut in mid-sentence).
 READY_LINE_EN = "Say ಸರಿ (sari) when you are ready"
-READY_LINE_SPOKEN = "Say in Kannada the word, saari, when you are ready"
+READY_LINE_SPOKEN = "Say okay in Kannada when you are ready"   # no Kannada word in the English voice
+# How the intro's Kannada (and its English) lead into the key phrases. app.send_turn looks for
+# these to say each phrase after them on its own, with a gap, while the card highlights it.
+INTRO_LEAD_KN = "ಇವತ್ತಿನ ಪಾಠದ ಮುಖ್ಯ ಮಾತುಗಳು."
+INTRO_LEAD_EN = "Key phrases:"
 READY_KN = ["ಸರಿ", "ಹೌದು", "ಆಯ್ತು", "ಓಕೆ", "ಸಿದ್ಧ", "ರೆಡಿ", "ಶುರು ಮಾಡೋಣ"]
 _SAY = re.compile(r"\s*ಎಂದು\s+(ಹೇಳಿ|ಕೇಳಿ)")
 _LEAD = re.compile(r"^(ಉದಾಹರಣೆಗೆ|ಅಥವಾ)[,\s]*")
@@ -83,6 +114,8 @@ def key_phrase(step: dict):
     phrase = _LEAD.sub("", _clean_kn(phrase)).rstrip(" .,!")
     if not phrase:
         return None
+    if step.get("repeat_en"):
+        return phrase, step["repeat_en"].strip()
     hint_en = step.get("hint_en", "")
     at = hint_en.find(phrase)
     at = at if at >= 0 else hint_en.find(phrase.split()[0])
@@ -110,10 +143,10 @@ def _phrases(lesson: dict, roleplay: list[dict]) -> list[tuple[str, str, dict]]:
 
 def _intro_step(lesson: dict, phrases) -> dict:
     spoken = " ".join(f"{kn}." if not kn.endswith("?") else kn for kn, _, _ in phrases)
-    kn = _clean_kn(f"ನಮಸ್ಕಾರ! ಇವತ್ತಿನ ಪಾಠದ ಮುಖ್ಯ ಮಾತುಗಳು. {spoken} ಸಿದ್ಧವೇ?")
+    kn = _clean_kn(f"ನಮಸ್ಕಾರ! {INTRO_LEAD_KN} {spoken} ಸಿದ್ಧವೇ?")
     listed = "; ".join(f"{transliterate(p)}" + (f" = {en}" if en else "") for p, en, _ in phrases)
-    en = (f"Part 1 of 4, concept intro. Today: {lesson.get('summary_en') or lesson.get('title', '')}\n"
-          f"Key phrases: {listed}.\n{READY_LINE_EN}, or ask me anything in English or Kannada.")
+    en = (f"Step 1 of 4, concept intro. Today: {lesson.get('summary_en') or lesson.get('title', '')}\n"
+          f"{INTRO_LEAD_EN} {listed}.\n{READY_LINE_EN}, or ask me anything in English or Kannada.")
     return {
         "id": "intro", "phase": "concept", "tutor_kn": kn, "tutor_en": en,
         "goal_en": "The student says they are ready (any reply that is not a question).",
@@ -185,3 +218,48 @@ def build_flow(lesson: dict) -> list[dict]:
 
 def phase_of(step: dict) -> str:
     return step.get("phase", "roleplay")
+
+
+def track_of(lesson: dict) -> str:
+    return lesson.get("track") or "basics"
+
+
+def review_id(lesson_id: str, step_id: str) -> str:
+    return f"{REVIEW_PREFIX}{lesson_id}__{step_id}"
+
+
+def with_review(lesson: dict, items: list[tuple[str, dict]]) -> dict:
+    """A copy of a built lesson with spaced-review steps (from earlier lessons) put in just before
+    the wrap-up. items: [(source lesson id, source roleplay step)], as planner.review_items gives.
+    The lesson file and the loaded lesson are not changed."""
+    if not items:
+        return lesson
+    review = []
+    for lid, st in items:
+        r = dict(st, id=review_id(lid, st["id"]), phase="review", review_of=f"{lid}:{st['id']}",
+                 max_attempts=min(2, st.get("max_attempts", 3)))
+        r.pop("reprompt_kn", None)
+        r.pop("reprompt_en", None)
+        review.append(r)
+    steps = list(lesson["steps"])
+    at = next((i for i, st in enumerate(steps) if phase_of(st) == "close"), len(steps))
+    return dict(lesson, steps=steps[:at] + review + steps[at:])
+
+
+def pick_variants(lesson: dict, seed: str) -> dict:
+    """Level 2 phrase bank: a step may list "variants", each a dict of fields that replace the
+    step's own (what the other person says, what counts as an answer, the hint). One variant is
+    picked per step and run, the same one again when the run is resumed (seed = the run's start
+    time). The base step is variant 0. Returns a copy; steps without variants are unchanged."""
+    import random
+    out = []
+    for st in lesson["steps"]:
+        vs = st.get("variants")
+        if vs:
+            options = [{}] + list(vs)
+            base_id = st["id"].split("__")[-1].removeprefix("check_")
+            pick = random.Random(f"{seed}|{lesson.get('id')}|{st['id']}|{base_id}").choice(options)
+            st = dict(st, **pick)
+            st["variant"] = options.index(pick)
+        out.append(st)
+    return dict(lesson, steps=out)

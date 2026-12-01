@@ -1,0 +1,146 @@
+{
+  "id": "travel_l1_auto",
+  "title": "Taking an auto",
+  "track": "travel",
+  "level": 1,
+  "register": "colloquial",
+  "reviewed": false,
+  "requires": [],
+  "functions": [
+    "ask a driver to take you",
+    "ask for the meter",
+    "give simple directions",
+    "say where to stop"
+  ],
+  "summary_en": "Ask an auto driver if he'll go to Indiranagar, ask for the meter, agree a little extra, give directions, tell him where to stop and ask for change.",
+  "steps": [
+    {
+      "id": "will_you_come",
+      "tutor_kn": "ಎಲ್ಲಿಗೆ ಮೇಡಂ?",
+      "tutor_en": "Where to, madam? Ask if he'll come to Indiranagar.",
+      "goal_en": "The student asks if the driver will go to Indiranagar: ಇಂದಿರಾನಗರ ಬರ್ತೀರಾ?",
+      "expected_kn": [
+        "ಬರ್ತೀರಾ",
+        "ಬರ್ತೀರ",
+        "ಇಂದಿರಾನಗರ ಬರ್ತೀರಾ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಇಂದಿರಾನಗರ ಬರ್ತೀರಾ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಇಂದಿರಾನಗರ ಬರ್ತೀರಾ (indirānagara bartīrā), 'will you come to Indiranagar?'. In Bengaluru you ask an auto driver 'will you come?', not 'will you go?'.",
+      "repeat_en": "will you come to Indiranagar?",
+      "max_attempts": 3
+    },
+    {
+      "id": "meter",
+      "tutor_kn": "ಬರ್ತೀನಿ, ಇನ್ನೂರು ಆಗುತ್ತೆ.",
+      "tutor_en": "I'll come, it'll be two hundred. Ask him to put the meter on.",
+      "goal_en": "The student asks for the meter: ಮೀಟರ್ ಹಾಕಿ.",
+      "expected_kn": [
+        "ಮೀಟರ್ ಹಾಕಿ",
+        "ಮೀಟರ್ ಮೇಲೆ",
+        "ಮೀಟರ್ ಪ್ರಕಾರ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಮೀಟರ್ ಹಾಕಿ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಮೀಟರ್ ಹಾಕಿ (mīṭar hāki), 'put the meter on'. ಹಾಕಿ (hāki) is 'put'.",
+      "repeat_en": "put the meter on",
+      "max_attempts": 3
+    },
+    {
+      "id": "agree",
+      "tutor_kn": "ಮೀಟರ್ ಮೇಲೆ ಇಪ್ಪತ್ತು ಕೊಡಿ.",
+      "tutor_en": "Give me twenty over the meter. Agree: okay, let's go.",
+      "goal_en": "The student agrees: ಸರಿ, ಹೋಗೋಣ.",
+      "expected_kn": [
+        "ಹೋಗೋಣ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಸರಿ, ಹೋಗೋಣ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಸರಿ, ಹೋಗೋಣ (sari, hōgōṇa), 'okay, let's go'. ಮೀಟರ್ ಮೇಲೆ (mīṭar mēle), 'over the meter', means a little extra. ಹೋಗೋಣ (hōgōṇa) is 'let's go'.",
+      "repeat_en": "okay, let's go",
+      "max_attempts": 3
+    },
+    {
+      "id": "near_metro",
+      "tutor_kn": "ಇಂದಿರಾನಗರದಲ್ಲಿ ಎಲ್ಲಿ?",
+      "tutor_en": "Where in Indiranagar? Say near the metro station.",
+      "goal_en": "The student says near the metro station: ಮೆಟ್ರೋ ಸ್ಟೇಷನ್ ಹತ್ರ.",
+      "expected_kn": [
+        "ಮೆಟ್ರೋ ಸ್ಟೇಷನ್ ಹತ್ರ",
+        "ಮೆಟ್ರೋ ಹತ್ರ",
+        "ಮೆಟ್ರೋ ಸ್ಟೇಷನ್ ಹತ್ತಿರ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಮೆಟ್ರೋ ಸ್ಟೇಷನ್ ಹತ್ರ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಮೆಟ್ರೋ ಸ್ಟೇಷನ್ ಹತ್ರ (meṭrō sṭēshan hatra), 'near the metro station'.",
+      "repeat_en": "near the metro station",
+      "max_attempts": 3
+    },
+    {
+      "id": "directions",
+      "tutor_kn": "ಇಲ್ಲಿಂದ ಯಾವ ಕಡೆ?",
+      "tutor_en": "Which way from here? Say go straight, then take the left.",
+      "goal_en": "The student gives directions: ಸೀದಾ ಹೋಗಿ, ಆಮೇಲೆ ಲೆಫ್ಟ್ ತಗೊಳ್ಳಿ.",
+      "expected_kn": [
+        "ಲೆಫ್ಟ್ ತಗೊಳ್ಳಿ",
+        "ಲೆಫ್ಟ್ ತಗೋಳಿ",
+        "ಎಡಕ್ಕೆ ತಿರುಗಿ",
+        "ಲೆಫ್ಟ್ ತಗೊಳಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಸೀದಾ ಹೋಗಿ, ಆಮೇಲೆ ಲೆಫ್ಟ್ ತಗೊಳ್ಳಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಸೀದಾ ಹೋಗಿ, ಆಮೇಲೆ ಲೆಫ್ಟ್ ತಗೊಳ್ಳಿ (sīdā hōgi, āmēle lephṭ tagoḷḷi), 'go straight, then take the left'. ಸೀದಾ (sīdā) is 'straight'; for right, say ರೈಟ್ ತಗೊಳ್ಳಿ (raiṭ tagoḷḷi).",
+      "repeat_en": "go straight, then take the left",
+      "max_attempts": 3
+    },
+    {
+      "id": "stop_here",
+      "tutor_kn": "ಇಲ್ಲಾ? ಮುಂದೆ?",
+      "tutor_en": "Here? Further on? Say stop right here.",
+      "goal_en": "The student asks the driver to stop: ಇಲ್ಲೇ ನಿಲ್ಲಿಸಿ.",
+      "expected_kn": [
+        "ಇಲ್ಲೇ ನಿಲ್ಲಿಸಿ",
+        "ಇಲ್ಲಿ ನಿಲ್ಲಿಸಿ",
+        "ಇಲ್ಲೇ ನಿಲ್ಸಿ",
+        "ಇಲ್ಲಿ ನಿಲ್ಸಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಇಲ್ಲೇ ನಿಲ್ಲಿಸಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಇಲ್ಲೇ ನಿಲ್ಲಿಸಿ (illē nillisi), 'stop right here'. ಇಲ್ಲೇ (illē) is 'right here'; ಸ್ವಲ್ಪ ಮುಂದೆ (svalpa munde) is 'a little further'.",
+      "repeat_en": "stop right here",
+      "max_attempts": 3
+    },
+    {
+      "id": "change",
+      "tutor_kn": "ನೂರ ಎಂಬತ್ತು ಆಯ್ತು.",
+      "tutor_en": "That's one hundred and eighty. You have a two-hundred note: ask if he has change.",
+      "goal_en": "The student asks if the driver has change: ಚಿಲ್ಲರೆ ಇದೆಯಾ?",
+      "expected_kn": [
+        "ಚಿಲ್ಲರೆ ಇದೆಯಾ",
+        "ಚಿಲ್ಲರೆ ಇದ್ಯಾ",
+        "ಚೇಂಜ್ ಇದೆಯಾ",
+        "ಚಿಲ್ಲರೆ ಇದೆಯ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಇನ್ನೂರು ಇದೆ, ಚಿಲ್ಲರೆ ಇದೆಯಾ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಇನ್ನೂರು ಇದೆ, ಚಿಲ್ಲರೆ ಇದೆಯಾ (innūru ide, chillare ideyā), 'I have two hundred, do you have change?'.",
+      "repeat_en": "I have two hundred, do you have change?",
+      "max_attempts": 3
+    },
+    {
+      "id": "goodbye",
+      "tutor_kn": "ಇದೆ, ತಗೊಳ್ಳಿ ಇಪ್ಪತ್ತು.",
+      "tutor_en": "Yes, here's twenty. Thank him.",
+      "goal_en": "The student says goodbye: ಥ್ಯಾಂಕ್ಸ್ ಅಣ್ಣ.",
+      "expected_kn": [
+        "ಥ್ಯಾಂಕ್ಸ್",
+        "ಧನ್ಯವಾದ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಥ್ಯಾಂಕ್ಸ್ ಅಣ್ಣ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಥ್ಯಾಂಕ್ಸ್ ಅಣ್ಣ (thyānks aṇṇa), 'thanks, brother'. ಅಣ್ಣ (aṇṇa), 'elder brother', is a friendly way to address a driver.",
+      "repeat_en": "thanks, brother",
+      "max_attempts": 3
+    }
+  ]
+}

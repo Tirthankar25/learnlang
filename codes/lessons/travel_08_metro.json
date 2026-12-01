@@ -1,0 +1,217 @@
+{
+  "id": "travel_l2_metro",
+  "title": "Metro trip: the plan changes",
+  "track": "travel",
+  "level": 2,
+  "register": "colloquial",
+  "reviewed": false,
+  "requires": [
+    "travel_l1_bus"
+  ],
+  "functions": [
+    "buy a metro token",
+    "check an instruction with a question",
+    "ask how many stops",
+    "say when you will arrive"
+  ],
+  "summary_en": "Take the Namma Metro. Where you're going, where to change lines and how many stations it is change each time; then tell a friend when you'll arrive.",
+  "steps": [
+    {
+      "id": "token",
+      "tutor_kn": "ಎಲ್ಲಿಗೆ ಹೋಗಬೇಕು?",
+      "tutor_en": "Where do you want to go? Ask for one token to MG Road.",
+      "goal_en": "The student asks for a token: ಎಂಜಿ ರೋಡ್ಗೆ ಒಂದು ಟೋಕನ್ ಕೊಡಿ.",
+      "expected_kn": [
+        "ಟೋಕನ್ ಕೊಡಿ",
+        "ಒಂದು ಟೋಕನ್"
+      ],
+      "match": "contains",
+      "hint_kn": "ಎಂಜಿ ರೋಡ್ಗೆ ಒಂದು ಟೋಕನ್ ಕೊಡಿ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಎಂಜಿ ರೋಡ್ಗೆ ಒಂದು ಟೋಕನ್ ಕೊಡಿ (enji rōḍge ondu ṭōkan koḍi), 'one token to MG Road, please'. ಟೋಕನ್ (ṭōkan) is the metro's single-journey coin.",
+      "repeat_en": "one token to MG Road, please",
+      "max_attempts": 3,
+      "variants": [
+        {
+          "tutor_kn": "ಎಲ್ಲಿಗೆ ಹೋಗಬೇಕು?",
+          "tutor_en": "Where do you want to go? Ask for two tokens to Majestic.",
+          "goal_en": "The student asks for two tokens: ಮೆಜೆಸ್ಟಿಕ್ಗೆ ಎರಡು ಟೋಕನ್ ಕೊಡಿ.",
+          "expected_kn": [
+            "ಎರಡು ಟೋಕನ್"
+          ],
+          "hint_kn": "ಮೆಜೆಸ್ಟಿಕ್ಗೆ ಎರಡು ಟೋಕನ್ ಕೊಡಿ ಎಂದು ಕೇಳಿ.",
+          "hint_en": "Ask ಮೆಜೆಸ್ಟಿಕ್ಗೆ ಎರಡು ಟೋಕನ್ ಕೊಡಿ (mejesṭikge eraḍu ṭōkan koḍi), 'two tokens to Majestic, please'."
+        },
+        {
+          "tutor_kn": "ಎಲ್ಲಿಗೆ ಹೋಗಬೇಕು?",
+          "tutor_en": "Where do you want to go? Ask for one token to Whitefield.",
+          "goal_en": "The student asks for a token: ವೈಟ್ಫೀಲ್ಡ್ಗೆ ಒಂದು ಟೋಕನ್ ಕೊಡಿ.",
+          "expected_kn": [
+            "ಟೋಕನ್ ಕೊಡಿ",
+            "ಒಂದು ಟೋಕನ್"
+          ],
+          "hint_kn": "ವೈಟ್ಫೀಲ್ಡ್ಗೆ ಒಂದು ಟೋಕನ್ ಕೊಡಿ ಎಂದು ಕೇಳಿ.",
+          "hint_en": "Ask ವೈಟ್ಫೀಲ್ಡ್ಗೆ ಒಂದು ಟೋಕನ್ ಕೊಡಿ (vaiṭphīlḍge ondu ṭōkan koḍi), 'one token to Whitefield, please'."
+        }
+      ]
+    },
+    {
+      "id": "which_side",
+      "tutor_kn": "ತಗೊಳ್ಳಿ.",
+      "tutor_en": "Here you are. Ask which side you should go.",
+      "goal_en": "The student asks which way to go: ಯಾವ ಕಡೆ ಹೋಗಬೇಕು?",
+      "expected_kn": [
+        "ಯಾವ ಕಡೆ ಹೋಗಬೇಕು",
+        "ಯಾವ ಕಡೆ ಹೋಗ್ಬೇಕು",
+        "ಯಾವ ಕಡೆ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಯಾವ ಕಡೆ ಹೋಗಬೇಕು ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಯಾವ ಕಡೆ ಹೋಗಬೇಕು (yāva kaḍe hōgabēku), 'which side should I go?'. ಕಡೆ (kaḍe) is 'side' or 'direction'.",
+      "repeat_en": "which side should I go?",
+      "max_attempts": 3
+    },
+    {
+      "id": "change_line",
+      "tutor_kn": "ಮೇಲೆ ಹೋಗಿ. ಮೆಜೆಸ್ಟಿಕ್ನಲ್ಲಿ ಇಳಿದು ಪರ್ಪಲ್ ಲೈನ್ ಹತ್ತಿ.",
+      "tutor_en": "Go upstairs. Get off at Majestic and take the purple line. Check it with a question: get off at Majestic?",
+      "goal_en": "The student checks the instruction: ಮೆಜೆಸ್ಟಿಕ್ನಲ್ಲಿ ಇಳೀಬೇಕಾ?",
+      "expected_kn": [
+        "ಇಳೀಬೇಕಾ",
+        "ಇಳಿಬೇಕಾ",
+        "ಇಳಿಯಬೇಕಾ",
+        "ಇಳೀಬೇಕ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಮೆಜೆಸ್ಟಿಕ್ನಲ್ಲಿ ಇಳೀಬೇಕಾ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಮೆಜೆಸ್ಟಿಕ್ನಲ್ಲಿ ಇಳೀಬೇಕಾ (mejesṭiknalli iḷībēkā), 'I get off at Majestic?'. ಇಳಿ (iḷi) is 'get off'; ಹತ್ತು (hattu) is 'get on'.",
+      "repeat_en": "I get off at Majestic?",
+      "max_attempts": 3,
+      "variants": [
+        {
+          "tutor_kn": "ಮೇಲೆ ಹೋಗಿ. ಎಂಜಿ ರೋಡ್ನಲ್ಲಿ ಇಳಿದು ಆಟೋ ತಗೊಳ್ಳಿ.",
+          "tutor_en": "Go upstairs. Get off at MG Road and take an auto. Check it with a question: get off at MG Road?",
+          "goal_en": "The student checks the instruction: ಎಂಜಿ ರೋಡ್ನಲ್ಲಿ ಇಳೀಬೇಕಾ?",
+          "expected_kn": [
+            "ಇಳೀಬೇಕಾ",
+            "ಇಳಿಬೇಕಾ",
+            "ಇಳಿಯಬೇಕಾ",
+            "ಇಳೀಬೇಕ"
+          ],
+          "hint_kn": "ಎಂಜಿ ರೋಡ್ನಲ್ಲಿ ಇಳೀಬೇಕಾ ಎಂದು ಕೇಳಿ.",
+          "hint_en": "Ask ಎಂಜಿ ರೋಡ್ನಲ್ಲಿ ಇಳೀಬೇಕಾ (enji rōḍnalli iḷībēkā), 'I get off at MG Road?'."
+        },
+        {
+          "tutor_kn": "ಕೆಳಗೆ ಹೋಗಿ. ಕಬ್ಬನ್ ಪಾರ್ಕ್ನಲ್ಲಿ ಇಳೀರಿ.",
+          "tutor_en": "Go downstairs. Get off at Cubbon Park. Check it with a question: get off at Cubbon Park?",
+          "goal_en": "The student checks the instruction: ಕಬ್ಬನ್ ಪಾರ್ಕ್ನಲ್ಲಿ ಇಳೀಬೇಕಾ?",
+          "expected_kn": [
+            "ಇಳೀಬೇಕಾ",
+            "ಇಳಿಬೇಕಾ",
+            "ಇಳಿಯಬೇಕಾ",
+            "ಇಳೀಬೇಕ"
+          ],
+          "hint_kn": "ಕಬ್ಬನ್ ಪಾರ್ಕ್ನಲ್ಲಿ ಇಳೀಬೇಕಾ ಎಂದು ಕೇಳಿ.",
+          "hint_en": "Ask ಕಬ್ಬನ್ ಪಾರ್ಕ್ನಲ್ಲಿ ಇಳೀಬೇಕಾ (kabban pārknalli iḷībēkā), 'I get off at Cubbon Park?'."
+        }
+      ]
+    },
+    {
+      "id": "how_many",
+      "tutor_kn": "ಹೂಂ, ಅಲ್ಲೇ ಇಳೀರಿ.",
+      "tutor_en": "Yes, get off right there. Ask how many stations it is.",
+      "goal_en": "The student asks how many stations: ಎಷ್ಟು ಸ್ಟೇಷನ್ ಆಗುತ್ತೆ?",
+      "expected_kn": [
+        "ಎಷ್ಟು ಸ್ಟೇಷನ್",
+        "ಎಷ್ಟು ಸ್ಟಾಪ್",
+        "ಎಷ್ಟು ನಿಲ್ದಾಣ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಎಷ್ಟು ಸ್ಟೇಷನ್ ಆಗುತ್ತೆ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಎಷ್ಟು ಸ್ಟೇಷನ್ ಆಗುತ್ತೆ (eshṭu sṭēshan āgutte), 'how many stations is it?'.",
+      "repeat_en": "how many stations is it?",
+      "max_attempts": 3
+    },
+    {
+      "id": "repeat_number",
+      "tutor_kn": "ಐದು ಸ್ಟೇಷನ್.",
+      "tutor_en": "Five stations. Say the number back to check you heard it.",
+      "goal_en": "The student repeats the number: ಐದು.",
+      "expected_kn": [
+        "ಐದು"
+      ],
+      "match": "contains",
+      "hint_kn": "ಐದು ಸ್ಟೇಷನ್ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಐದು ಸ್ಟೇಷನ್ (aidu sṭēshan), 'five stations'.",
+      "repeat_en": "five stations",
+      "max_attempts": 3,
+      "variants": [
+        {
+          "tutor_kn": "ಮೂರು ಸ್ಟೇಷನ್.",
+          "tutor_en": "Three stations. Say the number back to check.",
+          "goal_en": "The student repeats the number: ಮೂರು.",
+          "expected_kn": [
+            "ಮೂರು"
+          ],
+          "hint_kn": "ಮೂರು ಸ್ಟೇಷನ್ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಮೂರು ಸ್ಟೇಷನ್ (mūru sṭēshan), 'three stations'."
+        },
+        {
+          "tutor_kn": "ಏಳು ಸ್ಟೇಷನ್.",
+          "tutor_en": "Seven stations. Say the number back to check.",
+          "goal_en": "The student repeats the number: ಏಳು.",
+          "expected_kn": [
+            "ಏಳು"
+          ],
+          "hint_kn": "ಏಳು ಸ್ಟೇಷನ್ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಏಳು ಸ್ಟೇಷನ್ (ēḷu sṭēshan), 'seven stations'."
+        }
+      ]
+    },
+    {
+      "id": "friend_call",
+      "tutor_kn": "ಹಲೋ, ಎಲ್ಲಿದ್ದೀಯಾ?",
+      "tutor_en": "Your friend calls: hello, where are you? Say I'm in the metro, I'll come in ten minutes.",
+      "goal_en": "The student says they are on the metro and will arrive in ten minutes: ಮೆಟ್ರೋದಲ್ಲಿ ಇದ್ದೀನಿ, ಹತ್ತು ನಿಮಿಷದಲ್ಲಿ ಬರ್ತೀನಿ.",
+      "expected_kn": [
+        "ಮೆಟ್ರೋದಲ್ಲಿ ಇದ್ದೀನಿ",
+        "ಮೆಟ್ರೋಲಿ ಇದ್ದೀನಿ",
+        "ಮೆಟ್ರೋದಲ್ಲಿ ಇದ್ದೇನೆ",
+        "ಮೆಟ್ರೋಲ್ಲಿ ಇದ್ದೀನಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಮೆಟ್ರೋದಲ್ಲಿ ಇದ್ದೀನಿ, ಹತ್ತು ನಿಮಿಷದಲ್ಲಿ ಬರ್ತೀನಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಮೆಟ್ರೋದಲ್ಲಿ ಇದ್ದೀನಿ, ಹತ್ತು ನಿಮಿಷದಲ್ಲಿ ಬರ್ತೀನಿ (meṭrōdalli iddīni, hattu nimishadalli bartīni), 'I'm in the metro, I'll come in ten minutes'. Speakers often shorten -ದಲ್ಲಿ (-dalli) to -ಲಿ (-li): ಮೆಟ್ರೋಲಿ (meṭrōli).",
+      "repeat_en": "I'm in the metro, I'll come in ten minutes",
+      "max_attempts": 3,
+      "variants": [
+        {
+          "tutor_kn": "ಹಲೋ, ಎಲ್ಲಿದ್ದೀಯಾ? ಸಿನಿಮಾ ಶುರು ಆಗ್ತಿದೆ!",
+          "tutor_en": "Your friend calls: where are you? The film is starting! Say I'm in the metro, I'll come in five minutes.",
+          "goal_en": "The student says they are on the metro and will arrive in five minutes: ಮೆಟ್ರೋದಲ್ಲಿ ಇದ್ದೀನಿ, ಐದು ನಿಮಿಷದಲ್ಲಿ ಬರ್ತೀನಿ.",
+          "expected_kn": [
+            "ಐದು ನಿಮಿಷದಲ್ಲಿ ಬರ್ತೀನಿ",
+            "ಮೆಟ್ರೋದಲ್ಲಿ ಇದ್ದೀನಿ",
+            "ಮೆಟ್ರೋಲಿ ಇದ್ದೀನಿ"
+          ],
+          "hint_kn": "ಮೆಟ್ರೋದಲ್ಲಿ ಇದ್ದೀನಿ, ಐದು ನಿಮಿಷದಲ್ಲಿ ಬರ್ತೀನಿ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಮೆಟ್ರೋದಲ್ಲಿ ಇದ್ದೀನಿ, ಐದು ನಿಮಿಷದಲ್ಲಿ ಬರ್ತೀನಿ (meṭrōdalli iddīni, aidu nimishadalli bartīni), 'I'm in the metro, I'll come in five minutes'."
+        }
+      ]
+    },
+    {
+      "id": "goodbye",
+      "tutor_kn": "ಸರಿ, ಬೇಗ ಬಾ. ಬೈ!",
+      "tutor_en": "Okay, come quickly. Bye! Say okay, bye.",
+      "goal_en": "The student says goodbye: ಸರಿ, ಬೈ.",
+      "expected_kn": [
+        "ಸರಿ",
+        "ಬೈ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಸರಿ, ಬೈ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಸರಿ, ಬೈ (sari, bai), 'okay, bye'.",
+      "repeat_en": "okay, bye",
+      "max_attempts": 3
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "family_l2_phone",
+  "title": "A phone call home",
+  "track": "family",
+  "level": 2,
+  "register": "colloquial",
+  "reviewed": false,
+  "requires": [
+    "family_l1_morning"
+  ],
+  "functions": [
+    "answer the phone",
+    "say what you have done",
+    "say how you feel",
+    "say when you will visit"
+  ],
+  "summary_en": "You live away from home and your mother calls. Her questions change each time; tell her you've eaten, how you are, and when you'll visit.",
+  "steps": [
+    {
+      "id": "hello",
+      "tutor_kn": "ಹಲೋ? ನಾನು ಅಮ್ಮ.",
+      "tutor_en": "Hello? It's mother. Answer: hello, mother, tell me.",
+      "goal_en": "The student answers the phone: ಹಲೋ ಅಮ್ಮ, ಹೇಳು.",
+      "expected_kn": [
+        "ಹಲೋ ಅಮ್ಮ",
+        "ಹೇಳು ಅಮ್ಮ",
+        "ಹೇಳಮ್ಮ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಹಲೋ ಅಮ್ಮ, ಹೇಳು ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಹಲೋ ಅಮ್ಮ, ಹೇಳು (halō amma, hēḷu), 'hello mother, tell me'. ಹೇಳು (hēḷu) 'tell me' is how people answer a family call.",
+      "repeat_en": "hello mother, tell me",
+      "max_attempts": 3
+    },
+    {
+      "id": "ate",
+      "tutor_kn": "ಊಟ ಆಯ್ತಾ?",
+      "tutor_en": "Have you eaten? Say yes, I've eaten.",
+      "goal_en": "The student says they have eaten: ಹೂಂ, ಊಟ ಆಯ್ತು.",
+      "expected_kn": [
+        "ಊಟ ಆಯ್ತು",
+        "ಆಯ್ತು",
+        "ಊಟ ಮಾಡಿದೆ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಹೂಂ, ಊಟ ಆಯ್ತು ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಹೂಂ, ಊಟ ಆಯ್ತು (hūm, ūṭa āytu), 'yes, I've eaten'.",
+      "repeat_en": "yes, I've eaten",
+      "max_attempts": 3,
+      "variants": [
+        {
+          "tutor_kn": "ಏನು ತಿಂದೆ ಇವತ್ತು?",
+          "tutor_en": "What did you eat today? Say rice and sambar.",
+          "goal_en": "The student says they ate rice and sambar: ಅನ್ನ ಸಾಂಬಾರ್ ತಿಂದೆ.",
+          "expected_kn": [
+            "ಅನ್ನ ಸಾಂಬಾರ್ ತಿಂದೆ",
+            "ಅನ್ನ ಸಾಂಬಾರ್",
+            "ಅನ್ನ ಸಾರು ತಿಂದೆ"
+          ],
+          "hint_kn": "ಅನ್ನ ಸಾಂಬಾರ್ ತಿಂದೆ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಅನ್ನ ಸಾಂಬಾರ್ ತಿಂದೆ (anna sāmbār tinde), 'I ate rice and sambar'. ತಿಂದೆ (tinde) is 'I ate'."
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "tutor_kn": "ಹುಷಾರಾಗಿದ್ದೀಯಾ? ಧ್ವನಿ ಯಾಕೋ ಬೇರೆ ತರ ಇದೆ.",
+      "tutor_en": "Are you keeping well? Your voice sounds different. Say you have a slight cold.",
+      "goal_en": "The student says they have a slight cold: ಸ್ವಲ್ಪ ಶೀತ ಆಗಿದೆ.",
+      "expected_kn": [
+        "ಶೀತ ಆಗಿದೆ",
+        "ಸ್ವಲ್ಪ ಶೀತ",
+        "ಜಲದೋಷ ಆಗಿದೆ",
+        "ಕೋಲ್ಡ್ ಆಗಿದೆ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಸ್ವಲ್ಪ ಶೀತ ಆಗಿದೆ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಸ್ವಲ್ಪ ಶೀತ ಆಗಿದೆ (svalpa shīta āgide), 'I have a slight cold'. ಶೀತ (shīta) is a cold.",
+      "repeat_en": "I have a slight cold",
+      "max_attempts": 3,
+      "variants": [
+        {
+          "tutor_kn": "ಹುಷಾರಾಗಿದ್ದೀಯಾ? ತುಂಬಾ ಸುಸ್ತಾಗಿರೋ ತರ ಕಾಣ್ತೀಯಾ.",
+          "tutor_en": "Are you keeping well? You sound very tired. Say yes, there's a lot of work.",
+          "goal_en": "The student says there is a lot of work: ಹೂಂ, ತುಂಬಾ ಕೆಲಸ ಇದೆ.",
+          "expected_kn": [
+            "ತುಂಬಾ ಕೆಲಸ ಇದೆ",
+            "ಕೆಲಸ ಜಾಸ್ತಿ",
+            "ತುಂಬಾ ಕೆಲಸ"
+          ],
+          "hint_kn": "ಹೂಂ, ತುಂಬಾ ಕೆಲಸ ಇದೆ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಹೂಂ, ತುಂಬಾ ಕೆಲಸ ಇದೆ (hūm, tumbā kelasa ide), 'yes, there's a lot of work'."
+        },
+        {
+          "tutor_kn": "ಹುಷಾರಾಗಿದ್ದೀಯಾ?",
+          "tutor_en": "Are you keeping well? Say yes, I'm fine, don't worry.",
+          "goal_en": "The student reassures her: ಹೂಂ, ಚೆನ್ನಾಗಿದ್ದೀನಿ, ಯೋಚನೆ ಮಾಡಬೇಡ.",
+          "expected_kn": [
+            "ಚೆನ್ನಾಗಿದ್ದೀನಿ",
+            "ಆರಾಮಾಗಿದ್ದೀನಿ",
+            "ಚೆನ್ನಾಗಿದ್ದೇನೆ"
+          ],
+          "hint_kn": "ಹೂಂ, ಚೆನ್ನಾಗಿದ್ದೀನಿ, ಯೋಚನೆ ಮಾಡಬೇಡ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಹೂಂ, ಚೆನ್ನಾಗಿದ್ದೀನಿ, ಯೋಚನೆ ಮಾಡಬೇಡ (hūm, chennāgiddīni, yōchane māḍabēḍa), 'yes, I'm fine, don't worry'."
+        }
+      ]
+    },
+    {
+      "id": "visit_when",
+      "tutor_kn": "ಊರಿಗೆ ಯಾವಾಗ ಬರ್ತೀಯಾ?",
+      "tutor_en": "When are you coming home? Say next week.",
+      "goal_en": "The student says they will come next week: ಮುಂದಿನ ವಾರ ಬರ್ತೀನಿ.",
+      "expected_kn": [
+        "ಮುಂದಿನ ವಾರ ಬರ್ತೀನಿ",
+        "ಮುಂದಿನ ವಾರ",
+        "ಮುಂದಿನ ವಾರ ಬರುತ್ತೇನೆ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಮುಂದಿನ ವಾರ ಬರ್ತೀನಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಮುಂದಿನ ವಾರ ಬರ್ತೀನಿ (mundina vāra bartīni), 'I'll come next week'. ಊರು (ūru) is your home town.",
+      "repeat_en": "I'll come next week",
+      "max_attempts": 3,
+      "variants": [
+        {
+          "tutor_kn": "ಊರಿಗೆ ಯಾವಾಗ ಬರ್ತೀಯಾ? ದೀಪಾವಳಿಗೆ ಬರ್ತೀಯಾ?",
+          "tutor_en": "When are you coming home? For Deepavali? Say yes, I'll come for Deepavali.",
+          "goal_en": "The student says they will come for Deepavali: ಹೂಂ, ದೀಪಾವಳಿಗೆ ಬರ್ತೀನಿ.",
+          "expected_kn": [
+            "ದೀಪಾವಳಿಗೆ ಬರ್ತೀನಿ",
+            "ದೀಪಾವಳಿಗೆ",
+            "ದೀಪಾವಳಿಗೆ ಬರುತ್ತೇನೆ"
+          ],
+          "hint_kn": "ಹೂಂ, ದೀಪಾವಳಿಗೆ ಬರ್ತೀನಿ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಹೂಂ, ದೀಪಾವಳಿಗೆ ಬರ್ತೀನಿ (hūm, dīpāvaḷige bartīni), 'yes, I'll come for Deepavali'."
+        }
+      ]
+    },
+    {
+      "id": "goodbye",
+      "tutor_kn": "ಸರಿ, ಹುಷಾರಾಗಿರು. ಇಡ್ತೀನಿ.",
+      "tutor_en": "Okay, take care. I'll hang up. Say bye, mother.",
+      "goal_en": "The student says goodbye: ಸರಿ ಅಮ್ಮ, ಬೈ.",
+      "expected_kn": [
+        "ಬೈ ಅಮ್ಮ",
+        "ಸರಿ ಅಮ್ಮ",
+        "ಬೈ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಸರಿ ಅಮ್ಮ, ಬೈ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಸರಿ ಅಮ್ಮ, ಬೈ (sari amma, bai), 'okay mother, bye'. ಇಡ್ತೀನಿ (iḍtīni), 'I'll put it down', is how Kannada speakers end a call.",
+      "repeat_en": "okay mother, bye",
+      "max_attempts": 3
+    }
+  ]
+}

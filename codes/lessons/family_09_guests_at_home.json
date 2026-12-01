@@ -1,0 +1,119 @@
+{
+  "id": "family_l1_guests",
+  "title": "Guests at home: welcome, sit, have coffee",
+  "track": "family",
+  "level": 1,
+  "register": "colloquial",
+  "reviewed": false,
+  "requires": [
+    "family_l1_morning"
+  ],
+  "functions": [
+    "welcome a guest",
+    "offer food and drink politely",
+    "ask after someone's family",
+    "see a guest off"
+  ],
+  "summary_en": "Welcome an older relative to your home: invite them in, ask them to sit, offer coffee, ask after the family and see them off. With elders use the polite ನೀವು (nīvu) forms ending in -ರಿ (-ri) or -ಇ (-i).",
+  "steps": [
+    {
+      "id": "come_in",
+      "tutor_kn": "ಡಿಂಗ್ ಡಾಂಗ್! ನಾನು ನಿಮ್ಮ ಚಿಕ್ಕಪ್ಪ. ನಿಮ್ಮ ಮನೆಗೆ ಬಂದಿದ್ದೀನಿ.",
+      "tutor_en": "Ding dong! I am your uncle and I have come to your house. Welcome me in.",
+      "goal_en": "The student welcomes the guest: ಬನ್ನಿ, ಒಳಗೆ ಬನ್ನಿ.",
+      "expected_kn": [
+        "ಒಳಗೆ ಬನ್ನಿ",
+        "ಬನ್ನಿ ಬನ್ನಿ",
+        "ಬನ್ನಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಬನ್ನಿ ಬನ್ನಿ, ಒಳಗೆ ಬನ್ನಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಬನ್ನಿ ಬನ್ನಿ, ಒಳಗೆ ಬನ್ನಿ (banni banni, oḷage banni), 'come, come, please come in'. Saying ಬನ್ನಿ (banni) twice sounds warm.",
+      "repeat_en": "come, come, please come in",
+      "max_attempts": 3
+    },
+    {
+      "id": "sit_down",
+      "tutor_kn": "ಎಷ್ಟು ದಿನ ಆಯ್ತು ನಿನ್ನನ್ನು ನೋಡಿ!",
+      "tutor_en": "It's been so long since I saw you! Ask him to sit down.",
+      "goal_en": "The student asks the guest to sit: ಕೂತ್ಕೊಳ್ಳಿ.",
+      "expected_kn": [
+        "ಕೂತ್ಕೊಳ್ಳಿ",
+        "ಕೂತ್ಕೊಳಿ",
+        "ಕುಳಿತುಕೊಳ್ಳಿ",
+        "ಕೂತ್ಕೋಳಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಕೂತ್ಕೊಳ್ಳಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಕೂತ್ಕೊಳ್ಳಿ (kūtkoḷḷi), 'please sit down'. ಕೂತ್ಕೊಳ್ಳಿ (kūtkoḷḷi) is the spoken form of ಕುಳಿತುಕೊಳ್ಳಿ (kuḷitukoḷḷi).",
+      "repeat_en": "please sit down",
+      "max_attempts": 3
+    },
+    {
+      "id": "offer_coffee",
+      "tutor_kn": "ಥ್ಯಾಂಕ್ಸ್. ಆಹಾ, ಮನೆ ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ.",
+      "tutor_en": "Thanks. Ah, the house is lovely. Offer him coffee or tea.",
+      "goal_en": "The student offers a drink: ಕಾಫಿ ಕುಡೀತೀರಾ, ಟೀ ಕುಡೀತೀರಾ?",
+      "expected_kn": [
+        "ಕಾಫಿ ಕುಡೀತೀರಾ",
+        "ಟೀ ಕುಡೀತೀರಾ",
+        "ಕಾಫಿ ಟೀ",
+        "ಕಾಫಿ ಬೇಕಾ",
+        "ಏನ್ ತಗೋತೀರಾ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಕಾಫಿ ಕುಡೀತೀರಾ, ಟೀ ಕುಡೀತೀರಾ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಕಾಫಿ ಕುಡೀತೀರಾ, ಟೀ ಕುಡೀತೀರಾ (kāphi kuḍītīrā, ṭī kuḍītīrā), 'will you have coffee or tea?'. ಕುಡೀತೀರಾ? (kuḍītīrā?) is a polite 'will you drink?'.",
+      "repeat_en": "will you have coffee or tea?",
+      "max_attempts": 3
+    },
+    {
+      "id": "family_how",
+      "tutor_kn": "ಕಾಫಿ ಸಾಕು, ಸ್ವಲ್ಪ ಸಕ್ಕರೆ ಕಮ್ಮಿ.",
+      "tutor_en": "Coffee is fine, a little less sugar. Now ask how everyone at his home is.",
+      "goal_en": "The student asks after the family: ಮನೇಲಿ ಎಲ್ಲರೂ ಹೇಗಿದ್ದಾರೆ?",
+      "expected_kn": [
+        "ಎಲ್ಲರೂ ಹೇಗಿದ್ದಾರೆ",
+        "ಎಲ್ಲಾರು ಹೇಗಿದ್ದಾರೆ",
+        "ಮನೆಯಲ್ಲಿ ಎಲ್ಲರೂ ಹೇಗಿದ್ದಾರೆ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಮನೇಲಿ ಎಲ್ಲರೂ ಹೇಗಿದ್ದಾರೆ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಮನೇಲಿ ಎಲ್ಲರೂ ಹೇಗಿದ್ದಾರೆ (manēli ellarū hēgiddāre), 'how is everyone at home?'. ಎಲ್ಲರೂ (ellarū) means 'everyone'.",
+      "repeat_en": "how is everyone at home?",
+      "max_attempts": 3
+    },
+    {
+      "id": "stay_lunch",
+      "tutor_kn": "ಎಲ್ಲರೂ ಚೆನ್ನಾಗಿದ್ದಾರೆ. ಸರಿ, ನಾನು ಹೊರಡ್ತೀನಿ.",
+      "tutor_en": "Everyone is well. Okay, I'll be leaving. Ask him to stay and have lunch first.",
+      "goal_en": "The student invites the guest to eat first: ಊಟ ಮಾಡ್ಕೊಂಡು ಹೋಗಿ.",
+      "expected_kn": [
+        "ಊಟ ಮಾಡ್ಕೊಂಡು ಹೋಗಿ",
+        "ಊಟ ಮಾಡಿಕೊಂಡು ಹೋಗಿ",
+        "ಊಟ ಮಾಡ್ಕೊಂಡ್ ಹೋಗಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಊಟ ಮಾಡ್ಕೊಂಡು ಹೋಗಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಊಟ ಮಾಡ್ಕೊಂಡು ಹೋಗಿ (ūṭa māḍkoṇḍu hōgi), 'please have lunch before you go'. -ಕೊಂಡು ಹೋಗಿ (-koṇḍu hōgi) is 'do it and then go'.",
+      "repeat_en": "please have lunch before you go",
+      "max_attempts": 3
+    },
+    {
+      "id": "goodbye",
+      "tutor_kn": "ಇನ್ನೊಂದ್ಸಲ ಬರ್ತೀನಿ. ಬರ್ತೀನಿ!",
+      "tutor_en": "Another time. I'll be going! See him off: please come again.",
+      "goal_en": "The student says goodbye: ಮತ್ತೆ ಬನ್ನಿ.",
+      "expected_kn": [
+        "ಮತ್ತೆ ಬನ್ನಿ",
+        "ಮತ್ತೆ ಬನ್ನಿ ಚಿಕ್ಕಪ್ಪ",
+        "ಹುಷಾರಾಗಿ ಹೋಗಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಮತ್ತೆ ಬನ್ನಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಮತ್ತೆ ಬನ್ನಿ (matte banni), 'please come again'. ಚಿಕ್ಕಪ್ಪ (chikkappa) is father's younger brother, or any uncle you are close to.",
+      "repeat_en": "please come again",
+      "max_attempts": 3
+    }
+  ]
+}

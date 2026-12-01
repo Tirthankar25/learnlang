@@ -1,0 +1,193 @@
+{
+  "id": "shopping_l2_kirana",
+  "title": "At the kirana shop: a list that changes",
+  "track": "shopping",
+  "level": 2,
+  "register": "colloquial",
+  "reviewed": false,
+  "requires": [
+    "shopping_l1_vegetables"
+  ],
+  "functions": [
+    "ask for items and quantities",
+    "react when something has run out",
+    "ask for home delivery",
+    "say where you live"
+  ],
+  "summary_en": "Buy groceries at the corner shop. What you need, what has run out and where you live change each time; ask for home delivery and to put it on your account.",
+  "steps": [
+    {
+      "id": "item",
+      "tutor_kn": "ಬನ್ನಿ ಸಾರ್. ಏನು ಕೊಡಲಿ?",
+      "tutor_en": "Come, sir. What shall I give you? Ask for one kilo of rice.",
+      "goal_en": "The student asks for a kilo of rice: ಒಂದು ಕೆಜಿ ಅಕ್ಕಿ ಕೊಡಿ.",
+      "expected_kn": [
+        "ಕೆಜಿ ಅಕ್ಕಿ ಕೊಡಿ",
+        "ಅಕ್ಕಿ ಕೊಡಿ",
+        "ಕೆಜಿ ಅಕ್ಕಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಒಂದು ಕೆಜಿ ಅಕ್ಕಿ ಕೊಡಿ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಒಂದು ಕೆಜಿ ಅಕ್ಕಿ ಕೊಡಿ (ondu keji akki koḍi), 'give me one kilo of rice'. ಅಕ್ಕಿ (akki) is uncooked rice; cooked rice is ಅನ್ನ (anna).",
+      "repeat_en": "give me one kilo of rice",
+      "max_attempts": 3,
+      "variants": [
+        {
+          "tutor_kn": "ಬನ್ನಿ ಸಾರ್. ಏನು ಕೊಡಲಿ?",
+          "tutor_en": "Come, sir. What shall I give you? Ask for half a litre of oil.",
+          "goal_en": "The student asks for half a litre of oil: ಅರ್ಧ ಲೀಟರ್ ಎಣ್ಣೆ ಕೊಡಿ.",
+          "expected_kn": [
+            "ಅರ್ಧ ಲೀಟರ್ ಎಣ್ಣೆ",
+            "ಎಣ್ಣೆ ಕೊಡಿ",
+            "ಅರ್ಧ ಲೀಟರ್ ಆಯಿಲ್"
+          ],
+          "hint_kn": "ಅರ್ಧ ಲೀಟರ್ ಎಣ್ಣೆ ಕೊಡಿ ಎಂದು ಕೇಳಿ.",
+          "hint_en": "Ask ಅರ್ಧ ಲೀಟರ್ ಎಣ್ಣೆ ಕೊಡಿ (ardha līṭar eṇṇe koḍi), 'give me half a litre of oil'. ಎಣ್ಣೆ (eṇṇe) is oil."
+        },
+        {
+          "tutor_kn": "ಬನ್ನಿ ಸಾರ್. ಏನು ಕೊಡಲಿ?",
+          "tutor_en": "Come, sir. What shall I give you? Ask for two packets of milk.",
+          "goal_en": "The student asks for two packets of milk: ಎರಡು ಪ್ಯಾಕೆಟ್ ಹಾಲು ಕೊಡಿ.",
+          "expected_kn": [
+            "ಎರಡು ಪ್ಯಾಕೆಟ್ ಹಾಲು",
+            "ಪ್ಯಾಕೆಟ್ ಹಾಲು ಕೊಡಿ",
+            "ಎರಡು ಹಾಲು"
+          ],
+          "hint_kn": "ಎರಡು ಪ್ಯಾಕೆಟ್ ಹಾಲು ಕೊಡಿ ಎಂದು ಕೇಳಿ.",
+          "hint_en": "Ask ಎರಡು ಪ್ಯಾಕೆಟ್ ಹಾಲು ಕೊಡಿ (eraḍu pyākeṭ hālu koḍi), 'give me two packets of milk'."
+        }
+      ]
+    },
+    {
+      "id": "sold_out",
+      "tutor_kn": "ಇನ್ನೇನು? ಸಕ್ಕರೆನಾ? ಸಕ್ಕರೆ ಖಾಲಿ ಆಗಿದೆ ಸಾರ್.",
+      "tutor_en": "What else? Sugar? Sugar has run out, sir. Ask when it will come.",
+      "goal_en": "The student asks when it will come: ಯಾವಾಗ ಬರುತ್ತೆ?",
+      "expected_kn": [
+        "ಯಾವಾಗ ಬರುತ್ತೆ",
+        "ಯಾವಾಗ ಬರುತ್ತದೆ",
+        "ಯಾವಾಗ ಬರುತ್ತ",
+        "ಯಾವಾಗ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಯಾವಾಗ ಬರುತ್ತೆ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಯಾವಾಗ ಬರುತ್ತೆ (yāvāga barutte), 'when will it come?'. ಖಾಲಿ (khāli) means empty or sold out.",
+      "repeat_en": "when will it come?",
+      "max_attempts": 3,
+      "variants": [
+        {
+          "tutor_kn": "ಇನ್ನೇನು? ಆ ಬ್ರ್ಯಾಂಡ್ ಟೀ ಪುಡಿ ಇಲ್ಲ ಸಾರ್, ಬೇರೆ ಬ್ರ್ಯಾಂಡ್ ಇದೆ.",
+          "tutor_en": "What else? That brand of tea powder isn't there, sir; there's another brand. Say fine, give me that.",
+          "goal_en": "The student accepts the other one: ಪರವಾಗಿಲ್ಲ, ಅದೇ ಕೊಡಿ.",
+          "expected_kn": [
+            "ಅದೇ ಕೊಡಿ",
+            "ಅದನ್ನೇ ಕೊಡಿ",
+            "ಪರವಾಗಿಲ್ಲ"
+          ],
+          "hint_kn": "ಪರವಾಗಿಲ್ಲ, ಅದೇ ಕೊಡಿ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಪರವಾಗಿಲ್ಲ, ಅದೇ ಕೊಡಿ (paravāgilla, adē koḍi), 'no problem, give me that one'. ಪರವಾಗಿಲ್ಲ (paravāgilla) is 'never mind, it's fine'."
+        },
+        {
+          "tutor_kn": "ಇನ್ನೇನು? ತೊಗರಿ ಬೇಳೆ ಖಾಲಿ ಸಾರ್, ಸಂಜೆ ಬರುತ್ತೆ.",
+          "tutor_en": "What else? Toor dal has run out, sir; it comes this evening. Say okay, I'll come in the evening.",
+          "goal_en": "The student says they will come in the evening: ಸರಿ, ಸಂಜೆ ಬರ್ತೀನಿ.",
+          "expected_kn": [
+            "ಸಂಜೆ ಬರ್ತೀನಿ",
+            "ಸಂಜೆ ಬರುತ್ತೇನೆ",
+            "ಸಂಜೆ ಬರ್ತೀನ"
+          ],
+          "hint_kn": "ಸರಿ, ಸಂಜೆ ಬರ್ತೀನಿ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಸರಿ, ಸಂಜೆ ಬರ್ತೀನಿ (sari, sanje bartīni), 'okay, I'll come in the evening'. ಸಂಜೆ (sanje) is evening."
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "tutor_kn": "ಇಷ್ಟೇನಾ? ಐಟಮ್ಸ್ ಜಾಸ್ತಿ ಇದೆ.",
+      "tutor_en": "Is that all? That's a lot of items. Ask if he will send them home.",
+      "goal_en": "The student asks for home delivery: ಮನೆಗೆ ಕಳಿಸ್ತೀರಾ?",
+      "expected_kn": [
+        "ಮನೆಗೆ ಕಳಿಸ್ತೀರಾ",
+        "ಮನೆಗೆ ಕಳಿಸ್ತೀರ",
+        "ಹೋಮ್ ಡೆಲಿವರಿ ಇದೆಯಾ",
+        "ಮನೆಗೆ ಕಳಿಸಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಮನೆಗೆ ಕಳಿಸ್ತೀರಾ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಮನೆಗೆ ಕಳಿಸ್ತೀರಾ (manege kaḷistīrā), 'will you send it home?'. ಕಳಿಸ್ತೀರಾ? (kaḷistīrā?) is 'will you send?'.",
+      "repeat_en": "will you send it home?",
+      "max_attempts": 3
+    },
+    {
+      "id": "address",
+      "tutor_kn": "ಹೂಂ, ಕಳಿಸ್ತೀನಿ. ಮನೆ ಎಲ್ಲಿ?",
+      "tutor_en": "Yes, I'll send it. Where is your house? Say it's on the third cross.",
+      "goal_en": "The student says the house is on the third cross: ನಮ್ಮ ಮನೆ ಮೂರನೇ ಕ್ರಾಸ್ ಅಲ್ಲಿ ಇದೆ.",
+      "expected_kn": [
+        "ಮೂರನೇ ಕ್ರಾಸ್"
+      ],
+      "match": "contains",
+      "hint_kn": "ನಮ್ಮ ಮನೆ ಮೂರನೇ ಕ್ರಾಸ್ ಅಲ್ಲಿ ಇದೆ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ನಮ್ಮ ಮನೆ ಮೂರನೇ ಕ್ರಾಸ್ ಅಲ್ಲಿ ಇದೆ (namma mane mūranē krās alli ide), 'our house is on the third cross'. Bengaluru addresses use 'main' and 'cross' roads: ಮೂರನೇ (mūranē) is 'third'.",
+      "repeat_en": "our house is on the third cross",
+      "max_attempts": 3,
+      "variants": [
+        {
+          "tutor_kn": "ಹೂಂ, ಕಳಿಸ್ತೀನಿ. ಮನೆ ಎಲ್ಲಿ?",
+          "tutor_en": "Yes, I'll send it. Where is your house? Say it's next to the temple.",
+          "goal_en": "The student says the house is next to the temple: ನಮ್ಮ ಮನೆ ದೇವಸ್ಥಾನದ ಪಕ್ಕ ಇದೆ.",
+          "expected_kn": [
+            "ದೇವಸ್ಥಾನದ ಪಕ್ಕ",
+            "ಟೆಂಪಲ್ ಪಕ್ಕ"
+          ],
+          "hint_kn": "ನಮ್ಮ ಮನೆ ದೇವಸ್ಥಾನದ ಪಕ್ಕ ಇದೆ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ನಮ್ಮ ಮನೆ ದೇವಸ್ಥಾನದ ಪಕ್ಕ ಇದೆ (namma mane dēvasthānada pakka ide), 'our house is next to the temple'. ಪಕ್ಕ (pakka) is 'next to'."
+        },
+        {
+          "tutor_kn": "ಹೂಂ, ಕಳಿಸ್ತೀನಿ. ಮನೆ ಎಲ್ಲಿ?",
+          "tutor_en": "Yes, I'll send it. Where is your house? Say it's opposite the school.",
+          "goal_en": "The student says the house is opposite the school: ನಮ್ಮ ಮನೆ ಸ್ಕೂಲ್ ಎದುರು ಇದೆ.",
+          "expected_kn": [
+            "ಸ್ಕೂಲ್ ಎದುರು",
+            "ಶಾಲೆ ಎದುರು"
+          ],
+          "hint_kn": "ನಮ್ಮ ಮನೆ ಸ್ಕೂಲ್ ಎದುರು ಇದೆ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ನಮ್ಮ ಮನೆ ಸ್ಕೂಲ್ ಎದುರು ಇದೆ (namma mane skūl eduru ide), 'our house is opposite the school'. ಎದುರು (eduru) is 'opposite'."
+        }
+      ]
+    },
+    {
+      "id": "account",
+      "tutor_kn": "ಸರಿ. ಐನೂರು ರೂಪಾಯಿ ಆಯ್ತು.",
+      "tutor_en": "Okay. That's five hundred rupees. Ask him to write it in your account.",
+      "goal_en": "The student asks to put it on account: ಲೆಕ್ಕದಲ್ಲಿ ಬರ್ಕೊಳ್ಳಿ.",
+      "expected_kn": [
+        "ಲೆಕ್ಕದಲ್ಲಿ ಬರ್ಕೊಳ್ಳಿ",
+        "ಲೆಕ್ಕದಲ್ಲಿ ಬರೆದುಕೊಳ್ಳಿ",
+        "ಲೆಕ್ಕಕ್ಕೆ ಬರ್ಕೊಳ್ಳಿ",
+        "ಲೆಕ್ಕದಲ್ಲಿ ಬರೀರಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಲೆಕ್ಕದಲ್ಲಿ ಬರ್ಕೊಳ್ಳಿ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಲೆಕ್ಕದಲ್ಲಿ ಬರ್ಕೊಳ್ಳಿ (lekkadalli barkoḷḷi), 'write it in my account'. Regular customers often pay the corner shop at the end of the month. ಲೆಕ್ಕ (lekka) is the account.",
+      "repeat_en": "write it in my account",
+      "max_attempts": 3
+    },
+    {
+      "id": "goodbye",
+      "tutor_kn": "ಆಯ್ತು ಸಾರ್, ಹುಡುಗನ ಹತ್ರ ಕಳಿಸ್ತೀನಿ.",
+      "tutor_en": "Done, sir, I'll send it with the boy. Say okay, thank you.",
+      "goal_en": "The student says goodbye: ಸರಿ, ಥ್ಯಾಂಕ್ಸ್.",
+      "expected_kn": [
+        "ಸರಿ",
+        "ಥ್ಯಾಂಕ್ಸ್",
+        "ಧನ್ಯವಾದ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಸರಿ, ಥ್ಯಾಂಕ್ಸ್ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಸರಿ, ಥ್ಯಾಂಕ್ಸ್ (sari, thyānks), 'okay, thanks'.",
+      "repeat_en": "okay, thanks",
+      "max_attempts": 3
+    }
+  ]
+}

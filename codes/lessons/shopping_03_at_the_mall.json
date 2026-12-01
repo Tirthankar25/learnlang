@@ -1,0 +1,147 @@
+{
+  "id": "shopping_l1_mall",
+  "title": "At the mall: clothes and the trial room",
+  "track": "shopping",
+  "level": 1,
+  "register": "colloquial",
+  "reviewed": false,
+  "requires": [],
+  "functions": [
+    "say what you want",
+    "describe size and colour",
+    "ask where something is",
+    "ask about a discount"
+  ],
+  "summary_en": "Say what you want to buy, the size and colour, ask for the trial room, ask for a bigger size, ask about a discount and pay by card.",
+  "steps": [
+    {
+      "id": "want_shirt",
+      "tutor_kn": "ನಮಸ್ಕಾರ ಸಾರ್, ಏನು ಬೇಕು?",
+      "tutor_en": "Hello, sir, what do you need? Say you want a shirt.",
+      "goal_en": "The student says they want a shirt: ನನಗೆ ಒಂದು ಶರ್ಟ್ ಬೇಕು.",
+      "expected_kn": [
+        "ಶರ್ಟ್ ಬೇಕು"
+      ],
+      "match": "contains",
+      "hint_kn": "ನನಗೆ ಒಂದು ಶರ್ಟ್ ಬೇಕು ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ನನಗೆ ಒಂದು ಶರ್ಟ್ ಬೇಕು (nanage ondu sharṭ bēku), 'I want a shirt'. ಬೇಕು (bēku) is 'want' or 'need'; ನನಗೆ (nanage) is 'to me'.",
+      "repeat_en": "I want a shirt",
+      "max_attempts": 3
+    },
+    {
+      "id": "size_colour",
+      "tutor_kn": "ಯಾವ ಸೈಜ್? ಯಾವ ಬಣ್ಣ?",
+      "tutor_en": "Which size? Which colour? Say medium, in blue.",
+      "goal_en": "The student gives size and colour: ಮೀಡಿಯಮ್, ನೀಲಿ ಬಣ್ಣ.",
+      "expected_kn": [
+        "ನೀಲಿ ಬಣ್ಣ",
+        "ನೀಲಿ",
+        "ಬ್ಲೂ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಮೀಡಿಯಮ್, ನೀಲಿ ಬಣ್ಣ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಮೀಡಿಯಮ್, ನೀಲಿ ಬಣ್ಣ (mīḍiyam, nīli baṇṇa), 'medium, blue colour'. ಬಣ್ಣ (baṇṇa) is colour; ಕೆಂಪು (kempu) is red, ಬಿಳಿ (biḷi) is white.",
+      "repeat_en": "medium, blue colour",
+      "max_attempts": 3
+    },
+    {
+      "id": "trial_room",
+      "tutor_kn": "ಇದು ನೋಡಿ, ಹೊಸ ಸ್ಟಾಕ್.",
+      "tutor_en": "Look at this one, new stock. Ask where the trial room is.",
+      "goal_en": "The student asks where the trial room is: ಟ್ರಯಲ್ ರೂಮ್ ಎಲ್ಲಿದೆ?",
+      "expected_kn": [
+        "ಟ್ರಯಲ್ ರೂಮ್ ಎಲ್ಲಿದೆ",
+        "ಟ್ರಯಲ್ ರೂಂ ಎಲ್ಲಿದೆ",
+        "ಟ್ರಯಲ್ ರೂಮ್ ಎಲ್ಲಿ",
+        "ಟ್ರಯಲ್ ರೂಂ ಎಲ್ಲಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಟ್ರಯಲ್ ರೂಮ್ ಎಲ್ಲಿದೆ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಟ್ರಯಲ್ ರೂಮ್ ಎಲ್ಲಿದೆ (ṭrayal rūm ellide), 'where is the trial room?'. ಎಲ್ಲಿದೆ (ellide) is 'where is it?'.",
+      "repeat_en": "where is the trial room?",
+      "max_attempts": 3
+    },
+    {
+      "id": "bigger",
+      "tutor_kn": "ಹೇಗಿದೆ? ಸರಿ ಆಯ್ತಾ?",
+      "tutor_en": "How is it? Does it fit? Say it's a little tight, give me a bigger one.",
+      "goal_en": "The student says it is tight and asks for a bigger one: ಸ್ವಲ್ಪ ಟೈಟ್ ಆಗಿದೆ, ದೊಡ್ಡದು ಕೊಡಿ.",
+      "expected_kn": [
+        "ದೊಡ್ಡದು ಕೊಡಿ",
+        "ದೊಡ್ಡ ಸೈಜ್ ಕೊಡಿ",
+        "ಟೈಟ್ ಆಗಿದೆ",
+        "ಲಾರ್ಜ್ ಕೊಡಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಸ್ವಲ್ಪ ಟೈಟ್ ಆಗಿದೆ, ದೊಡ್ಡದು ಕೊಡಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಸ್ವಲ್ಪ ಟೈಟ್ ಆಗಿದೆ, ದೊಡ್ಡದು ಕೊಡಿ (svalpa ṭaiṭ āgide, doḍḍadu koḍi), 'it's a little tight, give me a bigger one'. ದೊಡ್ಡದು (doḍḍadu) 'a big one'; ಚಿಕ್ಕದು (chikkadu) 'a small one'.",
+      "repeat_en": "it's a little tight, give me a bigger one",
+      "max_attempts": 3
+    },
+    {
+      "id": "discount",
+      "tutor_kn": "ಇದು ಲಾರ್ಜ್. ಈಗ ಸರಿ ಇದೆಯಾ?",
+      "tutor_en": "This is a large. Does it fit now? It does. Ask if there is any discount.",
+      "goal_en": "The student asks about a discount: ಏನಾದ್ರೂ ಡಿಸ್ಕೌಂಟ್ ಇದೆಯಾ?",
+      "expected_kn": [
+        "ಡಿಸ್ಕೌಂಟ್ ಇದೆಯಾ",
+        "ಡಿಸ್ಕೌಂಟ್ ಇದ್ಯಾ",
+        "ಆಫರ್ ಇದೆಯಾ",
+        "ಡಿಸ್ಕೌಂಟ್ ಇದೆಯ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಏನಾದ್ರೂ ಡಿಸ್ಕೌಂಟ್ ಇದೆಯಾ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಏನಾದ್ರೂ ಡಿಸ್ಕೌಂಟ್ ಇದೆಯಾ (ēnādrū ḍiskauṇṭ ideyā), 'is there any discount?'. ಏನಾದ್ರೂ (ēnādrū) means 'any' or 'anything'.",
+      "repeat_en": "is there any discount?",
+      "max_attempts": 3
+    },
+    {
+      "id": "card",
+      "tutor_kn": "ಇಪ್ಪತ್ತು ಪರ್ಸೆಂಟ್ ಆಫ್ ಇದೆ. ಬಿಲ್ಲಿಂಗ್ ಅಲ್ಲಿದೆ.",
+      "tutor_en": "Twenty percent off. Billing is over there. At the counter, ask if you can pay by card.",
+      "goal_en": "The student asks if card payment works: ಕಾರ್ಡ್ ಆಗುತ್ತಾ?",
+      "expected_kn": [
+        "ಕಾರ್ಡ್ ಆಗುತ್ತಾ",
+        "ಕಾರ್ಡ್ ಕೊಡಬಹುದಾ",
+        "ಕಾರ್ಡ್ ಅಲ್ಲಿ ಕೊಡಬಹುದಾ",
+        "ಕಾರ್ಡ್ ಆಗುತ್ತ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಕಾರ್ಡ್ ಆಗುತ್ತಾ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಕಾರ್ಡ್ ಆಗುತ್ತಾ (kārḍ āguttā), 'does card work?'. ಆಗುತ್ತಾ? (āguttā?) 'will it do?' is the everyday way to ask if something is possible.",
+      "repeat_en": "does card work?",
+      "max_attempts": 3
+    },
+    {
+      "id": "no_bag",
+      "tutor_kn": "ಹೂಂ, ಆಗುತ್ತೆ. ಬ್ಯಾಗ್ ಬೇಕಾ? ಹತ್ತು ರೂಪಾಯಿ.",
+      "tutor_en": "Yes, it does. Do you want a bag? Ten rupees. Say no, I have a bag.",
+      "goal_en": "The student declines the bag: ಬೇಡ, ನನ್ನ ಹತ್ರ ಬ್ಯಾಗ್ ಇದೆ.",
+      "expected_kn": [
+        "ಬ್ಯಾಗ್ ಇದೆ",
+        "ಬೇಡ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಬೇಡ, ನನ್ನ ಹತ್ರ ಬ್ಯಾಗ್ ಇದೆ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಬೇಡ, ನನ್ನ ಹತ್ರ ಬ್ಯಾಗ್ ಇದೆ (bēḍa, nanna hatra byāg ide), 'no, I have a bag'. ಬೇಡ (bēḍa) is 'don't want'; ನನ್ನ ಹತ್ರ (nanna hatra) is 'with me'.",
+      "repeat_en": "no, I have a bag",
+      "max_attempts": 3
+    },
+    {
+      "id": "goodbye",
+      "tutor_kn": "ಥ್ಯಾಂಕ್ ಯು ಸಾರ್, ಮತ್ತೆ ಬನ್ನಿ.",
+      "tutor_en": "Thank you, sir, come again. Say thanks, I'll be off.",
+      "goal_en": "The student says goodbye: ಥ್ಯಾಂಕ್ಸ್, ಬರ್ತೀನಿ.",
+      "expected_kn": [
+        "ಥ್ಯಾಂಕ್ಸ್",
+        "ಬರ್ತೀನಿ",
+        "ಧನ್ಯವಾದ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಥ್ಯಾಂಕ್ಸ್, ಬರ್ತೀನಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಥ್ಯಾಂಕ್ಸ್, ಬರ್ತೀನಿ (thyānks, bartīni), 'thanks, I'll be off'.",
+      "repeat_en": "thanks, I'll be off",
+      "max_attempts": 3
+    }
+  ]
+}

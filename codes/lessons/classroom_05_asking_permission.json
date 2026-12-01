@@ -1,0 +1,132 @@
+{
+  "id": "classroom_l1_permission",
+  "title": "In class: asking permission and borrowing",
+  "track": "classroom",
+  "level": 1,
+  "register": "colloquial",
+  "reviewed": false,
+  "requires": [
+    "classroom_l1_help"
+  ],
+  "functions": [
+    "ask permission politely",
+    "borrow something from a classmate",
+    "say what you have done"
+  ],
+  "summary_en": "Ask to come in, ask a classmate for a pen, say you have finished your homework, and ask to go and drink water.",
+  "steps": [
+    {
+      "id": "may_i_come_in",
+      "tutor_kn": "ನೀವು ಲೇಟಾಗಿ ಬಂದಿದ್ದೀರಿ. ಬಾಗಿಲಲ್ಲಿ ನಿಂತು ಒಳಗೆ ಬರಬಹುದಾ ಅಂತ ಕೇಳಿ.",
+      "tutor_en": "You are late and standing at the door. Ask if you may come in.",
+      "goal_en": "The student asks to come in: ಒಳಗೆ ಬರಬಹುದಾ?",
+      "expected_kn": [
+        "ಒಳಗೆ ಬರಬಹುದಾ",
+        "ಒಳಗೆ ಬರ್ಬಹುದಾ",
+        "ಒಳಗೆ ಬರಲಾ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಒಳಗೆ ಬರಬಹುದಾ ಮೇಡಂ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಒಳಗೆ ಬರಬಹುದಾ ಮೇಡಂ (oḷage barabahudā mēḍam), 'may I come in, madam?'. -ಬಹುದಾ? (-bahudā?) asks 'may I?'.",
+      "repeat_en": "may I come in, madam?",
+      "max_attempts": 3
+    },
+    {
+      "id": "sorry_late",
+      "tutor_kn": "ಬನ್ನಿ. ಯಾಕೆ ಲೇಟು?",
+      "tutor_en": "Come in. Why are you late? Say sorry, the bus was late.",
+      "goal_en": "The student apologises and says the bus came late: ಸಾರಿ ಮೇಡಂ, ಬಸ್ ಲೇಟಾಗಿ ಬಂತು.",
+      "expected_kn": [
+        "ಬಸ್ ಲೇಟಾಗಿ ಬಂತು",
+        "ಬಸ್ ಲೇಟ್ ಆಯ್ತು",
+        "ಬಸ್ ಲೇಟಾಯ್ತು"
+      ],
+      "match": "contains",
+      "hint_kn": "ಸಾರಿ ಮೇಡಂ, ಬಸ್ ಲೇಟಾಗಿ ಬಂತು ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಸಾರಿ ಮೇಡಂ, ಬಸ್ ಲೇಟಾಗಿ ಬಂತು (sāri mēḍam, bas lēṭāgi bantu), 'sorry madam, the bus came late'.",
+      "repeat_en": "sorry madam, the bus came late",
+      "max_attempts": 3
+    },
+    {
+      "id": "borrow_pen",
+      "tutor_kn": "ನಾನು ನಿಮ್ಮ ಪಕ್ಕದ ಹುಡುಗ, ರವಿ. ನಿಮ್ಮ ಹತ್ರ ಪೆನ್ ಇಲ್ಲ. ನನ್ನನ್ನು ಕೇಳಿ.",
+      "tutor_en": "I am Ravi, the boy next to you. You have no pen. Ask me for one.",
+      "goal_en": "The student asks a classmate, informally: ಒಂದು ಪೆನ್ ಕೊಡ್ತೀಯಾ?",
+      "expected_kn": [
+        "ಪೆನ್ ಕೊಡ್ತೀಯಾ",
+        "ಪೆನ್ ಕೊಡ್ತೀಯ",
+        "ಪೆನ್ ಕೊಡು",
+        "ಪೆನ್ ಕೊಡ್ತೀರಾ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಒಂದು ಪೆನ್ ಕೊಡ್ತೀಯಾ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಒಂದು ಪೆನ್ ಕೊಡ್ತೀಯಾ (ondu pen koḍtīyā), 'will you give me a pen?'. With a classmate use the informal ಕೊಡ್ತೀಯಾ? (koḍtīyā?); with the teacher, ಕೊಡ್ತೀರಾ? (koḍtīrā?).",
+      "repeat_en": "will you give me a pen?",
+      "max_attempts": 3
+    },
+    {
+      "id": "thanks_friend",
+      "tutor_kn": "ಇಗೋ, ತಗೋ.",
+      "tutor_en": "Here, take it. Thank Ravi the friendly way.",
+      "goal_en": "The student thanks the classmate: ಥ್ಯಾಂಕ್ಸ್ or ತುಂಬಾ ಥ್ಯಾಂಕ್ಸ್.",
+      "expected_kn": [
+        "ಥ್ಯಾಂಕ್ಸ್",
+        "ಧನ್ಯವಾದ"
+      ],
+      "match": "contains",
+      "hint_kn": "ತುಂಬಾ ಥ್ಯಾಂಕ್ಸ್ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ತುಂಬಾ ಥ್ಯಾಂಕ್ಸ್ (tumbā thyānks), 'thanks a lot'. Among friends Kannada speakers usually say ಥ್ಯಾಂಕ್ಸ್ (thyānks).",
+      "repeat_en": "thanks a lot",
+      "max_attempts": 3
+    },
+    {
+      "id": "homework",
+      "tutor_kn": "ಎಲ್ಲರೂ ಹೋಮ್ವರ್ಕ್ ಮಾಡಿದ್ದೀರಾ?",
+      "tutor_en": "Has everyone done the homework? Say that you have.",
+      "goal_en": "The student says they have done the homework: ನಾನು ಹೋಮ್ವರ್ಕ್ ಮಾಡಿದ್ದೀನಿ.",
+      "expected_kn": [
+        "ಹೋಮ್ವರ್ಕ್ ಮಾಡಿದ್ದೀನಿ",
+        "ಮಾಡಿದ್ದೀನಿ",
+        "ಮಾಡಿದ್ದೇನೆ"
+      ],
+      "match": "contains",
+      "hint_kn": "ನಾನು ಹೋಮ್ವರ್ಕ್ ಮಾಡಿದ್ದೀನಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ನಾನು ಹೋಮ್ವರ್ಕ್ ಮಾಡಿದ್ದೀನಿ (nānu hōmvark māḍiddīni), 'I have done the homework'. ಮಾಡಿದ್ದೀನಿ (māḍiddīni) is 'I have done'.",
+      "repeat_en": "I have done the homework",
+      "max_attempts": 3
+    },
+    {
+      "id": "drink_water",
+      "tutor_kn": "ನಿಮಗೆ ಬಾಯಾರಿಕೆ ಆಗಿದೆ. ನೀರು ಕುಡಿಯೋಕೆ ಹೋಗಬಹುದಾ ಅಂತ ಕೇಳಿ.",
+      "tutor_en": "You are thirsty. Ask if you may go and drink water.",
+      "goal_en": "The student asks: ನೀರು ಕುಡಿಯೋಕೆ ಹೋಗಬಹುದಾ?",
+      "expected_kn": [
+        "ನೀರು ಕುಡಿಯೋಕೆ ಹೋಗಬಹುದಾ",
+        "ನೀರು ಕುಡಿಯೋಕೆ ಹೋಗ್ಬಹುದಾ",
+        "ನೀರು ಕುಡಿಯಲು ಹೋಗಬಹುದಾ"
+      ],
+      "match": "contains",
+      "hint_kn": "ನೀರು ಕುಡಿಯೋಕೆ ಹೋಗಬಹುದಾ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ನೀರು ಕುಡಿಯೋಕೆ ಹೋಗಬಹುದಾ (nīru kuḍiyōke hōgabahudā), 'may I go and drink water?'. -ಓಕೆ (-ōke) means 'to' or 'in order to': ಕುಡಿಯೋಕೆ (kuḍiyōke), 'to drink'.",
+      "repeat_en": "may I go and drink water?",
+      "max_attempts": 3
+    },
+    {
+      "id": "goodbye",
+      "tutor_kn": "ಹೂಂ, ಹೋಗಿ ಬನ್ನಿ.",
+      "tutor_en": "Yes, go and come back. Say okay, thank you.",
+      "goal_en": "The student says goodbye: ಸರಿ ಮೇಡಂ, ಥ್ಯಾಂಕ್ಸ್.",
+      "expected_kn": [
+        "ಸರಿ ಮೇಡಂ",
+        "ಸರಿ",
+        "ಥ್ಯಾಂಕ್ಸ್ ಮೇಡಂ",
+        "ಧನ್ಯವಾದಗಳು"
+      ],
+      "match": "contains",
+      "hint_kn": "ಸರಿ ಮೇಡಂ, ಥ್ಯಾಂಕ್ಸ್ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಸರಿ ಮೇಡಂ, ಥ್ಯಾಂಕ್ಸ್ (sari mēḍam, thyānks), 'okay madam, thanks'.",
+      "repeat_en": "okay madam, thanks",
+      "max_attempts": 3
+    }
+  ]
+}

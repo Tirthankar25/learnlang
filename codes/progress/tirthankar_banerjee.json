@@ -45,19 +45,51 @@
     "rep_ask_name": "first_try",
     "rep_my_house": "first_try",
     "rep_ask_house": "first_try",
-    "greet_all": "passed",
+    "greet_all": "first_try",
     "time_greeting": "first_try",
     "my_name": "first_try",
-    "ask_name": "first_try",
+    "ask_name": "passed",
     "my_house": "first_try",
     "ask_house": "first_try",
-    "check_greet_all": "first_try",
+    "check_greet_all": "passed",
     "check_ask_name": "first_try",
     "check_ask_house": "first_try",
     "goodbye": "first_try"
    },
-   "first_try": 15,
+   "first_try": 14,
    "best_first_try": 15,
+   "completions": 2,
+   "mastery": {
+    "right": 2,
+    "total": 3
+   },
+   "best_mastery": 3,
+   "flow": 2,
+   "started_at": "2026-11-26T08:50:21+00:00",
+   "last_played": "2026-11-26T09:23:30+00:00",
+   "completed_at": "2026-11-26T09:23:08+00:00"
+  },
+  "lesson_03_food": {
+   "status": "completed",
+   "step": 12,
+   "total": 13,
+   "results": {
+    "intro": "first_try",
+    "rep_coffee_or_tea": "first_try",
+    "rep_water": "first_try",
+    "rep_eaten": "first_try",
+    "rep_how_was_it": "first_try",
+    "coffee_or_tea": "first_try",
+    "water": "first_try",
+    "eaten": "first_try",
+    "how_was_it": "first_try",
+    "check_coffee_or_tea": "first_try",
+    "check_eaten": "first_try",
+    "check_how_was_it": "first_try",
+    "goodbye": "first_try"
+   },
+   "first_try": 13,
+   "best_first_try": 13,
    "completions": 1,
    "mastery": {
     "right": 3,
@@ -65,24 +97,9 @@
    },
    "best_mastery": 3,
    "flow": 2,
-   "started_at": "2026-11-25T03:59:18+00:00",
-   "last_played": "2026-11-25T04:07:14+00:00",
-   "completed_at": "2026-11-25T04:07:14+00:00"
-  },
-  "lesson_03_food": {
-   "status": "not_started",
-   "step": 0,
-   "total": 13,
-   "results": {},
-   "first_try": 0,
-   "best_first_try": 0,
-   "completions": 0,
-   "mastery": null,
-   "best_mastery": 0,
-   "flow": 2,
-   "started_at": null,
-   "last_played": null,
-   "completed_at": null
+   "started_at": "2026-11-27T13:05:32+00:00",
+   "last_played": "2026-11-27T13:11:14+00:00",
+   "completed_at": "2026-11-27T13:10:51+00:00"
   },
   "lesson_01_greetings": {
    "status": "completed",
@@ -104,16 +121,16 @@
    },
    "first_try": 12,
    "best_first_try": 12,
-   "completions": 1,
+   "completions": 2,
    "mastery": {
     "right": 3,
     "total": 3
    },
    "best_mastery": 3,
    "flow": 2,
-   "started_at": "2026-11-22T07:54:25+00:00",
-   "last_played": "2026-11-25T03:59:13+00:00",
-   "completed_at": "2026-11-25T03:59:13+00:00"
+   "started_at": "2026-11-26T08:25:14+00:00",
+   "last_played": "2026-11-26T08:50:13+00:00",
+   "completed_at": "2026-11-26T08:49:48+00:00"
   },
   "lesson_01b_family": {
    "status": "completed",
@@ -301,7 +318,511 @@
    "started_at": "2026-11-25T12:34:40+00:00",
    "last_played": "2026-11-25T13:44:39+00:00",
    "completed_at": "2026-11-25T13:44:17+00:00"
+  },
+  "lesson_02b_train": {
+   "status": "completed",
+   "step": 20,
+   "total": 21,
+   "results": {
+    "intro": "first_try",
+    "rep_what_is_this": "shown",
+    "rep_whose_bag": "first_try",
+    "rep_whose_seat": "first_try",
+    "rep_which_place": "first_try",
+    "rep_not_bhopal": "passed",
+    "rep_your_town": "first_try",
+    "rep_who_are_you": "first_try",
+    "rep_which_college": "first_try",
+    "what_is_this": "first_try",
+    "whose_bag": "first_try",
+    "whose_seat": "first_try",
+    "which_place": "passed",
+    "not_bhopal": "passed",
+    "your_town": "first_try",
+    "who_are_you": "first_try",
+    "which_college": "first_try",
+    "check_what_is_this": "first_try",
+    "check_not_bhopal": "first_try",
+    "check_which_college": "first_try",
+    "goodbye": "first_try"
+   },
+   "first_try": 17,
+   "best_first_try": 17,
+   "completions": 1,
+   "mastery": {
+    "right": 3,
+    "total": 3
+   },
+   "best_mastery": 3,
+   "flow": 2,
+   "started_at": "2026-11-26T05:45:41+00:00",
+   "last_played": "2026-11-26T10:32:58+00:00",
+   "completed_at": "2026-11-26T10:32:35+00:00"
+  },
+  "lesson_02c_festival": {
+   "status": "completed",
+   "step": 18,
+   "total": 19,
+   "results": {
+    "intro": "first_try",
+    "rep_where_were_you": "first_try",
+    "rep_when_came": "first_try",
+    "rep_whats_special": "first_try",
+    "rep_when_festival": "first_try",
+    "rep_when_back": "first_try",
+    "rep_go_and_come": "first_try",
+    "rep_festival_wishes": "first_try",
+    "where_were_you": "first_try",
+    "when_came": "first_try",
+    "whats_special": "first_try",
+    "when_festival": "first_try",
+    "when_back": "first_try",
+    "go_and_come": "first_try",
+    "festival_wishes": "first_try",
+    "check_where_were_you": "first_try",
+    "check_when_festival": "first_try",
+    "check_festival_wishes": "first_try",
+    "goodbye": "passed"
+   },
+   "first_try": 18,
+   "best_first_try": 18,
+   "completions": 1,
+   "mastery": {
+    "right": 3,
+    "total": 3
+   },
+   "best_mastery": 3,
+   "flow": 2,
+   "started_at": "2026-11-26T10:34:32+00:00",
+   "last_played": "2026-11-26T10:47:42+00:00",
+   "completed_at": "2026-11-26T10:44:30+00:00"
+  },
+  "lesson_02d_week": {
+   "status": "completed",
+   "step": 20,
+   "total": 21,
+   "results": {
+    "intro": "first_try",
+    "rep_went_milana": "passed",
+    "rep_how_was_it": "first_try",
+    "rep_monday_class": "first_try",
+    "rep_today_day": "first_try",
+    "rep_after_thursday": "first_try",
+    "rep_join_class": "first_try",
+    "rep_after_eight": "first_try",
+    "rep_which_date": "first_try",
+    "went_milana": "first_try",
+    "how_was_it": "first_try",
+    "monday_class": "first_try",
+    "today_day": "first_try",
+    "after_thursday": "first_try",
+    "join_class": "first_try",
+    "after_eight": "first_try",
+    "which_date": "first_try",
+    "check_went_milana": "first_try",
+    "check_after_thursday": "first_try",
+    "check_which_date": "first_try",
+    "goodbye": "first_try"
+   },
+   "first_try": 20,
+   "best_first_try": 20,
+   "completions": 1,
+   "mastery": {
+    "right": 3,
+    "total": 3
+   },
+   "best_mastery": 3,
+   "flow": 2,
+   "started_at": "2026-11-26T10:49:50+00:00",
+   "last_played": "2026-11-27T07:33:01+00:00",
+   "completed_at": "2026-11-27T07:32:24+00:00"
+  },
+  "lesson_02e_learn_teach": {
+   "status": "completed",
+   "step": 20,
+   "total": 21,
+   "results": {
+    "intro": "first_try",
+    "rep_what_happened": "passed",
+    "rep_is_it_right": "first_try",
+    "rep_is_it_wrong": "first_try",
+    "rep_you_learn": "shown",
+    "rep_who_teaches": "first_try",
+    "rep_friend_house": "passed",
+    "rep_far_or_near": "first_try",
+    "rep_send_her": "passed",
+    "what_happened": "first_try",
+    "is_it_right": "first_try",
+    "is_it_wrong": "passed",
+    "you_learn": "first_try",
+    "who_teaches": "passed",
+    "friend_house": "first_try",
+    "far_or_near": "first_try",
+    "send_her": "first_try",
+    "check_what_happened": "first_try",
+    "check_who_teaches": "first_try",
+    "check_send_her": "first_try",
+    "goodbye": "first_try"
+   },
+   "first_try": 15,
+   "best_first_try": 15,
+   "completions": 1,
+   "mastery": {
+    "right": 3,
+    "total": 3
+   },
+   "best_mastery": 3,
+   "flow": 2,
+   "started_at": "2026-11-27T07:33:09+00:00",
+   "last_played": "2026-11-27T12:50:16+00:00",
+   "completed_at": "2026-11-27T12:49:42+00:00"
+  },
+  "lesson_03b_describe": {
+   "status": "completed",
+   "step": 20,
+   "total": 21,
+   "results": {
+    "intro": "first_try",
+    "rep_darshan_done": "first_try",
+    "rep_go_inside": "first_try",
+    "rep_tall_tree": "first_try",
+    "rep_short_plant": "first_try",
+    "rep_shirt_colour": "first_try",
+    "rep_thin_or_fat": "first_try",
+    "rep_bring_them_home": "first_try",
+    "darshan_done": "first_try",
+    "go_inside": "first_try",
+    "tall_tree": "first_try",
+    "short_plant": "passed",
+    "shirt_colour": "first_try",
+    "thin_or_fat": "first_try",
+    "bring_them_home": "first_try",
+    "check_darshan_done": "first_try",
+    "check_short_plant": "first_try",
+    "check_bring_them_home": "first_try",
+    "review__lesson_02a_pronouns__her_book": "passed",
+    "review__lesson_01c_family_more__fathers_name": "first_try",
+    "goodbye": "first_try"
+   },
+   "first_try": 19,
+   "best_first_try": 19,
+   "completions": 1,
+   "mastery": {
+    "right": 3,
+    "total": 3
+   },
+   "best_mastery": 3,
+   "flow": 2,
+   "started_at": "2026-11-30T08:44:42+00:00",
+   "last_played": "2026-11-30T09:14:57+00:00",
+   "completed_at": "2026-11-30T09:14:35+00:00",
+   "review_items": [
+    "lesson_02a_pronouns:her_book",
+    "lesson_01c_family_more:fathers_name"
+   ],
+   "errors": [
+    {
+     "step": "short_plant",
+     "phase": "roleplay",
+     "tag": "wrong_word",
+     "said": "ಆ ಗೆದ್ದ ಕಿದ ಇದೆ",
+     "expected": "ಗಿಡ"
+    },
+    {
+     "step": "review__lesson_02a_pronouns__her_book",
+     "phase": "review",
+     "tag": "wrong_word",
+     "said": "ಇದು ಅವನ ಪುಸ್ತಕ",
+     "expected": "ಅವಳ"
+    }
+   ]
+  },
+  "lesson_04a_colours": {
+   "status": "completed",
+   "step": 20,
+   "total": 21,
+   "results": {
+    "intro": "first_try",
+    "rep_come_here": "first_try",
+    "rep_ok_mummy": "first_try",
+    "rep_how_many_colours": "first_try",
+    "rep_which_colours": "shown",
+    "rep_sky_colour": "first_try",
+    "rep_leaf_colour": "passed",
+    "rep_milk_colour": "first_try",
+    "come_here": "passed",
+    "ok_mummy": "first_try",
+    "how_many_colours": "first_try",
+    "which_colours": "first_try",
+    "sky_colour": "first_try",
+    "leaf_colour": "first_try",
+    "milk_colour": "first_try",
+    "check_come_here": "first_try",
+    "check_which_colours": "first_try",
+    "check_milk_colour": "first_try",
+    "review__lesson_01e_neighbour__sit_down": "first_try",
+    "review__lesson_01e_neighbour__where_family": "passed",
+    "goodbye": "first_try"
+   },
+   "first_try": 17,
+   "best_first_try": 17,
+   "completions": 1,
+   "mastery": {
+    "right": 3,
+    "total": 3
+   },
+   "best_mastery": 3,
+   "flow": 2,
+   "started_at": "2026-11-30T09:28:28+00:00",
+   "last_played": "2026-11-30T09:39:23+00:00",
+   "completed_at": "2026-11-30T09:38:51+00:00",
+   "review_items": [
+    "lesson_01e_neighbour:sit_down",
+    "lesson_01e_neighbour:where_family"
+   ],
+   "errors": [
+    {
+     "step": "rep_which_colours",
+     "phase": "repeat",
+     "tag": "close",
+     "said": "ಮುದಾಲ ನಯೇದು ಹಾಲಿ ಎರಾದ ನಯೇದು ಕೆಂಪು",
+     "expected": "ಮೊದಲನೆಯದು ಹಳದಿ, ಎರಡನೆಯದು ಕೆಂಪು"
+    },
+    {
+     "step": "rep_which_colours",
+     "phase": "repeat",
+     "tag": "wrong_word",
+     "said": "ಮೊದ ಮೊದಲನೇ ಏದು ಹಳದಿ ಎರಡದನ ಹೆಲ್ ಏದು ಕೆಂಪು",
+     "expected": "ಎರಡನೆಯದು"
+    },
+    {
+     "step": "rep_leaf_colour",
+     "phase": "repeat",
+     "tag": "wrong_word",
+     "said": "ಎಲೆಯ ಬನ್ನ ಹಸ್ನ",
+     "expected": "ಹಸಿರು"
+    },
+    {
+     "step": "come_here",
+     "phase": "roleplay",
+     "tag": "off_target",
+     "said": "ಮಗಳಿ ಬಾ ಇಲ್ಲಿ",
+     "expected": "ಏನು ಅಮ್ಮ"
+    },
+    {
+     "step": "review__lesson_01e_neighbour__where_family",
+     "phase": "review",
+     "tag": "wrong_word",
+     "said": "ಯಜಮಾನರು ಆಫೀಸ್ಗೆ ಮಗ ನಾದೆ ಮಗಳು ಮಲಿಯಾಗೆ",
+     "expected": "ಮಲಗಿದ್ದಾಳೆ"
+    }
+   ]
+  },
+  "lesson_05a_persons": {
+   "status": "completed",
+   "step": 20,
+   "total": 21,
+   "results": {
+    "intro": "first_try",
+    "rep_naanu": "first_try",
+    "rep_naavu": "first_try",
+    "rep_neenu": "first_try",
+    "rep_neevu": "first_try",
+    "rep_avalu": "first_try",
+    "rep_avanu": "first_try",
+    "rep_avaru": "first_try",
+    "naanu": "passed",
+    "naavu": "first_try",
+    "neenu": "first_try",
+    "neevu": "first_try",
+    "avalu": "first_try",
+    "avanu": "first_try",
+    "avaru": "first_try",
+    "check_naanu": "first_try",
+    "check_neevu": "passed",
+    "check_avaru": "first_try",
+    "review__lesson_01e_neighbour__offer_tea": "passed",
+    "review__lesson_01a_introduction__ask_name": "first_try",
+    "goodbye": "first_try"
+   },
+   "first_try": 18,
+   "best_first_try": 18,
+   "completions": 1,
+   "mastery": {
+    "right": 2,
+    "total": 3
+   },
+   "best_mastery": 2,
+   "flow": 2,
+   "started_at": "2026-11-30T09:39:32+00:00",
+   "last_played": "2026-11-30T09:50:04+00:00",
+   "completed_at": "2026-11-30T09:49:37+00:00",
+   "review_items": [
+    "lesson_01e_neighbour:offer_tea",
+    "lesson_01a_introduction:ask_name"
+   ],
+   "errors": [
+    {
+     "step": "naanu",
+     "phase": "roleplay",
+     "tag": "off_target",
+     "said": "ನಾನುಷ್",
+     "expected": "ನಾನು ಶಾಲೆಗೆ ಹೋಗುತ್ತೇನೆ"
+    },
+    {
+     "step": "check_neevu",
+     "phase": "mastery",
+     "tag": "wrong_word",
+     "said": "ನೀವು ಶಾಲೆಗೆ ಹೋಗುತ್ತೇವೆ",
+     "expected": "ಹೋಗಿ"
+    },
+    {
+     "step": "review__lesson_01e_neighbour__offer_tea",
+     "phase": "review",
+     "tag": "wrong_word",
+     "said": "ದಯವಿತ್ತು ಚಹಾ ತಗುಲ್ಲಿ",
+     "expected": "ತಗೊಳ್ಳಿ"
+    }
+   ]
+  },
+  "lesson_05b_tenses": {
+   "status": "completed",
+   "step": 22,
+   "total": 23,
+   "results": {
+    "intro": "first_try",
+    "rep_future": "first_try",
+    "rep_present": "first_try",
+    "rep_past": "first_try",
+    "rep_we_went": "passed",
+    "rep_she_going": "passed",
+    "rep_he_went": "first_try",
+    "rep_ask_you": "first_try",
+    "rep_do_lunch": "first_try",
+    "future": "first_try",
+    "present": "first_try",
+    "past": "passed",
+    "we_went": "first_try",
+    "she_going": "passed",
+    "he_went": "first_try",
+    "ask_you": "first_try",
+    "do_lunch": "first_try",
+    "check_future": "first_try",
+    "check_she_going": "first_try",
+    "check_do_lunch": "first_try",
+    "review__lesson_02b_train__which_place": "first_try",
+    "review__lesson_02b_train__not_bhopal": "passed",
+    "goodbye": "first_try"
+   },
+   "first_try": 18,
+   "best_first_try": 18,
+   "completions": 1,
+   "mastery": {
+    "right": 3,
+    "total": 3
+   },
+   "best_mastery": 3,
+   "flow": 2,
+   "started_at": "2026-11-30T09:50:09+00:00",
+   "last_played": "2026-11-30T10:09:33+00:00",
+   "completed_at": "2026-11-30T10:09:33+00:00",
+   "review_items": [
+    "lesson_02b_train:which_place",
+    "lesson_02b_train:not_bhopal"
+   ],
+   "errors": [
+    {
+     "step": "rep_we_went",
+     "phase": "repeat",
+     "tag": "wrong_word",
+     "said": "ನಿನ್ನೆ ನಾವು ಉರಿಗೆ ಹೋಗುತ್ತೆವು",
+     "expected": "ಹೋಗಿದ್ದೆವು"
+    },
+    {
+     "step": "rep_she_going",
+     "phase": "repeat",
+     "tag": "wrong_word",
+     "said": "ಹೌದು ಅವಳು ಅಂದಾದಿಗೆ ಹೋಗುತ್ತದಿದೆ",
+     "expected": "ಅಂಗಡಿಗೆ"
+    },
+    {
+     "step": "past",
+     "phase": "roleplay",
+     "tag": "close",
+     "said": "ನಿನ್ನೆ ನಾನು ಶಾಲೆಗೆ ಹೋಗಿ ಹೋಗಿದ್ರು",
+     "expected": "ನಿನ್ನೆ ನಾನು ಅಂಗಡಿಗೆ ಹೋಗಿದ್ದೆ"
+    },
+    {
+     "step": "she_going",
+     "phase": "roleplay",
+     "tag": "wrong_word",
+     "said": "ಹೌದು ರಾಧಾ ಈಗ ಅಂಗಾಧಿಗೆ ಹೋಗುತ್ತಾ",
+     "expected": "ಇದ್ದಾಳೆ"
+    },
+    {
+     "step": "review__lesson_02b_train__not_bhopal",
+     "phase": "review",
+     "tag": "wrong_word",
+     "said": "ಇದು ಭೋಪಾಲ್ ನಿಲ್ದಾಣ",
+     "expected": "ಅಲ್ಲ"
+    }
+   ]
   }
  },
- "name": "Tirthankar Banerjee"
+ "name": "Tirthankar Banerjee",
+ "reviews": {
+  "lesson_02a_pronouns:her_book": {
+   "box": 1,
+   "last": "2026-11-30T09:13:49+00:00",
+   "last_result": "passed",
+   "due": "2026-12-01T09:13:49+00:00"
+  },
+  "lesson_01c_family_more:fathers_name": {
+   "box": 1,
+   "last": "2026-11-30T09:14:11+00:00",
+   "last_result": "first_try",
+   "due": "2026-12-01T09:14:11+00:00"
+  },
+  "lesson_01e_neighbour:sit_down": {
+   "box": 1,
+   "last": "2026-11-30T09:36:52+00:00",
+   "last_result": "first_try",
+   "due": "2026-12-01T09:36:52+00:00"
+  },
+  "lesson_01e_neighbour:where_family": {
+   "box": 1,
+   "last": "2026-11-30T09:38:30+00:00",
+   "last_result": "passed",
+   "due": "2026-12-01T09:38:30+00:00"
+  },
+  "lesson_01e_neighbour:offer_tea": {
+   "box": 1,
+   "last": "2026-11-30T09:48:50+00:00",
+   "last_result": "passed",
+   "due": "2026-12-01T09:48:50+00:00"
+  },
+  "lesson_01a_introduction:ask_name": {
+   "box": 1,
+   "last": "2026-11-30T09:49:16+00:00",
+   "last_result": "first_try",
+   "due": "2026-12-01T09:49:16+00:00"
+  },
+  "lesson_02b_train:which_place": {
+   "box": 1,
+   "last": "2026-11-30T10:08:00+00:00",
+   "last_result": "first_try",
+   "due": "2026-12-01T10:08:00+00:00"
+  },
+  "lesson_02b_train:not_bhopal": {
+   "box": 1,
+   "last": "2026-11-30T10:09:06+00:00",
+   "last_result": "passed",
+   "due": "2026-12-01T10:09:06+00:00"
+  }
+ },
+ "error_counts": {
+  "wrong_word": 11,
+  "close": 2,
+  "off_target": 2
+ }
 }

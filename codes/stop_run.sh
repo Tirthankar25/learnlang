@@ -3,6 +3,7 @@
 #   - the LeLa app (uvicorn app:app on port 7800)
 #   - vLLM (start_vllm.sh -> python3 -m vllm.entrypoints.openai.api_server on port 8001)
 #     and its worker processes (VLLM::EngineCore, multiprocessing spawn / resource_tracker)
+#   - or llama.cpp (start_llamacpp.sh -> llama-server on port 8001), when LELA_LLM_BACKEND=llamacpp
 #   - any run_all.sh still waiting in the foreground
 # Sends SIGTERM first, waits, then SIGKILL for whatever is left.
 # Finally shows GPU memory and says whether the GPU is clear.
@@ -44,7 +45,7 @@ port_pids() {
 add $(port_pids 7800) $(port_pids 8001)
 
 # By command line (only this user's processes).
-for pat in 'run_all\.sh' 'start_vllm\.sh' 'uvicorn app:app' \
+for pat in 'run_all\.sh' 'start_vllm\.sh' 'start_llamacpp\.sh' 'llama-server' 'uvicorn app:app' \
            'vllm\.entrypoints' 'vllm serve' 'VLLM::' \
            'multiprocessing\.spawn' 'multiprocessing\.resource_tracker'; do
     for p in $(pgrep -u "$ME" -f "$pat" 2>/dev/null); do
@@ -83,14 +84,14 @@ for p in $(gpu_pids); do
     owner=$(ps -o uid= -p "$p" 2>/dev/null | tr -d ' ')
     args=$(ps -o args= -p "$p" 2>/dev/null)
     [ "$owner" = "$ME" ] || continue
-    if [ $ALL_GPU = 1 ] || [[ "$args" == *vllm* || "$args" == *VLLM* || "$args" == *uvicorn* || "$args" == *multiprocessing* ]]; then
+    if [ $ALL_GPU = 1 ] || [[ "$args" == *vllm* || "$args" == *VLLM* || "$args" == *llama-server* || "$args" == *uvicorn* || "$args" == *multiprocessing* ]]; then
         add "$p"
     fi
 done
 
 # ---------- stop them ----------
 if [ ${#PIDS[@]} -eq 0 ]; then
-    echo "--> No LeLa / vLLM processes found."
+    echo "--> No LeLa / LLM server processes found."
 else
     echo "--> Stopping ${#PIDS[@]} process(es):"
     for p in "${!PIDS[@]}"; do ps -o pid=,args= -p "$p" 2>/dev/null | cut -c1-120 | sed 's/^/    /'; done

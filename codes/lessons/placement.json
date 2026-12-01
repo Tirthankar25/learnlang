@@ -1,0 +1,145 @@
+{
+  "id": "placement_check",
+  "title": "Placement check: do you already speak some Kannada?",
+  "track": "placement",
+  "level": 1,
+  "register": "colloquial",
+  "reviewed": false,
+  "summary_en": "Eight quick prompts, one try each. Get 7 or more right first time and AuTut skips the Basics and starts you on the scenarios.",
+  "steps": [
+    {
+      "id": "p_how_are_you",
+      "tutor_kn": "ನಮಸ್ಕಾರ! ಹೇಗಿದ್ದೀರಾ?",
+      "tutor_en": "Hello! How are you?",
+      "goal_en": "The student says they are fine.",
+      "expected_kn": [
+        "ಚೆನ್ನಾಗಿದ್ದೀನಿ",
+        "ಚೆನ್ನಾಗಿದ್ದೇನೆ",
+        "ಆರಾಮಾಗಿದ್ದೀನಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ನಾನು ಚೆನ್ನಾಗಿದ್ದೀನಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ನಾನು ಚೆನ್ನಾಗಿದ್ದೀನಿ (nānu chennāgiddīni), 'I am fine'.",
+      "repeat_en": "I am fine",
+      "max_attempts": 1,
+      "phase": "roleplay"
+    },
+    {
+      "id": "p_name",
+      "tutor_kn": "ನಿಮ್ಮ ಹೆಸರು ಏನು?",
+      "tutor_en": "What is your name?",
+      "goal_en": "The student says 'my name is ...'.",
+      "expected_kn": [
+        "ನನ್ನ ಹೆಸರು"
+      ],
+      "match": "contains",
+      "hint_kn": "ನನ್ನ ಹೆಸರು ಅನು ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ನನ್ನ ಹೆಸರು ಅನು (nanna hesaru anu), 'my name is Anu'. Use your own name after ನನ್ನ ಹೆಸರು (nanna hesaru).",
+      "repeat_en": "my name is Anu",
+      "max_attempts": 1,
+      "phase": "roleplay"
+    },
+    {
+      "id": "p_from",
+      "tutor_kn": "ನೀವು ಎಲ್ಲಿಂದ ಬಂದಿದ್ದೀರಾ?",
+      "tutor_en": "Where have you come from?",
+      "goal_en": "The student says where they come from, ending with ಬಂದಿದ್ದೀನಿ.",
+      "expected_kn": [
+        "ಬಂದಿದ್ದೀನಿ",
+        "ಬಂದಿದ್ದೇನೆ",
+        "ಬಂದೆ"
+      ],
+      "match": "contains",
+      "hint_kn": "ನಾನು ಕೋಲ್ಕತ್ತಾದಿಂದ ಬಂದಿದ್ದೀನಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ನಾನು ಕೋಲ್ಕತ್ತಾದಿಂದ ಬಂದಿದ್ದೀನಿ (nānu kōlkattādinda bandiddīni), 'I have come from Kolkata'. Put your own city before -ಇಂದ (-inda), 'from'.",
+      "repeat_en": "I have come from Kolkata",
+      "max_attempts": 1,
+      "phase": "roleplay"
+    },
+    {
+      "id": "p_number",
+      "tutor_kn": "ಐದು ಮತ್ತು ಮೂರು, ಎಷ್ಟು?",
+      "tutor_en": "Five and three, how much?",
+      "goal_en": "The student answers eight: ಎಂಟು.",
+      "expected_kn": [
+        "ಎಂಟು"
+      ],
+      "match": "contains",
+      "hint_kn": "ಎಂಟು ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಎಂಟು (eṇṭu), 'eight'.",
+      "repeat_en": "eight",
+      "max_attempts": 1,
+      "phase": "roleplay"
+    },
+    {
+      "id": "p_who",
+      "tutor_kn": "ನಿಮ್ಮ ಪಕ್ಕದಲ್ಲಿ ನಿಮ್ಮ ಅಮ್ಮ ಇದ್ದಾರೆ. ಇವರು ಯಾರು?",
+      "tutor_en": "Your mother is next to you. Who is this?",
+      "goal_en": "The student says 'this is my mother'.",
+      "expected_kn": [
+        "ನಮ್ಮ ಅಮ್ಮ",
+        "ನನ್ನ ಅಮ್ಮ",
+        "ನನ್ನ ತಾಯಿ",
+        "ನಮ್ಮ ತಾಯಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಇವರು ನಮ್ಮ ಅಮ್ಮ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಇವರು ನಮ್ಮ ಅಮ್ಮ (ivaru namma amma), 'this is my mother'. In speech people say ನಮ್ಮ (namma, our) for family.",
+      "repeat_en": "this is my mother",
+      "max_attempts": 1,
+      "phase": "roleplay"
+    },
+    {
+      "id": "p_past",
+      "tutor_kn": "ಈಗ ಇದನ್ನು ಕನ್ನಡದಲ್ಲಿ ಹೇಳಿ.",
+      "tutor_en": "Now say this in Kannada: 'I went to the market yesterday.'",
+      "goal_en": "The student says 'I went to the market yesterday'.",
+      "expected_kn": [
+        "ನಿನ್ನೆ ಮಾರ್ಕೆಟ್ಗೆ ಹೋದೆ",
+        "ನಿನ್ನೆ ಮಾರ್ಕೆಟ್ಟಿಗೆ ಹೋದೆ",
+        "ನಿನ್ನೆ ಮಾರುಕಟ್ಟೆಗೆ ಹೋದೆ",
+        "ನಿನ್ನೆ ಮಾರ್ಕೆಟ್ಗೆ ಹೋಗಿದ್ದೆ"
+      ],
+      "match": "contains",
+      "hint_kn": "ನಾನು ನಿನ್ನೆ ಮಾರ್ಕೆಟ್ಗೆ ಹೋದೆ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ನಾನು ನಿನ್ನೆ ಮಾರ್ಕೆಟ್ಗೆ ಹೋದೆ (nānu ninne mārkeṭge hōde), 'I went to the market yesterday'.",
+      "repeat_en": "I went to the market yesterday",
+      "max_attempts": 1,
+      "phase": "roleplay"
+    },
+    {
+      "id": "p_request",
+      "tutor_kn": "ನೀವು ತರಕಾರಿ ಅಂಗಡಿಯಲ್ಲಿ ಇದ್ದೀರಿ. ಒಂದು ಕೆಜಿ ಟೊಮ್ಯಾಟೊ ಕೇಳಿ.",
+      "tutor_en": "You are at a vegetable shop. Ask for one kilo of tomatoes.",
+      "goal_en": "The student asks for a kilo of tomatoes with ಕೊಡಿ.",
+      "expected_kn": [
+        "ಒಂದು ಕೆಜಿ ಟೊಮ್ಯಾಟೊ ಕೊಡಿ",
+        "ಕೆಜಿ ಟೊಮ್ಯಾಟೊ ಕೊಡಿ",
+        "ಟೊಮ್ಯಾಟೊ ಕೊಡಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಒಂದು ಕೆಜಿ ಟೊಮ್ಯಾಟೊ ಕೊಡಿ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಒಂದು ಕೆಜಿ ಟೊಮ್ಯಾಟೊ ಕೊಡಿ (ondu keji ṭomyāṭo koḍi), 'please give one kilo of tomatoes'.",
+      "repeat_en": "please give one kilo of tomatoes",
+      "max_attempts": 1,
+      "phase": "roleplay"
+    },
+    {
+      "id": "p_where",
+      "tutor_kn": "ನಿಮಗೆ ಬಸ್ ಸ್ಟ್ಯಾಂಡ್ ಎಲ್ಲಿದೆ ಅಂತ ಗೊತ್ತಿಲ್ಲ. ಯಾರನ್ನಾದರೂ ಕೇಳಿ.",
+      "tutor_en": "You don't know where the bus stand is. Ask someone.",
+      "goal_en": "The student asks where the bus stand is.",
+      "expected_kn": [
+        "ಬಸ್ ಸ್ಟ್ಯಾಂಡ್ ಎಲ್ಲಿದೆ",
+        "ಬಸ್ ಸ್ಟಾಂಡ್ ಎಲ್ಲಿದೆ",
+        "ಬಸ್ ನಿಲ್ದಾಣ ಎಲ್ಲಿದೆ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಬಸ್ ಸ್ಟ್ಯಾಂಡ್ ಎಲ್ಲಿದೆ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಬಸ್ ಸ್ಟ್ಯಾಂಡ್ ಎಲ್ಲಿದೆ (bas sṭyāṇḍ ellide), 'where is the bus stand'.",
+      "repeat_en": "where is the bus stand",
+      "max_attempts": 1,
+      "phase": "roleplay"
+    }
+  ]
+}

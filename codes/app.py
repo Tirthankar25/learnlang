@@ -8,7 +8,8 @@ and transport. At the end of a lesson AuTut asks "next lesson, repeat, or stop?"
 the page opens the next lesson, restarts this one, or goes back to the lesson list.
 
 Config (env vars):
-  LELA_LLM_URL      vLLM OpenAI endpoint     (default http://127.0.0.1:8001/v1/chat/completions)
+  LELA_LLM_URL      vLLM or llama-server OpenAI endpoint (default http://127.0.0.1:8001/v1/chat/completions)
+  LELA_LLM_BACKEND  read by run_all.sh only: "vllm" (Llama 3.1 8B AWQ, default) | "llamacpp" (Qwen 3.5 9B GGUF)
   LELA_LLM_MODEL    model name served by vLLM (default hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4)
   LELA_ASR_KN       "indicconformer" | "whisper"   (Kannada ASR backend, default indicconformer)
   LELA_ASR_EN       faster-whisper size for English questions (default "small"; reused if LELA_ASR_KN=whisper)
@@ -31,9 +32,12 @@ Config (env vars):
   LELA_TTS_RATE     MMS speaking rate (default 0.85: a little slower than normal, for a learner)
   LELA_TTS_PAD      seconds of silence added after each spoken line, half as much before (default 0.4)
   LELA_TTS_PAUSE    seconds AuTut pauses inside a turn, e.g. before "let's go back to where we left off" (default 0.9)
+  LELA_PHRASE_GAP   seconds of silence between the key phrases read out at the start of a lesson (default 1.0)
   LELA_TTS_VOICE    Parler voice description (default: Anu, slow and clear)
   LELA_LLM_JSON_SCHEMA  1 (default): ask vLLM for schema-forced JSON; 0 turns it off
   LELA_LLM_KANNADA  0 (default): LeLa speaks only hand-checked Kannada; 1: also speak the LLM's own Kannada
+  LELA_CONV_KANNADA conversation mode: "sarvam" (default: the LLM writes English, Sarvam translates it)
+                    | "llm" (the LLM writes the Kannada too, e.g. Qwen 3.5; Sarvam only when it looks broken)
   LELA_CONFORMER_DEVICE  "auto" (GPU, falls back to CPU if onnxruntime's CUDA/cuDNN fails) | "cpu"
   LELA_EN_TTS       "tinyvoca" (default): at the start of a lesson AuTut repeats its opening in English with the
                     tiny-voca voice (CPU, see english_tts.py); skipped if not installed | "off"
@@ -44,8 +48,12 @@ Config (env vars):
   LELA_EN_VOLUME    tiny-voca loudness, 0 to 1 (default 0.7: a little quieter than the Kannada voice)
   LELA_EN_GAP       seconds of silence between the Kannada and the English (default 1.0)
   LELA_LOG_PARTIAL  1: log each live-preview transcription with its size and time (to measure ASR speed)
-  LELA_LESSONS_DIR  folder of lesson1.json, lesson2.json, ... (default ./lessons)
+  LELA_LESSONS_DIR  folder of the lesson files, <track>_<NN>_<topic>.json (default ./lessons)
   LELA_PROGRESS_DIR folder for each learner's progress file (default ./progress)
+  LELA_LOG_SESSIONS 1 (default): save each answer's audio, its transcript and AuTut's reply (session_log.py); 0: off
+  LELA_LOG_DIR      folder for those session logs (default ./session_logs)
+  LOG_CONVERSATION  1: save every conversation with AuTutA (/conversation page) for post-training; default 0.
+                    Folder: LELA_CONV_LOG_DIR (default ./conversation_logs). See conversation.py.
   LELA_DISABLE_CUDNN   default 1 (cuDNN off for PyTorch, as in your original; IndicF5 fails with
                        CUDNN_STATUS_NOT_INITIALIZED otherwise). Set 0 once torch/cuDNN versions are aligned.
 """
@@ -71,8 +79,11 @@ from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, JSONResponse, Response
 
 from progress import ProgressStore, lesson_summary, load_lessons, user_key
+from planner import review_items
+from session_log import SessionLog
 from translit import has_kannada, transliterate
-from tutor import PAUSE, RESPONSE_SCHEMA, LessonSession, kannada_only, student_display
+from tutor import PAUSE, RESPONSE_SCHEMA, LessonSession, fix_kannada, kannada_only, student_display
+from flow import INTRO_LEAD_EN, INTRO_LEAD_KN, TRACK_LABELS, TRACKS, pick_variants, track_of, with_review
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 LLM_URL = os.getenv("LELA_LLM_URL", "http://127.0.0.1:8001/v1/chat/completions")
@@ -119,6 +130,31 @@ SARVAM_CACHE_DIR = os.getenv("LELA_TTS_CACHE_DIR", os.path.join(BASE_DIR, "tts_c
 LESSONS = load_lessons(os.getenv("LELA_LESSONS_DIR", os.path.join(BASE_DIR, "lessons")))
 LESSONS_BY_ID = {l["id"]: l for l in LESSONS}
 PROGRESS = ProgressStore(os.getenv("LELA_PROGRESS_DIR", os.path.join(BASE_DIR, "progress")), LESSONS)
+LOG_DIR = os.getenv("LELA_LOG_DIR", os.path.join(BASE_DIR, "session_logs"))
+LOG_SESSIONS = os.getenv("LELA_LOG_SESSIONS", "1") != "0"
+
+
+def lesson_for_run(user: str, lesson: dict, card: dict) -> dict:
+    """The lesson as this run plays it: one phrase-bank variant per Level 2 step (fixed for the run,
+    so a resumed run asks the same) and, for a fresh run, up to two review steps from earlier
+    lessons (planner.review_items), saved on the card so a resumed run reviews the same steps."""
+    run = pick_variants(lesson, card.get("started_at") or "")
+    if track_of(lesson) == "placement":
+        return run
+    keys = card.get("review_items") or []
+    if not keys and card.get("step", 0) == 0 and not card.get("results"):
+        items = review_items([l for l in LESSONS], PROGRESS.cards(user), PROGRESS.learner(user), exclude=lesson["id"])
+        keys = [f"{lid}:{st['id']}" for lid, st in items]
+        if keys:
+            PROGRESS.set_review_items(user, lesson["id"], keys)
+    items = []
+    for key in keys:
+        lid, _, sid = key.partition(":")
+        src = LESSONS_BY_ID.get(lid)
+        st = next((x for x in (src or {}).get("steps", []) if x["id"] == sid), None)
+        if st:
+            items.append((lid, pick_variants({"id": lid, "steps": [st]}, card.get("started_at") or "")["steps"][0]))
+    return with_review(run, items)
 
 M: dict = {}                      # loaded models
 ASR_LOCK = threading.Lock()       # GPU models are shared by all sessions; run one call at a time
@@ -267,6 +303,18 @@ def decode_audio(data: bytes, rate: int = 16000) -> np.ndarray:
     Not faster_whisper.audio.decode_audio: faster-whisper 1.2.x passes an argument PyAV 19+ removed."""
     import av
 
+    if not M.get("av_quiet"):
+        # Live previews decode a recording cut mid-stream, and FFmpeg warns "File ended prematurely
+        # at pos. ..." for each one. Expected, so it is hidden.
+        # FFmpeg logs it as an error, so only fatal messages are shown; decode failures still
+        # raise av.error.FFmpegError below.
+        try:
+            av.logging.set_level(av.logging.FATAL)
+        except Exception:
+            pass
+        import logging
+        logging.getLogger("libav").setLevel(logging.CRITICAL)   # PyAV 13+ passes FFmpeg logs to Python logging
+        M["av_quiet"] = True
     resampler = av.AudioResampler(format="s16", layout="mono", rate=rate)
     chunks = []
     with av.open(io.BytesIO(data), mode="r") as container:
@@ -281,6 +329,9 @@ def decode_audio(data: bytes, rate: int = 16000) -> np.ndarray:
     if not chunks:
         return np.zeros(0, dtype=np.float32)
     return np.concatenate(chunks).astype(np.float32) / 32768.0
+
+
+EN_ASR_PROMPT = "A Kannada language lesson. How do I say this in Kannada?"
 
 
 def transcribe(audio_bytes: bytes, lang: str, partial: bool = False) -> Optional[str]:
@@ -305,8 +356,11 @@ def transcribe(audio_bytes: bytes, lang: str, partial: bool = False) -> Optional
         segments, _ = M["whisper"].transcribe(
             audio, language=lang, beam_size=1 if partial else 5, vad_filter=True,
             condition_on_previous_text=False,
+            # Biases Whisper toward "Kannada" (it otherwise hears "Canada" in English questions).
+            initial_prompt=EN_ASR_PROMPT if lang == "en" else None,
         )
-        return " ".join(s.text for s in segments).strip()
+        text = " ".join(s.text for s in segments).strip()
+        return fix_kannada(text) if lang == "en" else text
     finally:
         ASR_LOCK.release()
 
@@ -365,6 +419,14 @@ def end_sentence(text: str) -> str:
     last vowel (ಪುಸ್ತಕ comes out as 'pustak'). A trailing comma becomes a full stop too."""
     text = text.rstrip(" ,")
     return text if not text or text[-1] in ".!?।" else text + "."
+
+
+def space_stops(text: str) -> str:
+    """'ಇದು ಯಾರ ಜಾಗ.' -> 'ಇದು ಯಾರ ಜಾಗ .' For Indic-TTS. With the full stop right against the
+    word, its FastPitch model ends the word on the consonant and drops a final inherent 'a'
+    (ಜಾಗ heard as 'jaag', ಕನ್ನಡ as 'kannad'); with a space before the stop it says 'jaaga'.
+    Same for ! ? and । (checked on spectrograms: the last syllable's vowel is there only when spaced)."""
+    return re.sub(r"(?<=[\u0C80-\u0CFF])\s*([.!?।])", r" \1", text)
 
 
 def _run_tts(sentence: str):
@@ -514,6 +576,8 @@ def synthesize(text: str) -> bytes:
     if not text:
         return b""
     text = end_sentence(text)
+    if TTS_BACKEND == "indictts":
+        text = space_stops(text)
     if text in TTS_CACHE:
         return TTS_CACHE[text]
     try:
@@ -555,7 +619,8 @@ async def call_llm(messages: list[dict]) -> str:
         "max_tokens": 400,
     }
     if LLM_JSON_SCHEMA["on"]:
-        # vLLM structured output: the reply is forced to match the schema.
+        # Structured output: the reply is forced to match the schema (vLLM guided decoding;
+        # llama-server turns the same response_format into a grammar).
         payload["response_format"] = {
             "type": "json_schema",
             "json_schema": {"name": "lela_turn", "schema": RESPONSE_SCHEMA},
@@ -595,16 +660,21 @@ async def call_llm_text(messages: list[dict]) -> str:
 
 @app.get("/")
 async def serve_index():
-    return FileResponse(os.path.join(BASE_DIR, "index.html"))
+    # no-cache: the browser checks for a newer page each time, so a changed index.html shows on reload
+    return FileResponse(os.path.join(BASE_DIR, "index.html"), headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/api/lessons")
 async def api_lessons(user: str = ""):
     """Lesson list for the picker; with ?user=<name>, that learner's progress card on each lesson."""
-    out = {"lessons": [lesson_summary(l) for l in LESSONS]}
+    out = {"lessons": [lesson_summary(l) for l in LESSONS],
+           "tracks": [{"id": t, "label": TRACK_LABELS[t]} for t in TRACKS]}
     if user_key(user):
         out["progress"] = PROGRESS.cards(user)
         out["suggested"] = PROGRESS.next_lesson(user)
+        learner = PROGRESS.learner(user)
+        out["placement"] = learner["placement"]
+        out["error_counts"] = learner["error_counts"]
     return out
 
 
@@ -614,6 +684,14 @@ async def api_reset(user: str = "", lesson: str = ""):
     if not user_key(user) or lesson not in LESSONS_BY_ID:
         return JSONResponse({"ok": False, "error": "unknown learner or lesson"}, 400)
     return {"ok": True, "card": await asyncio.to_thread(PROGRESS.reset, user, lesson)}
+
+
+@app.post("/api/reset_all")
+async def api_reset_all(user: str = ""):
+    """Wipe every lesson's progress for this learner (the home screen's "Reset all scores"). The page asks first."""
+    if not user_key(user):
+        return JSONResponse({"ok": False, "error": "unknown learner"}, 400)
+    return {"ok": True, "progress": await asyncio.to_thread(PROGRESS.reset_all, user)}
 
 
 @app.get("/tts_test")
@@ -637,6 +715,12 @@ async def tts_test_en(text: str = "Welcome to LeLa. Namaskara means hello."):
 
 
 PAUSE_SECS = float(os.getenv("LELA_TTS_PAUSE", "0.9"))  # silence where AuTut pauses inside a turn (tutor.PAUSE)
+PHRASE_GAP_SECS = float(os.getenv("LELA_PHRASE_GAP", "1.0"))  # silence between key phrases at lesson start
+
+
+def _phrase_key(text: str) -> str:
+    """'ಸ್ವಾಮಿ, ಇದು ಯಾವ ಊರು?' -> 'ಸ್ವಾಮಿಇದುಯಾವಊರು': compares a spoken piece with a key phrase."""
+    return re.sub(r"[\s.,!?।]+", "", text or "")
 
 
 def silence_wav(secs: float) -> bytes:
@@ -645,24 +729,54 @@ def silence_wav(secs: float) -> bytes:
     return buf.getvalue()
 
 
-async def send_turn(ws: WebSocket, turn) -> None:
-    # Text first so the student can read while audio is synthesized.
-    await ws.send_text(json.dumps(turn.to_json(), ensure_ascii=False))
+async def send_turn(ws: WebSocket, turn, can_redo: bool = False) -> None:
+    # Text first so the student can read while audio is synthesized. can_redo: the student can take
+    # back the answer this turn replies to ("Redo my answer").
+    await ws.send_text(json.dumps({**turn.to_json(), "can_redo": can_redo}, ensure_ascii=False))
     # A turn can hold pauses (tutor.PAUSE, a line break): "answer / pause / now you say it", or
     # "let's go back to where we left off / pause / the question". Each piece is its own clip;
     # the page plays the clips in order, with a clip of silence between them.
     state = {"ok": True, "sent": False}
+    # Lesson start: the key phrases on the card. Each is said as its own clip, with a gap before and
+    # after, and a {"type": "mark", "phrase": i} message just before its clip (and before the English
+    # "meaning ..." after it) so the page lights up that phrase while it is heard.
+    focus = getattr(turn, "focus", None) or {}
+    marks = ({_phrase_key(it["kn"]): i for i, it in enumerate(focus.get("items") or [])}
+             if focus.get("kind") == "phrases" else {})
+
+    async def mark(i) -> None:
+        await ws.send_text(json.dumps({"type": "mark", "phrase": i}))
+
+    def kn_pieces(text: str) -> list[tuple[str, object]]:
+        """[(Kannada, phrase index or None)]: the intro line cut so every key phrase is alone."""
+        if not marks or INTRO_LEAD_KN not in text:
+            return [(text, None)]   # e.g. AuTut's welcome: said exactly as written
+        out, listing = [], False    # key phrases count only after "ಇವತ್ತಿನ ಪಾಠದ ಮುಖ್ಯ ಮಾತುಗಳು."
+        for sent in split_sentences(text):
+            i = marks.get(_phrase_key(sent)) if listing else None
+            listing = listing or sent == INTRO_LEAD_KN
+            if i is None and out and out[-1][1] is None:
+                out[-1] = (f"{out[-1][0]} {sent}", None)
+            else:
+                out.append((sent, i))
+        return out
 
     async def say_kn(text: str, gap: float) -> None:
         first = True
         for piece in (p for p in text.split(PAUSE) if kannada_only(p)):
-            audio = await asyncio.to_thread(synthesize, piece)
-            state["ok"] = state["ok"] and bool(audio)
-            if audio:
+            prev = None
+            for part, i in kn_pieces(piece):
+                audio = await asyncio.to_thread(synthesize, part)
+                state["ok"] = state["ok"] and bool(audio)
+                if not audio:
+                    continue
                 if state["sent"]:
-                    await ws.send_bytes(silence_wav(gap if first else PAUSE_SECS))
+                    pause = gap if first else (PHRASE_GAP_SECS if (i is not None or prev is not None) else PAUSE_SECS)
+                    await ws.send_bytes(silence_wav(pause))
+                if i is not None:
+                    await mark(i)
                 await ws.send_bytes(audio)
-                state["sent"], first = True, False
+                state["sent"], first, prev = True, False, i
 
     async def say_en(text: str, gap: float) -> None:
         # Kannada words inside the English are said by the Kannada voice (tiny-voca can't say them).
@@ -670,15 +784,36 @@ async def send_turn(ws: WebSocket, turn) -> None:
             return
         from english_tts import segments
 
-        first = True
+        pieces = []   # (lang, text, key phrase index or None)
+        cur, listing = None, False   # key phrases count only after "Key phrases:"
         for lang, piece in segments(text, getattr(turn, "speak_en_kn", None)):
+            if lang == "kn":
+                cur = marks.get(_phrase_key(piece)) if listing else None
+                pieces.append((lang, piece, cur))
+            elif cur is not None and re.match(r"[\s,;]*meaning\b", piece, re.I):
+                # ", meaning whose seat is this?" stays lit with its phrase; what follows it in the
+                # same piece ("... College. Say sari when you are ready") is said after a gap.
+                m = re.match(r"(.*?[.?!;])\s+(\S.*)$", piece)
+                pieces.append((lang, m.group(1) if m else piece, cur))
+                if m:
+                    pieces.append((lang, m.group(2), None))
+                cur = None
+            else:
+                pieces.append((lang, piece, None))
+                cur, listing = None, listing or INTRO_LEAD_EN in piece
+        first, prev = True, None
+        for lang, piece, i in pieces:
             audio = await asyncio.to_thread(synthesize_en if lang == "en" else synthesize, piece)
             if not audio:
                 continue
             if first and state["sent"]:
                 await ws.send_bytes(silence_wav(gap))
+            elif not first and i != prev and (i is not None or prev is not None):
+                await ws.send_bytes(silence_wav(PHRASE_GAP_SECS))   # between key phrases
+            if marks:
+                await mark(i)
             await ws.send_bytes(audio)
-            state["sent"], first = True, False
+            state["sent"], first, prev = True, False, i
 
     speech = getattr(turn, "speech", None)
     if speech and not M.get("en_tts"):
@@ -717,9 +852,15 @@ async def websocket_tutor(ws: WebSocket):
     # A new learner (nothing started yet) first hears AuTut introduce itself.
     new_learner = all(c.get("status") == "not_started" for c in PROGRESS.cards(user).values())
     card = PROGRESS.start(user, lesson_id, restart=ws.query_params.get("restart") == "1")
-    print(f"[WS] {user}: lesson {lesson['num']} ({lesson_id}) from step {card['step']}")
+    run_lesson = lesson_for_run(user, lesson, card)
+    card = PROGRESS.cards(user)[lesson_id]
+    print(f"[WS] {user}: lesson {lesson['num']} ({lesson_id}) from step {card['step']}"
+          + (f", reviewing {card['review_items']}" if card.get("review_items") else ""))
+    log = SessionLog(LOG_DIR, user_key(user), lesson_id, enabled=LOG_SESSIONS)
+    log.start(user=user, step=card["step"], review=card.get("review_items") or [])
     session = LessonSession(
-        lesson, call_llm, step_idx=card["step"], results=dict(card["results"]),
+        run_lesson, call_llm, step_idx=min(card["step"], len(run_lesson["steps"]) - 1), results=dict(card["results"]),
+        errors=list(card.get("errors") or []),
         has_next=LESSONS.index(lesson) + 1 < len(LESSONS),
         llm_kannada=os.getenv("LELA_LLM_KANNADA", "0") == "1",
         chat=call_llm_text,
@@ -728,12 +869,15 @@ async def websocket_tutor(ws: WebSocket):
     )
     next_audio_lang = "kn"
     next_is_partial = False   # the next audio clip is a live preview, not the student's answer
+    # "Redo my answer": the session as it was before the last answer, and what AuTut had asked.
+    asked = None              # the last turn that asked the student something (not a redo turn)
+    undo = None               # session.snapshot() from before the last answer, while it can be taken back
     try:
         await send_progress(ws, lesson_id, card)
         # Tutor opens the class with a greeting (a new learner: AuTut introduces itself first).
-        groups = len({re.match(r"\d+", str(l.get("num", ""))).group() for l in LESSONS
-                      if re.match(r"\d+", str(l.get("num", "")))})
-        await send_turn(ws, session.opening(welcome_lessons=groups if new_learner else 0))
+        groups = len({track_of(l) for l in LESSONS if track_of(l) != "placement"})   # "we have six lessons": the tracks
+        asked = session.opening(welcome_lessons=groups if new_learner else 0)
+        await send_turn(ws, asked)
         while True:
             msg = await ws.receive()
             if msg["type"] == "websocket.disconnect":
@@ -744,6 +888,20 @@ async def websocket_tutor(ws: WebSocket):
                 if data.get("type") == "audio_lang":      # next audio clip is "kn" or "en"
                     next_audio_lang = "en" if data.get("lang") == "en" else "kn"
                     continue
+                if data.get("type") == "redo":            # take back the last answer, ask again
+                    ok = undo is not None
+                    if ok:
+                        session.restore(undo)
+                        undo = None
+                        card = await asyncio.to_thread(PROGRESS.update, user, lesson_id, session)
+                        print(f"[WS] {user}: answer taken back, step {session.step_idx}")
+                    await ws.send_text(json.dumps({"type": "redo", "ok": ok}))
+                    if ok:
+                        await send_progress(ws, lesson_id, card)
+                        await send_turn(ws, session.redo_turn(asked))
+                    elif asked is not None:
+                        await send_turn(ws, asked)   # nothing to take back: AuTut's last turn again
+                    continue
                 if data.get("type") == "partial_audio":   # next clip: the recording so far, for a preview
                     next_is_partial = True
                     next_audio_lang = "en" if data.get("lang") == "en" else "kn"
@@ -753,6 +911,7 @@ async def websocket_tutor(ws: WebSocket):
                 student_text = data["text"].strip()
                 # Typed input: Kannada script if it contains any, else treat as English.
                 lang = "kn" if has_kannada(student_text) else "en"
+                typed, audio_name = True, ""
             elif next_is_partial:
                 # Live preview while the student is still speaking: show it, nothing else.
                 next_is_partial = False
@@ -766,11 +925,14 @@ async def websocket_tutor(ws: WebSocket):
                 continue
             else:
                 lang, next_audio_lang = next_audio_lang, "kn"
+                typed = False
+                audio_name = await asyncio.to_thread(log.audio, msg["bytes"], lang)
                 t0 = time.perf_counter()
                 student_text = await asyncio.to_thread(transcribe, msg["bytes"], lang)
                 print(f"[ASR] {len(msg['bytes'])} B transcribed in {time.perf_counter() - t0:.2f}s")
                 print(f"[ASR:{lang}] '{student_text}'")
                 if not student_text:
+                    undo = None   # nothing was graded: the learner just answers again
                     retry_kn = "ದಯವಿಟ್ಟು ಮತ್ತೊಮ್ಮೆ ಹೇಳಿ."
                     await ws.send_text(json.dumps({
                         "type": "tutor",
@@ -778,6 +940,7 @@ async def websocket_tutor(ws: WebSocket):
                         "teacher_kannada": retry_kn,
                         "romanized": transliterate(retry_kn),
                         "english_help": "Please say that again. (Hold the button while you speak.)",
+                        "english_help_roman": "Please say that again. (Hold the button while you speak.)",
                         "state": session.step["id"], "action": "repeat",
                     }, ensure_ascii=False))
                     audio = await asyncio.to_thread(synthesize, retry_kn)
@@ -789,11 +952,32 @@ async def websocket_tutor(ws: WebSocket):
                 await ws.send_text(json.dumps({"type": "heard", "student_display": student_display(student_text, lang)},
                                               ensure_ascii=False))
 
+            before = session.snapshot()
+            step_before = session.step
+            n_errors = len(session.errors)
             turn = await session.handle_student(student_text, lang)
+            log.turn(student=student_text, lang=lang, typed=typed, audio=audio_name, step=step_before,
+                     turn_json=turn.to_json(), errors=session.errors[n_errors:])
+            # An answer can be taken back unless it ended the lesson or picked what to do next.
+            undo = before if not (session.done and not before["done"]) and not turn.choice else None
             card = await asyncio.to_thread(PROGRESS.update, user, lesson_id, session)
             await send_progress(ws, lesson_id, card)
-            await send_turn(ws, turn)
+            await send_turn(ws, turn, can_redo=undo is not None)
+            asked = turn
     except WebSocketDisconnect:
         pass
     finally:
+        log.end(step=session.step_idx, done=session.done)
         print("[WS] session closed")
+
+
+# ---------------------------------------------------------------- conversation mode (AuTutA)
+# Free spoken Kannada with AuTut's avatar on a scenario: its own page (/conversation), scenario list
+# and websocket (/ws/conversation). All of it lives in conversation.py; this only hands it the models.
+import conversation  # noqa: E402
+
+conversation.register(
+    app, transcribe=transcribe, synthesize=synthesize, http=lambda: M["http"], llm_url=LLM_URL, llm_model=LLM_MODEL,
+    user_key=user_key, base_dir=BASE_DIR, tts_error=lambda: TTS_LAST_ERROR["error"], log_partial=LOG_PARTIAL,
+    translate=translate_en_kn if SARVAM_KEY else None,   # replaces the LLM's Kannada when it isn't checked
+)

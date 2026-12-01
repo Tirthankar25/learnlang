@@ -1,0 +1,185 @@
+{
+  "id": "classroom_l2_instructions",
+  "title": "In class: following the teacher",
+  "track": "classroom",
+  "level": 2,
+  "register": "colloquial",
+  "reviewed": false,
+  "requires": [
+    "classroom_l1_help"
+  ],
+  "functions": [
+    "check an instruction by repeating it as a question",
+    "say what you will bring",
+    "ask when something is"
+  ],
+  "summary_en": "The teacher gives instructions that change each time: which page, what to bring, when the test is. Check what she said with a short question.",
+  "steps": [
+    {
+      "id": "which_page",
+      "tutor_kn": "ಪುಸ್ತಕ ತೆಗೀರಿ. ಹತ್ತನೇ ಪೇಜ್ ನೋಡಿ.",
+      "tutor_en": "Open your books. Look at page ten. Check the page number with a question.",
+      "goal_en": "The student checks the page: ಹತ್ತನೇ ಪೇಜಾ?",
+      "expected_kn": [
+        "ಹತ್ತನೇ ಪೇಜಾ",
+        "ಹತ್ತನೇ ಪೇಜ್ ಆ",
+        "ಹತ್ತನೇ ಪುಟನಾ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಹತ್ತನೇ ಪೇಜಾ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಹತ್ತನೇ ಪೇಜಾ (hattanē pējā), 'page ten?'. Adding ಆ (ā) to the last word makes it a question.",
+      "repeat_en": "page ten?",
+      "max_attempts": 3,
+      "variants": [
+        {
+          "tutor_kn": "ಪುಸ್ತಕ ತೆಗೀರಿ. ಐದನೇ ಪೇಜ್ ನೋಡಿ.",
+          "tutor_en": "Open your books. Look at page five. Check the page number with a question.",
+          "goal_en": "The student checks the page: ಐದನೇ ಪೇಜಾ?",
+          "expected_kn": [
+            "ಐದನೇ ಪೇಜಾ",
+            "ಐದನೇ ಪೇಜ್ ಆ",
+            "ಐದನೇ ಪುಟನಾ"
+          ],
+          "hint_kn": "ಐದನೇ ಪೇಜಾ ಎಂದು ಕೇಳಿ.",
+          "hint_en": "Ask ಐದನೇ ಪೇಜಾ (aidanē pējā), 'page five?'. Adding ಆ (ā) to the last word makes it a question."
+        },
+        {
+          "tutor_kn": "ಪುಸ್ತಕ ತೆಗೀರಿ. ಇಪ್ಪತ್ತನೇ ಪೇಜ್ ನೋಡಿ.",
+          "tutor_en": "Open your books. Look at page twenty. Check the page number with a question.",
+          "goal_en": "The student checks the page: ಇಪ್ಪತ್ತನೇ ಪೇಜಾ?",
+          "expected_kn": [
+            "ಇಪ್ಪತ್ತನೇ ಪೇಜಾ",
+            "ಇಪ್ಪತ್ತನೇ ಪೇಜ್ ಆ",
+            "ಇಪ್ಪತ್ತನೇ ಪುಟನಾ"
+          ],
+          "hint_kn": "ಇಪ್ಪತ್ತನೇ ಪೇಜಾ ಎಂದು ಕೇಳಿ.",
+          "hint_en": "Ask ಇಪ್ಪತ್ತನೇ ಪೇಜಾ (ippattanē pējā), 'page twenty?'."
+        }
+      ]
+    },
+    {
+      "id": "bring_tomorrow",
+      "tutor_kn": "ನಾಳೆ ಡ್ರಾಯಿಂಗ್ ಪುಸ್ತಕ ತರಬೇಕು. ಏನು ತರ್ತೀರಾ?",
+      "tutor_en": "Tomorrow you must bring your drawing book. What will you bring?",
+      "goal_en": "The student says they will bring the drawing book: ಡ್ರಾಯಿಂಗ್ ಪುಸ್ತಕ ತರ್ತೀನಿ.",
+      "expected_kn": [
+        "ಡ್ರಾಯಿಂಗ್ ಪುಸ್ತಕ ತರ್ತೀನಿ",
+        "ಡ್ರಾಯಿಂಗ್ ಪುಸ್ತಕ ತರುತ್ತೇನೆ",
+        "ಡ್ರಾಯಿಂಗ್ ಬುಕ್ ತರ್ತೀನಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಡ್ರಾಯಿಂಗ್ ಪುಸ್ತಕ ತರ್ತೀನಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಡ್ರಾಯಿಂಗ್ ಪುಸ್ತಕ ತರ್ತೀನಿ (ḍrāying pustaka tartīni), 'I will bring the drawing book'. ತರ್ತೀನಿ (tartīni) is 'I will bring'.",
+      "repeat_en": "I will bring the drawing book",
+      "max_attempts": 3,
+      "variants": [
+        {
+          "tutor_kn": "ನಾಳೆ ಕ್ಯಾಲ್ಕುಲೇಟರ್ ತರಬೇಕು. ಏನು ತರ್ತೀರಾ?",
+          "tutor_en": "Tomorrow you must bring a calculator. What will you bring?",
+          "goal_en": "The student says they will bring the calculator.",
+          "expected_kn": [
+            "ಕ್ಯಾಲ್ಕುಲೇಟರ್ ತರ್ತೀನಿ",
+            "ಕ್ಯಾಲ್ಕುಲೇಟರ್ ತರುತ್ತೇನೆ"
+          ],
+          "hint_kn": "ಕ್ಯಾಲ್ಕುಲೇಟರ್ ತರ್ತೀನಿ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಕ್ಯಾಲ್ಕುಲೇಟರ್ ತರ್ತೀನಿ (kyālkulēṭar tartīni), 'I will bring the calculator'. ತರ್ತೀನಿ (tartīni) is 'I will bring'."
+        },
+        {
+          "tutor_kn": "ನಾಳೆ ಊಟದ ಡಬ್ಬಿ ತರಬೇಕು, ನಾವು ಪಿಕ್ನಿಕ್ ಹೋಗ್ತಿದ್ದೀವಿ. ಏನು ತರ್ತೀರಾ?",
+          "tutor_en": "Tomorrow you must bring a lunch box, we are going on a picnic. What will you bring?",
+          "goal_en": "The student says they will bring a lunch box.",
+          "expected_kn": [
+            "ಊಟದ ಡಬ್ಬಿ ತರ್ತೀನಿ",
+            "ಡಬ್ಬಿ ತರ್ತೀನಿ",
+            "ಊಟದ ಡಬ್ಬಿ ತರುತ್ತೇನೆ"
+          ],
+          "hint_kn": "ಊಟದ ಡಬ್ಬಿ ತರ್ತೀನಿ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಊಟದ ಡಬ್ಬಿ ತರ್ತೀನಿ (ūṭada ḍabbi tartīni), 'I will bring a lunch box'. ಡಬ್ಬಿ (ḍabbi) is a box or tiffin."
+        }
+      ]
+    },
+    {
+      "id": "when_test",
+      "tutor_kn": "ಮುಂದಿನ ವಾರ ಪರೀಕ್ಷೆ ಇದೆ.",
+      "tutor_en": "There is a test next week. Ask which day.",
+      "goal_en": "The student asks which day the test is: ಯಾವ ದಿನ ಪರೀಕ್ಷೆ?",
+      "expected_kn": [
+        "ಯಾವ ದಿನ ಪರೀಕ್ಷೆ",
+        "ಪರೀಕ್ಷೆ ಯಾವ ದಿನ",
+        "ಯಾವ ದಿನ ಎಕ್ಸಾಮ್",
+        "ಯಾವತ್ತು ಪರೀಕ್ಷೆ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಯಾವ ದಿನ ಪರೀಕ್ಷೆ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಯಾವ ದಿನ ಪರೀಕ್ಷೆ (yāva dina parīkshe), 'which day is the test?'. ಯಾವ (yāva) means 'which'.",
+      "repeat_en": "which day is the test?",
+      "max_attempts": 3,
+      "variants": [
+        {
+          "tutor_kn": "ಶುಕ್ರವಾರ ನಮ್ಮ ಶಾಲೆಯಲ್ಲಿ ಡಾನ್ಸ್ ಕಾರ್ಯಕ್ರಮ ಇದೆ.",
+          "tutor_en": "There is a dance programme at our school on Friday. Ask what time.",
+          "goal_en": "The student asks at what time: ಎಷ್ಟು ಗಂಟೆಗೆ?",
+          "expected_kn": [
+            "ಎಷ್ಟು ಗಂಟೆಗೆ",
+            "ಎಷ್ಟೊತ್ತಿಗೆ",
+            "ಯಾವ ಟೈಮ್"
+          ],
+          "hint_kn": "ಎಷ್ಟು ಗಂಟೆಗೆ ಎಂದು ಕೇಳಿ.",
+          "hint_en": "Ask ಎಷ್ಟು ಗಂಟೆಗೆ (eshṭu gaṇṭege), 'at what time?'. ಎಷ್ಟು ಗಂಟೆಗೆ (eshṭu gaṇṭege) is literally 'at how many hours?'."
+        }
+      ]
+    },
+    {
+      "id": "answer_day",
+      "tutor_kn": "ಪರೀಕ್ಷೆ ಬುಧವಾರ. ಯಾವ ದಿನ ಅಂತ ಹೇಳಿ.",
+      "tutor_en": "The test is on Wednesday. Tell me which day it is, to check you heard.",
+      "goal_en": "The student repeats the day: ಬುಧವಾರ.",
+      "expected_kn": [
+        "ಬುಧವಾರ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಬುಧವಾರ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಬುಧವಾರ (budhavāra), 'Wednesday'.",
+      "repeat_en": "Wednesday",
+      "max_attempts": 3,
+      "variants": [
+        {
+          "tutor_kn": "ಪರೀಕ್ಷೆ ಸೋಮವಾರ. ಯಾವ ದಿನ ಅಂತ ಹೇಳಿ.",
+          "tutor_en": "The test is on Monday. Tell me which day it is.",
+          "goal_en": "The student repeats the day: ಸೋಮವಾರ.",
+          "expected_kn": [
+            "ಸೋಮವಾರ"
+          ],
+          "hint_kn": "ಸೋಮವಾರ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಸೋಮವಾರ (sōmavāra), 'Monday'."
+        },
+        {
+          "tutor_kn": "ಪರೀಕ್ಷೆ ಶನಿವಾರ. ಯಾವ ದಿನ ಅಂತ ಹೇಳಿ.",
+          "tutor_en": "The test is on Saturday. Tell me which day it is.",
+          "goal_en": "The student repeats the day: ಶನಿವಾರ.",
+          "expected_kn": [
+            "ಶನಿವಾರ"
+          ],
+          "hint_kn": "ಶನಿವಾರ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಶನಿವಾರ (shanivāra), 'Saturday'."
+        }
+      ]
+    },
+    {
+      "id": "goodbye",
+      "tutor_kn": "ಚೆನ್ನಾಗಿ ಓದಿ. ಬೈ!",
+      "tutor_en": "Study well. Bye! Say okay, bye.",
+      "goal_en": "The student says goodbye: ಸರಿ ಮೇಡಂ, ಬೈ.",
+      "expected_kn": [
+        "ಸರಿ ಮೇಡಂ",
+        "ಬೈ",
+        "ಸರಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಸರಿ ಮೇಡಂ, ಬೈ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಸರಿ ಮೇಡಂ, ಬೈ (sari mēḍam, bai), 'okay madam, bye'.",
+      "repeat_en": "okay madam, bye",
+      "max_attempts": 3
+    }
+  ]
+}

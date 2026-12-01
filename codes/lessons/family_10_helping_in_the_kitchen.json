@@ -1,0 +1,150 @@
+{
+  "id": "family_l2_kitchen",
+  "title": "Helping in the kitchen",
+  "track": "family",
+  "level": 2,
+  "register": "colloquial",
+  "reviewed": false,
+  "requires": [
+    "family_l1_morning"
+  ],
+  "functions": [
+    "ask where something is",
+    "hand something over",
+    "offer help"
+  ],
+  "summary_en": "Help your mother cook. She asks for different things each time; ask where they are, hand them over, and offer to help more.",
+  "steps": [
+    {
+      "id": "where_is",
+      "tutor_kn": "ಸಾಂಬಾರಿಗೆ ಉಪ್ಪು ಬೇಕು.",
+      "tutor_en": "I need salt for the sambar. Ask where the salt is.",
+      "goal_en": "The student asks: ಉಪ್ಪು ಎಲ್ಲಿದೆ?",
+      "expected_kn": [
+        "ಉಪ್ಪು ಎಲ್ಲಿದೆ",
+        "ಉಪ್ಪು ಎಲ್ಲಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಉಪ್ಪು ಎಲ್ಲಿದೆ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಉಪ್ಪು ಎಲ್ಲಿದೆ (uppu ellide), 'where is the salt?'. ಎಲ್ಲಿದೆ? (ellide?) is 'where is it?'.",
+      "repeat_en": "where is the salt?",
+      "max_attempts": 3,
+      "variants": [
+        {
+          "tutor_kn": "ಕಾಫಿಗೆ ಸಕ್ಕರೆ ಬೇಕು.",
+          "tutor_en": "I need sugar for the coffee. Ask where the sugar is.",
+          "goal_en": "The student asks: ಸಕ್ಕರೆ ಎಲ್ಲಿದೆ?",
+          "expected_kn": [
+            "ಸಕ್ಕರೆ ಎಲ್ಲಿದೆ",
+            "ಸಕ್ಕರೆ ಎಲ್ಲಿ"
+          ],
+          "hint_kn": "ಸಕ್ಕರೆ ಎಲ್ಲಿದೆ ಎಂದು ಕೇಳಿ.",
+          "hint_en": "Ask ಸಕ್ಕರೆ ಎಲ್ಲಿದೆ (sakkare ellide), 'where is the sugar?'."
+        },
+        {
+          "tutor_kn": "ಒಗ್ಗರಣೆಗೆ ಎಣ್ಣೆ ಬೇಕು.",
+          "tutor_en": "I need oil for the tempering. Ask where the oil is.",
+          "goal_en": "The student asks: ಎಣ್ಣೆ ಎಲ್ಲಿದೆ?",
+          "expected_kn": [
+            "ಎಣ್ಣೆ ಎಲ್ಲಿದೆ",
+            "ಎಣ್ಣೆ ಎಲ್ಲಿ"
+          ],
+          "hint_kn": "ಎಣ್ಣೆ ಎಲ್ಲಿದೆ ಎಂದು ಕೇಳಿ.",
+          "hint_en": "Ask ಎಣ್ಣೆ ಎಲ್ಲಿದೆ (eṇṇe ellide), 'where is the oil?'."
+        }
+      ]
+    },
+    {
+      "id": "here_take",
+      "tutor_kn": "ಆ ಡಬ್ಬದಲ್ಲಿ ಇದೆ, ಮೇಲಿನ ಶೆಲ್ಫ್ನಲ್ಲಿ. ತಂದು ಕೊಡು.",
+      "tutor_en": "It's in that tin, on the top shelf. Bring it to me. Hand it over: here, take it.",
+      "goal_en": "The student hands it over: ಇಗೋ, ತಗೊಳ್ಳಿ.",
+      "expected_kn": [
+        "ಇಗೋ ತಗೊಳ್ಳಿ",
+        "ತಗೊಳ್ಳಿ",
+        "ಇಗೋ ತಗೋ",
+        "ತಗೋ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಇಗೋ, ತಗೊಳ್ಳಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಇಗೋ, ತಗೊಳ್ಳಿ (igō, tagoḷḷi), 'here, take it'. To your mother you can also say ತಗೋ (tagō), the informal form.",
+      "repeat_en": "here, take it",
+      "max_attempts": 3
+    },
+    {
+      "id": "help_more",
+      "tutor_kn": "ಥ್ಯಾಂಕ್ಸ್ ಕಂದ.",
+      "tutor_en": "Thanks, dear. Ask if you can help with anything else.",
+      "goal_en": "The student offers more help: ಇನ್ನೇನಾದ್ರೂ ಸಹಾಯ ಬೇಕಾ?",
+      "expected_kn": [
+        "ಸಹಾಯ ಬೇಕಾ",
+        "ಇನ್ನೇನಾದ್ರೂ ಬೇಕಾ",
+        "ಏನಾದ್ರೂ ಬೇಕಾ",
+        "ಹೆಲ್ಪ್ ಬೇಕಾ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಇನ್ನೇನಾದ್ರೂ ಸಹಾಯ ಬೇಕಾ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಇನ್ನೇನಾದ್ರೂ ಸಹಾಯ ಬೇಕಾ (innēnādrū sahāya bēkā), 'do you need any other help?'. ಸಹಾಯ (sahāya) means 'help'.",
+      "repeat_en": "do you need any other help?",
+      "max_attempts": 3
+    },
+    {
+      "id": "task",
+      "tutor_kn": "ಹೂಂ, ಈರುಳ್ಳಿ ಕತ್ತರಿಸು.",
+      "tutor_en": "Yes, cut the onions. Say okay, I'll cut them.",
+      "goal_en": "The student agrees to do it: ಸರಿ, ಕತ್ತರಿಸ್ತೀನಿ.",
+      "expected_kn": [
+        "ಕತ್ತರಿಸ್ತೀನಿ",
+        "ಕಟ್ ಮಾಡ್ತೀನಿ",
+        "ಕತ್ತರಿಸುತ್ತೇನೆ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಸರಿ, ಕತ್ತರಿಸ್ತೀನಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಸರಿ, ಕತ್ತರಿಸ್ತೀನಿ (sari, kattaristīni), 'okay, I'll cut them'.",
+      "repeat_en": "okay, I'll cut them",
+      "max_attempts": 3,
+      "variants": [
+        {
+          "tutor_kn": "ಹೂಂ, ಟೊಮ್ಯಾಟೊ ತೊಳೆದು ಕೊಡು.",
+          "tutor_en": "Yes, wash the tomatoes for me. Say okay, I'll wash them.",
+          "goal_en": "The student agrees: ಸರಿ, ತೊಳೀತೀನಿ.",
+          "expected_kn": [
+            "ತೊಳೀತೀನಿ",
+            "ತೊಳೆಯುತ್ತೇನೆ",
+            "ವಾಶ್ ಮಾಡ್ತೀನಿ"
+          ],
+          "hint_kn": "ಸರಿ, ತೊಳೀತೀನಿ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಸರಿ, ತೊಳೀತೀನಿ (sari, toḷītīni), 'okay, I'll wash them'."
+        },
+        {
+          "tutor_kn": "ಹೂಂ, ಅನ್ನಕ್ಕೆ ಕುಕ್ಕರ್ ಇಡು.",
+          "tutor_en": "Yes, put the cooker on for rice. Say okay, I'll put it on.",
+          "goal_en": "The student agrees: ಸರಿ, ಇಡ್ತೀನಿ.",
+          "expected_kn": [
+            "ಇಡ್ತೀನಿ",
+            "ಇಡುತ್ತೇನೆ",
+            "ಕುಕ್ಕರ್ ಇಡ್ತೀನಿ"
+          ],
+          "hint_kn": "ಸರಿ, ಇಡ್ತೀನಿ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಸರಿ, ಇಡ್ತೀನಿ (sari, iḍtīni), 'okay, I'll put it on'."
+        }
+      ]
+    },
+    {
+      "id": "goodbye",
+      "tutor_kn": "ಚೆನ್ನಾಗಿ ಮಾಡಿದೆ! ಊಟ ರೆಡಿ ಆದಮೇಲೆ ಕರೀತೀನಿ.",
+      "tutor_en": "Well done! I'll call you when lunch is ready. Say okay, mother.",
+      "goal_en": "The student says goodbye: ಸರಿ ಅಮ್ಮ.",
+      "expected_kn": [
+        "ಸರಿ ಅಮ್ಮ",
+        "ಸರಿ ಅಮ್ಮಾ",
+        "ಆಯ್ತು ಅಮ್ಮ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಸರಿ ಅಮ್ಮ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಸರಿ ಅಮ್ಮ (sari amma), 'okay, mother'.",
+      "repeat_en": "okay, mother",
+      "max_attempts": 3
+    }
+  ]
+}

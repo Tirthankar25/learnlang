@@ -1,0 +1,191 @@
+{
+  "id": "shopping_l2_delivery",
+  "title": "Online order: the delivery call",
+  "track": "shopping",
+  "level": 2,
+  "register": "colloquial",
+  "reviewed": false,
+  "requires": [
+    "shopping_l1_mall"
+  ],
+  "functions": [
+    "answer a call",
+    "give directions to your door",
+    "ask someone to wait",
+    "say something is wrong"
+  ],
+  "summary_en": "A delivery rider calls about your online order. Where to bring it, how long you'll take and what went wrong change each time.",
+  "steps": [
+    {
+      "id": "answer",
+      "tutor_kn": "ಹಲೋ, ನಾನು ಡೆಲಿವರಿ ಬಾಯ್. ನಿಮ್ಮ ಆರ್ಡರ್ ಬಂದಿದೆ.",
+      "tutor_en": "Hello, I'm the delivery person. Your order has come. Say yes, tell me.",
+      "goal_en": "The student answers: ಹೂಂ, ಹೇಳಿ.",
+      "expected_kn": [
+        "ಹೇಳಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಹೂಂ, ಹೇಳಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಹೂಂ, ಹೇಳಿ (hūm, hēḷi), 'yes, tell me'. ಹೇಳಿ (hēḷi) is the polite 'tell me'; to family you say ಹೇಳು (hēḷu).",
+      "repeat_en": "yes, tell me",
+      "max_attempts": 3
+    },
+    {
+      "id": "where_bring",
+      "tutor_kn": "ನಾನು ನಿಮ್ಮ ಅಪಾರ್ಟ್ಮೆಂಟ್ ಹತ್ರ ಇದ್ದೀನಿ. ಎಲ್ಲಿಗೆ ಬರಲಿ?",
+      "tutor_en": "I'm near your apartment. Where shall I come? Say come to the gate.",
+      "goal_en": "The student says to come to the gate: ಗೇಟ್ ಹತ್ರ ಬನ್ನಿ.",
+      "expected_kn": [
+        "ಗೇಟ್ ಹತ್ರ ಬನ್ನಿ",
+        "ಗೇಟ್ ಹತ್ತಿರ ಬನ್ನಿ",
+        "ಗೇಟ್ ಹತ್ರ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಗೇಟ್ ಹತ್ರ ಬನ್ನಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಗೇಟ್ ಹತ್ರ ಬನ್ನಿ (gēṭ hatra banni), 'come to the gate'. ಹತ್ರ (hatra) is 'near'; ಬನ್ನಿ (banni) is the polite 'come'.",
+      "repeat_en": "come to the gate",
+      "max_attempts": 3,
+      "variants": [
+        {
+          "tutor_kn": "ನಾನು ನಿಮ್ಮ ಅಪಾರ್ಟ್ಮೆಂಟ್ ಹತ್ರ ಇದ್ದೀನಿ. ಎಲ್ಲಿಗೆ ಬರಲಿ?",
+          "tutor_en": "I'm near your apartment. Where shall I come? Say give it to the security guard.",
+          "goal_en": "The student says to leave it with security: ಸೆಕ್ಯೂರಿಟಿ ಹತ್ರ ಕೊಡಿ.",
+          "expected_kn": [
+            "ಸೆಕ್ಯೂರಿಟಿ ಹತ್ರ ಕೊಡಿ",
+            "ಸೆಕ್ಯೂರಿಟಿಗೆ ಕೊಡಿ",
+            "ಸೆಕ್ಯೂರಿಟಿ ಹತ್ರ"
+          ],
+          "hint_kn": "ಸೆಕ್ಯೂರಿಟಿ ಹತ್ರ ಕೊಡಿ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಸೆಕ್ಯೂರಿಟಿ ಹತ್ರ ಕೊಡಿ (sekyūriṭi hatra koḍi), 'give it to the security guard'."
+        },
+        {
+          "tutor_kn": "ನಾನು ನಿಮ್ಮ ಅಪಾರ್ಟ್ಮೆಂಟ್ ಹತ್ರ ಇದ್ದೀನಿ. ಎಲ್ಲಿಗೆ ಬರಲಿ?",
+          "tutor_en": "I'm near your apartment. Where shall I come? Say come up to the third floor.",
+          "goal_en": "The student says to come to the third floor: ಮೂರನೇ ಫ್ಲೋರ್ಗೆ ಬನ್ನಿ.",
+          "expected_kn": [
+            "ಮೂರನೇ ಫ್ಲೋರ್ಗೆ ಬನ್ನಿ",
+            "ಮೂರನೇ ಫ್ಲೋರ್",
+            "ಮೂರನೇ ಮಹಡಿಗೆ ಬನ್ನಿ"
+          ],
+          "hint_kn": "ಮೂರನೇ ಫ್ಲೋರ್ಗೆ ಬನ್ನಿ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಮೂರನೇ ಫ್ಲೋರ್ಗೆ ಬನ್ನಿ (mūranē phlōrge banni), 'come up to the third floor'. ಮಹಡಿ (mahaḍi) is the Kannada word for floor."
+        }
+      ]
+    },
+    {
+      "id": "landmark",
+      "tutor_kn": "ಸಾರ್, ನಿಮ್ಮ ಬಿಲ್ಡಿಂಗ್ ಕಾಣ್ತಿಲ್ಲ.",
+      "tutor_en": "Sir, I can't see your building. Say it's next to the bakery.",
+      "goal_en": "The student gives a landmark: ಬೇಕರಿ ಪಕ್ಕದಲ್ಲಿ.",
+      "expected_kn": [
+        "ಬೇಕರಿ ಪಕ್ಕದಲ್ಲಿ",
+        "ಬೇಕರಿ ಪಕ್ಕ",
+        "ಬೇಕರಿ ಹತ್ರ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಬೇಕರಿ ಪಕ್ಕದಲ್ಲಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಬೇಕರಿ ಪಕ್ಕದಲ್ಲಿ (bēkari pakkadalli), 'next to the bakery'. In Bengaluru directions go by landmarks: ಪಕ್ಕದಲ್ಲಿ (pakkadalli) is 'next to'.",
+      "repeat_en": "next to the bakery",
+      "max_attempts": 3,
+      "variants": [
+        {
+          "tutor_kn": "ಸಾರ್, ನಿಮ್ಮ ಬಿಲ್ಡಿಂಗ್ ಕಾಣ್ತಿಲ್ಲ.",
+          "tutor_en": "Sir, I can't see your building. Say it's opposite the park.",
+          "goal_en": "The student gives a landmark: ಪಾರ್ಕ್ ಎದುರುಗಡೆ.",
+          "expected_kn": [
+            "ಪಾರ್ಕ್ ಎದುರುಗಡೆ",
+            "ಪಾರ್ಕ್ ಎದುರು"
+          ],
+          "hint_kn": "ಪಾರ್ಕ್ ಎದುರುಗಡೆ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಪಾರ್ಕ್ ಎದುರುಗಡೆ (pārk edurugaḍe), 'opposite the park'. ಎದುರುಗಡೆ (edurugaḍe) is 'on the opposite side'."
+        }
+      ]
+    },
+    {
+      "id": "wait",
+      "tutor_kn": "ಸರಿ, ಬಂದೆ. ಗೇಟ್ ಹತ್ರ ಇದ್ದೀನಿ.",
+      "tutor_en": "Okay, I'm here at the gate. Say two minutes, I'm coming.",
+      "goal_en": "The student asks the rider to wait: ಎರಡು ನಿಮಿಷ, ಬರ್ತಿದ್ದೀನಿ.",
+      "expected_kn": [
+        "ಎರಡು ನಿಮಿಷ",
+        "ಬರ್ತಿದ್ದೀನಿ",
+        "ಬರ್ತಾ ಇದ್ದೀನಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಎರಡು ನಿಮಿಷ, ಬರ್ತಿದ್ದೀನಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಎರಡು ನಿಮಿಷ, ಬರ್ತಿದ್ದೀನಿ (eraḍu nimisha, bartiddīni), 'two minutes, I'm coming'. ಬರ್ತಿದ್ದೀನಿ (bartiddīni) is 'I am coming' right now.",
+      "repeat_en": "two minutes, I'm coming",
+      "max_attempts": 3,
+      "variants": [
+        {
+          "tutor_kn": "ಸರಿ, ಬಂದೆ. ಗೇಟ್ ಹತ್ರ ಇದ್ದೀನಿ.",
+          "tutor_en": "Okay, I'm here at the gate. Say five minutes, please wait.",
+          "goal_en": "The student asks the rider to wait five minutes: ಐದು ನಿಮಿಷ ಕಾಯಿರಿ.",
+          "expected_kn": [
+            "ಐದು ನಿಮಿಷ"
+          ],
+          "hint_kn": "ಐದು ನಿಮಿಷ ಕಾಯಿರಿ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಐದು ನಿಮಿಷ ಕಾಯಿರಿ (aidu nimisha kāyiri), 'please wait five minutes'. ಕಾಯಿರಿ (kāyiri) is the polite 'wait'."
+        }
+      ]
+    },
+    {
+      "id": "wrong",
+      "tutor_kn": "ಇದು ನಿಮ್ಮ ಪಾರ್ಸೆಲ್. ಓಪನ್ ಮಾಡಿ ನೋಡಿ.",
+      "tutor_en": "Here is your parcel. Open it and check. It's the wrong size: say this is the wrong size, I want to return it.",
+      "goal_en": "The student says the size is wrong and they want to return it: ಇದು ತಪ್ಪು ಸೈಜ್, ರಿಟರ್ನ್ ಮಾಡಬೇಕು.",
+      "expected_kn": [
+        "ತಪ್ಪು ಸೈಜ್",
+        "ರಿಟರ್ನ್ ಮಾಡಬೇಕು",
+        "ರಿಟರ್ನ್ ಮಾಡ್ಬೇಕು"
+      ],
+      "match": "contains",
+      "hint_kn": "ಇದು ತಪ್ಪು ಸೈಜ್, ರಿಟರ್ನ್ ಮಾಡಬೇಕು ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಇದು ತಪ್ಪು ಸೈಜ್, ರಿಟರ್ನ್ ಮಾಡಬೇಕು (idu tappu saij, riṭarn māḍabēku), 'this is the wrong size, I want to return it'. ತಪ್ಪು (tappu) is 'wrong'; -ಬೇಕು (-bēku) here means 'I need to'.",
+      "repeat_en": "this is the wrong size, I want to return it",
+      "max_attempts": 3,
+      "variants": [
+        {
+          "tutor_kn": "ಇದು ನಿಮ್ಮ ಪಾರ್ಸೆಲ್. ಓಪನ್ ಮಾಡಿ ನೋಡಿ.",
+          "tutor_en": "Here is your parcel. Open it and check. It's damaged: say this is broken, take it back.",
+          "goal_en": "The student says it is broken: ಇದು ಒಡೆದು ಹೋಗಿದೆ, ವಾಪಸ್ ತಗೊಂಡು ಹೋಗಿ.",
+          "expected_kn": [
+            "ಒಡೆದು ಹೋಗಿದೆ",
+            "ವಾಪಸ್ ತಗೊಂಡು ಹೋಗಿ",
+            "ಡ್ಯಾಮೇಜ್ ಆಗಿದೆ"
+          ],
+          "hint_kn": "ಇದು ಒಡೆದು ಹೋಗಿದೆ, ವಾಪಸ್ ತಗೊಂಡು ಹೋಗಿ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಇದು ಒಡೆದು ಹೋಗಿದೆ, ವಾಪಸ್ ತಗೊಂಡು ಹೋಗಿ (idu oḍedu hōgide, vāpas tagoṇḍu hōgi), 'this is broken, take it back'. ವಾಪಸ್ (vāpas) is 'back'."
+        },
+        {
+          "tutor_kn": "ಇದು ನಿಮ್ಮ ಪಾರ್ಸೆಲ್. ಓಪನ್ ಮಾಡಿ ನೋಡಿ.",
+          "tutor_en": "Here is your parcel. Open it and check. Everything is fine: say it's all fine.",
+          "goal_en": "The student says everything is fine: ಎಲ್ಲಾ ಸರಿ ಇದೆ.",
+          "expected_kn": [
+            "ಸರಿ ಇದೆ",
+            "ಎಲ್ಲಾ ಸರಿ",
+            "ಚೆನ್ನಾಗಿದೆ"
+          ],
+          "hint_kn": "ಎಲ್ಲಾ ಸರಿ ಇದೆ ಎಂದು ಹೇಳಿ.",
+          "hint_en": "Say ಎಲ್ಲಾ ಸರಿ ಇದೆ (ellā sari ide), 'it's all fine'."
+        }
+      ]
+    },
+    {
+      "id": "goodbye",
+      "tutor_kn": "ಸರಿ ಸಾರ್. ರೇಟಿಂಗ್ ಕೊಡಿ ಪ್ಲೀಸ್.",
+      "tutor_en": "Okay, sir. Please give me a rating. Say okay, thank you.",
+      "goal_en": "The student says goodbye: ಸರಿ, ಥ್ಯಾಂಕ್ಸ್.",
+      "expected_kn": [
+        "ಸರಿ",
+        "ಥ್ಯಾಂಕ್ಸ್",
+        "ಧನ್ಯವಾದ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಸರಿ, ಥ್ಯಾಂಕ್ಸ್ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಸರಿ, ಥ್ಯಾಂಕ್ಸ್ (sari, thyānks), 'okay, thanks'.",
+      "repeat_en": "okay, thanks",
+      "max_attempts": 3
+    }
+  ]
+}

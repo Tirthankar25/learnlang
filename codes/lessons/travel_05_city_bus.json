@@ -1,0 +1,146 @@
+{
+  "id": "travel_l1_bus",
+  "title": "On a city bus",
+  "track": "travel",
+  "level": 1,
+  "register": "colloquial",
+  "reviewed": false,
+  "requires": [],
+  "functions": [
+    "ask which bus goes somewhere",
+    "buy a bus ticket",
+    "ask to be told when to get off",
+    "ask for room in a crowd"
+  ],
+  "summary_en": "Ask which bus goes to Majestic, check with the conductor, buy a ticket, say you have no change, ask to be told when your stop comes and get your change back.",
+  "steps": [
+    {
+      "id": "which_bus",
+      "tutor_kn": "ನೀವು ಬಸ್ ಸ್ಟಾಪಲ್ಲಿ ಇದ್ದೀರಿ. ನಾನೂ ಬಸ್ಸಿಗೆ ಕಾಯ್ತಿದ್ದೀನಿ.",
+      "tutor_en": "You are at a bus stop. I'm waiting for a bus too. Ask me which bus goes to Majestic.",
+      "goal_en": "The student asks which bus goes to Majestic: ಮೆಜೆಸ್ಟಿಕ್ಗೆ ಯಾವ ಬಸ್ ಹೋಗುತ್ತೆ?",
+      "expected_kn": [
+        "ಯಾವ ಬಸ್ ಹೋಗುತ್ತೆ",
+        "ಯಾವ ಬಸ್ ಹೋಗುತ್ತದೆ",
+        "ಯಾವ ಬಸ್ ಹೋಗುತ್ತ",
+        "ಯಾವ ಬಸ್"
+      ],
+      "match": "contains",
+      "hint_kn": "ಮೆಜೆಸ್ಟಿಕ್ಗೆ ಯಾವ ಬಸ್ ಹೋಗುತ್ತೆ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಮೆಜೆಸ್ಟಿಕ್ಗೆ ಯಾವ ಬಸ್ ಹೋಗುತ್ತೆ (mejesṭikge yāva bas hōgutte), 'which bus goes to Majestic?'. Majestic is Bengaluru's main bus stand. ಯಾವ (yāva) means 'which'.",
+      "repeat_en": "which bus goes to Majestic?",
+      "max_attempts": 3
+    },
+    {
+      "id": "check_bus",
+      "tutor_kn": "ಮುನ್ನೂರ ಮೂವತ್ತೈದು ಹೋಗುತ್ತೆ. ಅದೋ ಬರ್ತಿದೆ.",
+      "tutor_en": "Three thirty-five goes there. There it comes. Ask the conductor if this bus goes to Majestic.",
+      "goal_en": "The student checks with the conductor: ಈ ಬಸ್ ಮೆಜೆಸ್ಟಿಕ್ಗೆ ಹೋಗುತ್ತಾ?",
+      "expected_kn": [
+        "ಮೆಜೆಸ್ಟಿಕ್ಗೆ ಹೋಗುತ್ತಾ",
+        "ಮೆಜೆಸ್ಟಿಕ್ ಹೋಗುತ್ತಾ",
+        "ಹೋಗುತ್ತಾ",
+        "ಹೋಗುತ್ತ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಈ ಬಸ್ ಮೆಜೆಸ್ಟಿಕ್ಗೆ ಹೋಗುತ್ತಾ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಈ ಬಸ್ ಮೆಜೆಸ್ಟಿಕ್ಗೆ ಹೋಗುತ್ತಾ (ī bas mejesṭikge hōguttā), 'does this bus go to Majestic?'. ಹೋಗುತ್ತಾ? (hōguttā?) 'does it go?'; the answer is ಹೋಗುತ್ತೆ (hōgutte), 'it goes'.",
+      "repeat_en": "does this bus go to Majestic?",
+      "max_attempts": 3
+    },
+    {
+      "id": "ticket",
+      "tutor_kn": "ಹೂಂ, ಹತ್ತಿ ಹತ್ತಿ! ಟಿಕೆಟ್?",
+      "tutor_en": "Yes, get in, get in! Ticket? Ask for one to Majestic.",
+      "goal_en": "The student asks for a ticket the way people tell a conductor: ಒಂದು ಮೆಜೆಸ್ಟಿಕ್ ಕೊಡಿ.",
+      "expected_kn": [
+        "ಒಂದು ಮೆಜೆಸ್ಟಿಕ್",
+        "ಮೆಜೆಸ್ಟಿಕ್ ಕೊಡಿ",
+        "ಒಂದು ಟಿಕೆಟ್"
+      ],
+      "match": "contains",
+      "hint_kn": "ಒಂದು ಮೆಜೆಸ್ಟಿಕ್ ಕೊಡಿ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಒಂದು ಮೆಜೆಸ್ಟಿಕ್ ಕೊಡಿ (ondu mejesṭik koḍi), 'one to Majestic, please'. To a conductor you just say how many and the place.",
+      "repeat_en": "one to Majestic, please",
+      "max_attempts": 3
+    },
+    {
+      "id": "no_change",
+      "tutor_kn": "ಇಪ್ಪತ್ತೈದು ರೂಪಾಯಿ. ಚಿಲ್ಲರೆ ಕೊಡಿ.",
+      "tutor_en": "Twenty-five rupees. Give exact change. Say you have no change, only a hundred-rupee note.",
+      "goal_en": "The student says they have no change: ಚಿಲ್ಲರೆ ಇಲ್ಲ, ನೂರು ರೂಪಾಯಿ ಇದೆ.",
+      "expected_kn": [
+        "ಚಿಲ್ಲರೆ ಇಲ್ಲ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಚಿಲ್ಲರೆ ಇಲ್ಲ, ನೂರು ರೂಪಾಯಿ ಇದೆ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಚಿಲ್ಲರೆ ಇಲ್ಲ, ನೂರು ರೂಪಾಯಿ ಇದೆ (chillare illa, nūru rūpāyi ide), 'I have no change, I have a hundred rupees'. ಚಿಲ್ಲರೆ (chillare) is small change.",
+      "repeat_en": "I have no change, I have a hundred rupees",
+      "max_attempts": 3
+    },
+    {
+      "id": "tell_me",
+      "tutor_kn": "ಸರಿ, ಆಮೇಲೆ ಕೊಡ್ತೀನಿ.",
+      "tutor_en": "Okay, I'll give your change later. Ask him to tell you when Majestic comes.",
+      "goal_en": "The student asks to be told when the stop comes: ಮೆಜೆಸ್ಟಿಕ್ ಬಂದಾಗ ಹೇಳಿ.",
+      "expected_kn": [
+        "ಬಂದಾಗ ಹೇಳಿ",
+        "ಬಂದ್ರೆ ಹೇಳಿ",
+        "ಬಂದಾಗ ಹೇಳ್ತೀರಾ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಮೆಜೆಸ್ಟಿಕ್ ಬಂದಾಗ ಹೇಳಿ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಮೆಜೆಸ್ಟಿಕ್ ಬಂದಾಗ ಹೇಳಿ (mejesṭik bandāga hēḷi), 'tell me when Majestic comes'. ಬಂದಾಗ (bandāga) means 'when it comes'.",
+      "repeat_en": "tell me when Majestic comes",
+      "max_attempts": 3
+    },
+    {
+      "id": "room",
+      "tutor_kn": "ಬಸ್ ತುಂಬಾ ರಶ್ ಆಗಿದೆ.",
+      "tutor_en": "The bus is very crowded. Ask the person in front to give you a little room.",
+      "goal_en": "The student asks for a little room: ಸ್ವಲ್ಪ ಜಾಗ ಕೊಡಿ.",
+      "expected_kn": [
+        "ಜಾಗ ಕೊಡಿ",
+        "ಸ್ವಲ್ಪ ಸರೀರಿ",
+        "ಸರೀರಿ",
+        "ಸ್ವಲ್ಪ ಜಾಗ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಸ್ವಲ್ಪ ಜಾಗ ಕೊಡಿ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಸ್ವಲ್ಪ ಜಾಗ ಕೊಡಿ (svalpa jāga koḍi), 'please give me a little room'. ಜಾಗ (jāga) is space or room.",
+      "repeat_en": "please give me a little room",
+      "max_attempts": 3
+    },
+    {
+      "id": "change_back",
+      "tutor_kn": "ಮೆಜೆಸ್ಟಿಕ್ ಬಂತು! ಇಳೀರಿ!",
+      "tutor_en": "Majestic has come! Get off! Ask the conductor for your change.",
+      "goal_en": "The student asks for their change: ನನ್ನ ಚಿಲ್ಲರೆ ಕೊಡಿ.",
+      "expected_kn": [
+        "ಚಿಲ್ಲರೆ ಕೊಡಿ",
+        "ಚೇಂಜ್ ಕೊಡಿ",
+        "ಬ್ಯಾಲೆನ್ಸ್ ಕೊಡಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ನನ್ನ ಚಿಲ್ಲರೆ ಕೊಡಿ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ನನ್ನ ಚಿಲ್ಲರೆ ಕೊಡಿ (nanna chillare koḍi), 'give me my change'.",
+      "repeat_en": "give me my change",
+      "max_attempts": 3
+    },
+    {
+      "id": "goodbye",
+      "tutor_kn": "ಇಗೋ, ಎಪ್ಪತ್ತೈದು.",
+      "tutor_en": "Here's seventy-five. Thank him.",
+      "goal_en": "The student says goodbye: ಥ್ಯಾಂಕ್ಸ್ ಸಾರ್.",
+      "expected_kn": [
+        "ಥ್ಯಾಂಕ್ಸ್",
+        "ಧನ್ಯವಾದ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಥ್ಯಾಂಕ್ಸ್ ಸಾರ್ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಥ್ಯಾಂಕ್ಸ್ ಸಾರ್ (thyānks sār), 'thanks, sir'.",
+      "repeat_en": "thanks, sir",
+      "max_attempts": 3
+    }
+  ]
+}

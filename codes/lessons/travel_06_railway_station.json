@@ -1,0 +1,147 @@
+{
+  "id": "travel_l1_station",
+  "title": "At the railway station: tickets and platforms",
+  "track": "travel",
+  "level": 1,
+  "register": "colloquial",
+  "reviewed": false,
+  "requires": [],
+  "functions": [
+    "buy a train ticket",
+    "ask the time and platform",
+    "check you are on the right train",
+    "ask if a seat is free"
+  ],
+  "summary_en": "Buy train tickets to Mysuru, ask when the next train leaves and from which platform, check you have the right train, ask if a seat is free and how long the journey takes.",
+  "steps": [
+    {
+      "id": "tickets",
+      "tutor_kn": "ಮುಂದಿನವರು! ಎಲ್ಲಿಗೆ?",
+      "tutor_en": "Next! Where to? Ask for two tickets to Mysuru.",
+      "goal_en": "The student asks for two tickets to Mysuru: ಮೈಸೂರಿಗೆ ಎರಡು ಟಿಕೆಟ್ ಕೊಡಿ.",
+      "expected_kn": [
+        "ಎರಡು ಟಿಕೆಟ್ ಕೊಡಿ",
+        "ಮೈಸೂರಿಗೆ ಎರಡು",
+        "ಎರಡು ಟಿಕೆಟ್"
+      ],
+      "match": "contains",
+      "hint_kn": "ಮೈಸೂರಿಗೆ ಎರಡು ಟಿಕೆಟ್ ಕೊಡಿ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಮೈಸೂರಿಗೆ ಎರಡು ಟಿಕೆಟ್ ಕೊಡಿ (maisūrige eraḍu ṭikeṭ koḍi), 'two tickets to Mysuru, please'. ಮೈಸೂರಿಗೆ (maisūrige) is 'to Mysuru'.",
+      "repeat_en": "two tickets to Mysuru, please",
+      "max_attempts": 3
+    },
+    {
+      "id": "what_time",
+      "tutor_kn": "ಇನ್ನೂರ ಹತ್ತು ರೂಪಾಯಿ.",
+      "tutor_en": "Two hundred and ten rupees. Ask what time the next train is.",
+      "goal_en": "The student asks the time of the next train: ಮುಂದಿನ ಟ್ರೈನ್ ಎಷ್ಟು ಗಂಟೆಗೆ?",
+      "expected_kn": [
+        "ಎಷ್ಟು ಗಂಟೆಗೆ",
+        "ಎಷ್ಟೊತ್ತಿಗೆ",
+        "ಯಾವಾಗ ಇದೆ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಮುಂದಿನ ಟ್ರೈನ್ ಎಷ್ಟು ಗಂಟೆಗೆ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಮುಂದಿನ ಟ್ರೈನ್ ಎಷ್ಟು ಗಂಟೆಗೆ (mundina ṭrain eshṭu gaṇṭege), 'what time is the next train?'. ಮುಂದಿನ (mundina) means 'next'.",
+      "repeat_en": "what time is the next train?",
+      "max_attempts": 3
+    },
+    {
+      "id": "platform",
+      "tutor_kn": "ಹತ್ತೂವರೆಗೆ ಇದೆ.",
+      "tutor_en": "It's at half past ten. Ask which platform.",
+      "goal_en": "The student asks which platform: ಯಾವ ಪ್ಲಾಟ್ಫಾರ್ಮ್?",
+      "expected_kn": [
+        "ಯಾವ ಪ್ಲಾಟ್ಫಾರ್ಮ್",
+        "ಯಾವ ಪ್ಲಾಟ್ಫಾರಂ",
+        "ಪ್ಲಾಟ್ಫಾರ್ಮ್ ಎಷ್ಟು",
+        "ಎಷ್ಟನೇ ಪ್ಲಾಟ್ಫಾರ್ಮ್"
+      ],
+      "match": "contains",
+      "hint_kn": "ಯಾವ ಪ್ಲಾಟ್ಫಾರ್ಮ್ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಯಾವ ಪ್ಲಾಟ್ಫಾರ್ಮ್ (yāva plāṭphārm), 'which platform?'. ಹತ್ತೂವರೆ (hattūvare) is 'ten and a half', half past ten.",
+      "repeat_en": "which platform?",
+      "max_attempts": 3
+    },
+    {
+      "id": "right_train",
+      "tutor_kn": "ಮೂರನೇ ಪ್ಲಾಟ್ಫಾರ್ಮ್. ಈಗ ನೀವು ಪ್ಲಾಟ್ಫಾರ್ಮ್ ಮೇಲೆ ಇದ್ದೀರಿ, ಟ್ರೈನ್ ಬಂತು.",
+      "tutor_en": "Platform three. Now you are on the platform and a train has come. Ask a passenger if this is the Mysuru train.",
+      "goal_en": "The student checks the train: ಇದು ಮೈಸೂರು ಟ್ರೈನಾ?",
+      "expected_kn": [
+        "ಮೈಸೂರು ಟ್ರೈನಾ",
+        "ಮೈಸೂರು ಟ್ರೈನ್ ಆ",
+        "ಮೈಸೂರಿಗೆ ಹೋಗುತ್ತಾ",
+        "ಮೈಸೂರ್ ಟ್ರೈನಾ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಇದು ಮೈಸೂರು ಟ್ರೈನಾ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಇದು ಮೈಸೂರು ಟ್ರೈನಾ (idu maisūru ṭrainā), 'is this the Mysuru train?'. Adding ಆ (ā) to the last word makes it a question.",
+      "repeat_en": "is this the Mysuru train?",
+      "max_attempts": 3
+    },
+    {
+      "id": "seat_free",
+      "tutor_kn": "ಹೂಂ, ಹತ್ತಿ.",
+      "tutor_en": "Yes, get in. Inside, ask the man by the window whether anyone is sitting here.",
+      "goal_en": "The student asks if the seat is taken: ಇಲ್ಲಿ ಯಾರಾದ್ರೂ ಇದ್ದಾರಾ?",
+      "expected_kn": [
+        "ಯಾರಾದ್ರೂ ಇದ್ದಾರಾ",
+        "ಯಾರಾದರೂ ಇದ್ದಾರಾ",
+        "ಯಾರಾದ್ರು ಇದ್ದಾರಾ",
+        "ಖಾಲಿ ಇದೆಯಾ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಇಲ್ಲಿ ಯಾರಾದ್ರೂ ಇದ್ದಾರಾ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಇಲ್ಲಿ ಯಾರಾದ್ರೂ ಇದ್ದಾರಾ (illi yārādrū iddārā), 'is anyone sitting here?'. ಖಾಲಿ ಇದೆಯಾ? (khāli ideyā?), 'is it empty?', works too.",
+      "repeat_en": "is anyone sitting here?",
+      "max_attempts": 3
+    },
+    {
+      "id": "how_long",
+      "tutor_kn": "ಇಲ್ಲ, ಕೂತ್ಕೊಳ್ಳಿ.",
+      "tutor_en": "No, sit down. Ask how long it takes to Mysuru.",
+      "goal_en": "The student asks how long the journey takes: ಮೈಸೂರಿಗೆ ಎಷ್ಟು ಹೊತ್ತು ಆಗುತ್ತೆ?",
+      "expected_kn": [
+        "ಎಷ್ಟು ಹೊತ್ತು",
+        "ಎಷ್ಟೊತ್ತು",
+        "ಎಷ್ಟು ಟೈಮ್"
+      ],
+      "match": "contains",
+      "hint_kn": "ಮೈಸೂರಿಗೆ ಎಷ್ಟು ಹೊತ್ತು ಆಗುತ್ತೆ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಮೈಸೂರಿಗೆ ಎಷ್ಟು ಹೊತ್ತು ಆಗುತ್ತೆ (maisūrige eshṭu hottu āgutte), 'how long does it take to Mysuru?'. ಹೊತ್ತು (hottu) is time, as in 'how much time'.",
+      "repeat_en": "how long does it take to Mysuru?",
+      "max_attempts": 3
+    },
+    {
+      "id": "coffee",
+      "tutor_kn": "ಸುಮಾರು ಮೂರು ಗಂಟೆ. ಅದೋ, ಕಾಫಿ ಬರ್ತಿದೆ. ಕಾಫಿ, ಕಾಫಿ!",
+      "tutor_en": "About three hours. Look, the coffee seller is coming: coffee, coffee! Ask for one coffee.",
+      "goal_en": "The student asks for a coffee: ಒಂದು ಕಾಫಿ ಕೊಡಿ.",
+      "expected_kn": [
+        "ಕಾಫಿ ಕೊಡಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಒಂದು ಕಾಫಿ ಕೊಡಿ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಒಂದು ಕಾಫಿ ಕೊಡಿ (ondu kāphi koḍi), 'one coffee, please'.",
+      "repeat_en": "one coffee, please",
+      "max_attempts": 3
+    },
+    {
+      "id": "goodbye",
+      "tutor_kn": "ಮೈಸೂರು ಬಂತು. ಹ್ಯಾಪಿ ಜರ್ನಿ!",
+      "tutor_en": "Mysuru has come. Happy journey! Say thanks, I'll be off.",
+      "goal_en": "The student says goodbye: ಥ್ಯಾಂಕ್ಸ್, ಬರ್ತೀನಿ.",
+      "expected_kn": [
+        "ಥ್ಯಾಂಕ್ಸ್",
+        "ಧನ್ಯವಾದ",
+        "ಬರ್ತೀನಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಥ್ಯಾಂಕ್ಸ್, ಬರ್ತೀನಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಥ್ಯಾಂಕ್ಸ್, ಬರ್ತೀನಿ (thyānks, bartīni), 'thanks, I'll be off'.",
+      "repeat_en": "thanks, I'll be off",
+      "max_attempts": 3
+    }
+  ]
+}

@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
-# Starts vLLM, waits until it is healthy, then runs the LeLa server.
-# Ctrl-C (or uvicorn exiting) stops vLLM too.
+# Starts the LLM server, waits until it is healthy, then runs the LeLa server.
+# Ctrl-C (or uvicorn exiting) stops the LLM server too.
+# LELA_LLM_BACKEND picks the LLM server:
+#   vllm     (default) start_vllm.sh: Llama 3.1 8B AWQ on vLLM
+#   llamacpp start_llamacpp.sh: Qwen 3.5 9B GGUF Q4_K_M on llama.cpp (setup steps at the top of that file)
+# Both listen on 127.0.0.1:8001, so app.py works with either.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -28,7 +32,15 @@ fi
 # app.py must ask vLLM for the same model name it serves, so both read LELA_LLM_MODEL.
 GPU="${LELA_GPU:-0}"
 export LELA_VLLM_MEM="${LELA_VLLM_MEM:-0.72}"
-export LELA_LLM_MODEL="${LELA_LLM_MODEL:-hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4}"
+BACKEND="${LELA_LLM_BACKEND:-vllm}"
+case "$BACKEND" in
+    vllm)     LLM_SCRIPT=./start_vllm.sh;     LLM_LOG=vllm.log
+              export LELA_LLM_MODEL="${LELA_LLM_MODEL:-hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4}" ;;
+    # Qwen 3.5 9B Q4_K_M: ~5.7 GB file, about the same GPU memory as the Llama AWQ weights.
+    llamacpp) LLM_SCRIPT=./start_llamacpp.sh; LLM_LOG=llamacpp.log
+              export LELA_LLM_MODEL="${LELA_LLM_MODEL:-qwen3.5-9b-q4_k_m}" ;;
+    *) echo "LELA_LLM_BACKEND must be vllm or llamacpp (got '$BACKEND')"; exit 1 ;;
+esac
 # Default voice: AI4Bharat Indic-TTS on the CPU (free, offline). LELA_TTS=sarvam or mms to switch.
 export LELA_TTS="${LELA_TTS:-indictts}"
 export LELA_CONFORMER_DEVICE="${LELA_CONFORMER_DEVICE:-cpu}"
@@ -56,7 +68,7 @@ fi
 VLLM_PID=""
 cleanup() {
     if [ -n "$VLLM_PID" ] && kill -0 "$VLLM_PID" 2>/dev/null; then
-        echo "--> Stopping vLLM ($VLLM_PID)..."
+        echo "--> Stopping the LLM server ($VLLM_PID)..."
         kill -- "-$VLLM_PID" 2>/dev/null || kill "$VLLM_PID"   # whole process group: vLLM spawns workers
         wait "$VLLM_PID" 2>/dev/null || true
     fi
@@ -64,20 +76,21 @@ cleanup() {
 # Registered BEFORE anything blocks; in the original it came after uvicorn and never ran.
 trap cleanup EXIT INT TERM
 
-echo "--> 1. Starting vLLM ($LELA_LLM_MODEL) on GPU $GPU (127.0.0.1:8001), log: vllm.log"
-CUDA_VISIBLE_DEVICES="$GPU" setsid ./start_vllm.sh > vllm.log 2>&1 &
+echo "--> 1. Starting $BACKEND ($LELA_LLM_MODEL) on GPU $GPU (127.0.0.1:8001), log: $LLM_LOG"
+CUDA_VISIBLE_DEVICES="$GPU" setsid "$LLM_SCRIPT" > "$LLM_LOG" 2>&1 &
 VLLM_PID=$!
 
-echo "Waiting for vLLM to become healthy..."
+# Both servers answer /health with 200 only once the model is loaded.
+echo "Waiting for $BACKEND to become healthy..."
 for _ in $(seq 1 200); do                       # ~10 minutes max
     if ! kill -0 "$VLLM_PID" 2>/dev/null; then
-        echo "vLLM exited during startup. Last lines of vllm.log:"; tail -n 30 vllm.log; exit 1
+        echo "$BACKEND exited during startup. Last lines of $LLM_LOG:"; tail -n 30 "$LLM_LOG"; exit 1
     fi
     if curl -sf http://127.0.0.1:8001/health > /dev/null; then break; fi
     sleep 3
 done
-curl -sf http://127.0.0.1:8001/health > /dev/null || { echo "vLLM not healthy after timeout"; exit 1; }
-echo "--> vLLM is ready!"
+curl -sf http://127.0.0.1:8001/health > /dev/null || { echo "$BACKEND not healthy after timeout"; exit 1; }
+echo "--> $BACKEND is ready!"
 
 if [ "$LELA_TTS" = "sarvam" ] && [ -z "${SARVAM_API_KEY:-}" ]; then
     echo "LELA_TTS=sarvam but SARVAM_API_KEY is not set: LeLa will use the MMS voice for every line"

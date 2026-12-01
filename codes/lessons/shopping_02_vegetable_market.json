@@ -1,0 +1,165 @@
+{
+  "id": "shopping_l1_vegetables",
+  "title": "At the vegetable market",
+  "track": "shopping",
+  "level": 1,
+  "register": "colloquial",
+  "reviewed": false,
+  "requires": [],
+  "functions": [
+    "ask a price",
+    "bargain politely",
+    "ask for a quantity",
+    "ask the total and pay"
+  ],
+  "summary_en": "Ask the price of tomatoes, bargain, ask for half a kilo, check the beans are fresh, ask for a little coriander, ask the total and pay by scanning.",
+  "steps": [
+    {
+      "id": "price",
+      "tutor_kn": "ಬನ್ನಿ ಮೇಡಂ, ಬನ್ನಿ! ಫ್ರೆಶ್ ತರಕಾರಿ!",
+      "tutor_en": "Come, madam, come! Fresh vegetables! Ask how much tomatoes are a kilo.",
+      "goal_en": "The student asks the price of tomatoes per kilo: ಟೊಮ್ಯಾಟೊ ಕೆಜಿಗೆ ಎಷ್ಟು?",
+      "expected_kn": [
+        "ಕೆಜಿಗೆ ಎಷ್ಟು",
+        "ಕೆಜಿ ಎಷ್ಟು",
+        "ಟೊಮ್ಯಾಟೊ ಎಷ್ಟು",
+        "ಟೊಮೇಟೊ ಎಷ್ಟು"
+      ],
+      "match": "contains",
+      "hint_kn": "ಟೊಮ್ಯಾಟೊ ಕೆಜಿಗೆ ಎಷ್ಟು ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಟೊಮ್ಯಾಟೊ ಕೆಜಿಗೆ ಎಷ್ಟು (ṭomyāṭo kejige eshṭu), 'how much are tomatoes a kilo?'. Here -ಗೆ (-ge) means 'per': ಕೆಜಿಗೆ (kejige), 'per kilo'.",
+      "repeat_en": "how much are tomatoes a kilo?",
+      "max_attempts": 3
+    },
+    {
+      "id": "bargain",
+      "tutor_kn": "ಕೆಜಿಗೆ ನಲವತ್ತು ರೂಪಾಯಿ.",
+      "tutor_en": "Forty rupees a kilo. Say that's too much, give it for thirty.",
+      "goal_en": "The student bargains: ತುಂಬಾ ಜಾಸ್ತಿ, ಮೂವತ್ತಕ್ಕೆ ಕೊಡಿ.",
+      "expected_kn": [
+        "ಮೂವತ್ತಕ್ಕೆ ಕೊಡಿ",
+        "ಮೂವತ್ತು ರೂಪಾಯಿಗೆ ಕೊಡಿ",
+        "ಮೂವತ್ತಕ್ಕೆ"
+      ],
+      "match": "contains",
+      "hint_kn": "ತುಂಬಾ ಜಾಸ್ತಿ, ಮೂವತ್ತಕ್ಕೆ ಕೊಡಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ತುಂಬಾ ಜಾಸ್ತಿ, ಮೂವತ್ತಕ್ಕೆ ಕೊಡಿ (tumbā jāsti, mūvattakke koḍi), 'too much, give it for thirty'. Here -ಕ್ಕೆ (-kke) means 'for' a price: ಮೂವತ್ತಕ್ಕೆ (mūvattakke), 'for thirty'.",
+      "repeat_en": "too much, give it for thirty",
+      "max_attempts": 3
+    },
+    {
+      "id": "half_kilo",
+      "tutor_kn": "ಆಗಲ್ಲ ಮೇಡಂ. ಮೂವತ್ತೈದು ಕೊಡಿ.",
+      "tutor_en": "Can't do that, madam. Give thirty-five. Agree, and ask for half a kilo.",
+      "goal_en": "The student agrees and asks for half a kilo: ಸರಿ, ಅರ್ಧ ಕೆಜಿ ಕೊಡಿ.",
+      "expected_kn": [
+        "ಅರ್ಧ ಕೆಜಿ ಕೊಡಿ",
+        "ಅರ್ಧ ಕೆಜಿ",
+        "ಅರ್ಧ ಕಿಲೋ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಸರಿ, ಅರ್ಧ ಕೆಜಿ ಕೊಡಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಸರಿ, ಅರ್ಧ ಕೆಜಿ ಕೊಡಿ (sari, ardha keji koḍi), 'okay, give me half a kilo'. ಅರ್ಧ (ardha) is half; ಕಾಲು ಕೆಜಿ (kālu keji) is a quarter kilo.",
+      "repeat_en": "okay, give me half a kilo",
+      "max_attempts": 3
+    },
+    {
+      "id": "fresh",
+      "tutor_kn": "ಇನ್ನೇನು ಬೇಕು?",
+      "tutor_en": "What else do you want? Ask if the beans are fresh.",
+      "goal_en": "The student asks whether the beans are fresh: ಬೀನ್ಸ್ ಫ್ರೆಶ್ ಆಗಿದೆಯಾ?",
+      "expected_kn": [
+        "ಫ್ರೆಶ್ ಆಗಿದೆಯಾ",
+        "ಫ್ರೆಶ್ ಇದೆಯಾ",
+        "ಫ್ರೆಶ್ ಆಗಿದ್ಯಾ",
+        "ತಾಜಾ ಇದೆಯಾ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಬೀನ್ಸ್ ಫ್ರೆಶ್ ಆಗಿದೆಯಾ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಬೀನ್ಸ್ ಫ್ರೆಶ್ ಆಗಿದೆಯಾ (bīns phresh āgideyā), 'are the beans fresh?'. Bengaluru shoppers mix in English words like ಫ್ರೆಶ್ (phresh); ತಾಜಾ (tājā) also means fresh.",
+      "repeat_en": "are the beans fresh?",
+      "max_attempts": 3
+    },
+    {
+      "id": "quarter_kilo",
+      "tutor_kn": "ಹೂಂ, ಇವತ್ತು ಬೆಳಿಗ್ಗೆ ಬಂತು. ಎಷ್ಟು ಬೇಕು?",
+      "tutor_en": "Yes, they came this morning. How much do you want? Say a quarter kilo.",
+      "goal_en": "The student asks for a quarter kilo: ಕಾಲು ಕೆಜಿ ಕೊಡಿ.",
+      "expected_kn": [
+        "ಕಾಲು ಕೆಜಿ ಕೊಡಿ",
+        "ಕಾಲು ಕೆಜಿ",
+        "ಕಾಲು ಕಿಲೋ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಕಾಲು ಕೆಜಿ ಕೊಡಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಕಾಲು ಕೆಜಿ ಕೊಡಿ (kālu keji koḍi), 'give me a quarter kilo'.",
+      "repeat_en": "give me a quarter kilo",
+      "max_attempts": 3
+    },
+    {
+      "id": "coriander",
+      "tutor_kn": "ತಗೊಳ್ಳಿ. ಇನ್ನೇನಾದ್ರೂ?",
+      "tutor_en": "Here you are. Anything else? Ask him to put in a little coriander.",
+      "goal_en": "The student asks for a little coriander: ಸ್ವಲ್ಪ ಕೊತ್ತಂಬರಿ ಸೊಪ್ಪು ಹಾಕಿ.",
+      "expected_kn": [
+        "ಕೊತ್ತಂಬರಿ ಸೊಪ್ಪು ಹಾಕಿ",
+        "ಕೊತ್ತಂಬರಿ ಹಾಕಿ",
+        "ಕೊತ್ತಂಬರಿ ಸೊಪ್ಪು"
+      ],
+      "match": "contains",
+      "hint_kn": "ಸ್ವಲ್ಪ ಕೊತ್ತಂಬರಿ ಸೊಪ್ಪು ಹಾಕಿ ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಸ್ವಲ್ಪ ಕೊತ್ತಂಬರಿ ಸೊಪ್ಪು ಹಾಕಿ (svalpa kottambari soppu hāki), 'put in a little coriander'. Vendors often add a little coriander free when you buy vegetables.",
+      "repeat_en": "put in a little coriander",
+      "max_attempts": 3
+    },
+    {
+      "id": "total",
+      "tutor_kn": "ಹಾಕಿದೀನಿ.",
+      "tutor_en": "Done, I've put it in. Ask how much it all comes to.",
+      "goal_en": "The student asks for the total: ಒಟ್ಟು ಎಷ್ಟಾಯ್ತು?",
+      "expected_kn": [
+        "ಒಟ್ಟು ಎಷ್ಟಾಯ್ತು",
+        "ಎಷ್ಟಾಯ್ತು",
+        "ಒಟ್ಟು ಎಷ್ಟು",
+        "ಎಷ್ಟು ಆಯ್ತು"
+      ],
+      "match": "contains",
+      "hint_kn": "ಒಟ್ಟು ಎಷ್ಟಾಯ್ತು ಎಂದು ಕೇಳಿ.",
+      "hint_en": "Ask ಒಟ್ಟು ಎಷ್ಟಾಯ್ತು (oṭṭu eshṭāytu), 'how much is it in all?'. ಒಟ್ಟು (oṭṭu) means 'in total'.",
+      "repeat_en": "how much is it in all?",
+      "max_attempts": 3
+    },
+    {
+      "id": "pay",
+      "tutor_kn": "ಮೂವತ್ತು ರೂಪಾಯಿ.",
+      "tutor_en": "Thirty rupees. Say you'll scan and pay.",
+      "goal_en": "The student says they will pay by scanning the code: ಸ್ಕ್ಯಾನ್ ಮಾಡ್ತೀನಿ.",
+      "expected_kn": [
+        "ಸ್ಕ್ಯಾನ್ ಮಾಡ್ತೀನಿ",
+        "ಜಿಪೇ ಮಾಡ್ತೀನಿ",
+        "ಯುಪಿಐ ಮಾಡ್ತೀನಿ",
+        "ಫೋನ್ ಪೇ ಮಾಡ್ತೀನಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಸ್ಕ್ಯಾನ್ ಮಾಡ್ತೀನಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಸ್ಕ್ಯಾನ್ ಮಾಡ್ತೀನಿ (skyān māḍtīni), 'I'll scan and pay'. ಮಾಡ್ತೀನಿ (māḍtīni) is 'I will do'.",
+      "repeat_en": "I'll scan and pay",
+      "max_attempts": 3
+    },
+    {
+      "id": "goodbye",
+      "tutor_kn": "ಸರಿ ಮೇಡಂ, ಮತ್ತೆ ಬನ್ನಿ.",
+      "tutor_en": "Okay, madam, come again. Say okay, I'll be off.",
+      "goal_en": "The student says goodbye: ಸರಿ, ಬರ್ತೀನಿ.",
+      "expected_kn": [
+        "ಸರಿ",
+        "ಬರ್ತೀನಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಸರಿ, ಬರ್ತೀನಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಸರಿ, ಬರ್ತೀನಿ (sari, bartīni), 'okay, I'll be off'. ಬರ್ತೀನಿ (bartīni), literally 'I'll come', is how Kannada speakers say goodbye.",
+      "repeat_en": "okay, I'll be off",
+      "max_attempts": 3
+    }
+  ]
+}

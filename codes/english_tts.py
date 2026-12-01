@@ -28,6 +28,20 @@ _EMPTY_PARENS = re.compile(r"\(\s*\)")
 _PARENS = re.compile(r"\(\s*([^()]*?)\s*\)")
 
 
+# Kannada words left in romanized form inside the English, respelled so the English voice says
+# them the Kannada way. Only the audio changes; the screen keeps the lesson's spelling.
+# "sari" (ಸರಿ, okay) is otherwise read as the English word "sorry": "sah-ree" still came out as
+# "sorry" (long "aa", stress on the first part). "suh-ree" gives the short Kannada "a" and puts the
+# stress on "ree", which is how ಸರಿ sounds.
+EN_RESPELL = {"sari": "suh-ree", "saari": "suh-ree"}
+_RESPELL_RX = re.compile(r"\b(" + "|".join(sorted(map(re.escape, EN_RESPELL), key=len, reverse=True)) + r")\b", re.I)
+
+
+def respell(text: str) -> str:
+    """"Say in Kannada the word, saari, ..." -> "Say in Kannada the word, suh-ree, ..." (audio only)."""
+    return _RESPELL_RX.sub(lambda m: EN_RESPELL[m.group(1).lower()], text or "")
+
+
 def speakable(text: str) -> str:
     """AuTut's on-screen English -> a line the English voice can read: no Kannada script,
     no diacritics ("Namaskāra" -> "Namaskara"), "x = y" read as "x, meaning y", one line."""
@@ -82,6 +96,36 @@ def _find_phonemizer(start: str) -> str:
 _KN_RUN = re.compile(r"[\u0C80-\u0CFF][\u0C80-\u0CFF\s.,!?]*(?:\s*\([^()]*\))?")
 
 
+def _letters(text: str) -> str:
+    """"Idu yāva ūru?" -> "iduyavauru": letters only, no accents, no doubled letters, for comparing romanizations."""
+    text = unicodedata.normalize("NFKD", text or "")
+    letters = re.sub(r"[^a-z]", "", "".join(c for c in text if not unicodedata.combining(c)).lower())
+    return re.sub(r"(.)\1+", r"\1", letters)   # "yaava" and "yāva" both -> "yava"
+
+
+def _roman(kn: str) -> str:
+    from translit import transliterate
+    return transliterate(kn)
+
+
+# A one-word English piece between Kannada pieces ("Ask" in "Ask ಸ್ವಾಮಿ, ಇದು ಯಾವ ಊರು?") comes out
+# of tiny-voca husky and hard to make out; a few more words give it a normal voice.
+SHORT_EN = {"say": "Please say", "ask": "Please ask", "ask e.g.": "For example, please ask",
+            "ready? say": "Ready? Please say", "reply": "Please reply", "answer": "Please answer",
+            "tell": "Please tell", "or": "or else", "and": "and also", "e.g.": "for example"}
+
+
+def _fill_short(piece: str) -> str:
+    """". Ask" -> "Please ask", "Well done. Say" -> "Well done. Please say": a one-word sentence
+    (or the whole piece) right before Kannada, wherever it comes in AuTut's English."""
+    piece = piece.lstrip(" .,;:")    # the full stop that ended the sentence before the Kannada
+    head, tail = re.match(r"^(.*[.!?;:]\s+)?(.*)$", piece, re.S).groups()
+    key = tail.lower().strip(" ,;:")
+    if key in SHORT_EN:
+        return (head or "") + SHORT_EN[key]
+    return SHORT_EN.get(piece.lower().strip(" ,;:"), piece)
+
+
 def segments(text: str, phrases: dict | None = None) -> list[tuple[str, str]]:
     """Split AuTut's English into [("en", words) | ("kn", Kannada script)], so Kannada words are
     spoken by the Kannada voice and only real English goes to tiny-voca (which mangles Kannada).
@@ -92,6 +136,8 @@ def segments(text: str, phrases: dict | None = None) -> list[tuple[str, str]]:
     for m in _KN_RUN.finditer(text):
         kn, _, paren = m.group(0).partition("(")
         gloss = paren.rstrip(") ").split(",", 1)[1].strip() if "," in paren else ""   # "(nanna, my)" -> "my"
+        if gloss and _letters(gloss) in _letters(_roman(kn)):
+            gloss = ""   # "(swāmi, idu yāva ūru?)": the comma is inside the romanization, no gloss
         spans.append((m.start(), m.end(), kn.strip(" .,!?"), gloss))
     for roman, kn in sorted((phrases or {}).items(), key=lambda kv: -len(kv[0])):
         if not roman.strip():
@@ -105,7 +151,7 @@ def segments(text: str, phrases: dict | None = None) -> list[tuple[str, str]]:
             out.append(("en", text[at:a]))
         out.append(("kn", kn))
         if gloss:
-            out.append(("en", gloss + ","))
+            out.append(("en", f"meaning {gloss}."))   # "ನನ್ನ, meaning my.": one word alone sounds husky
         at = b
     out.append(("en", text[at:]))
     from translit import transliterate
@@ -124,8 +170,38 @@ def segments(text: str, phrases: dict | None = None) -> list[tuple[str, str]]:
             continue
         if lang == "kn" and not piece:
             continue
+        if lang == "en":
+            piece = _fill_short(piece)
         merged.append((lang, piece))
     return merged
+
+
+def finish_line(line: str) -> str:
+    """End every line as a finished sentence: "our," -> "our." and "their" -> "their.", and
+    pause at every colon.
+    tiny-voca reads a trailing comma (or no full stop) as "more to come" and lets the last sound
+    trail off, which is worst on a single short word ("our" came out as "ou")."""
+    line = (line or "").strip().rstrip(",;:- ").strip()
+    # tiny-voca runs straight through a colon ("Grammar: going, will go, went"); a full stop gives
+    # the pause: "Grammar. Going, will go, went." (Times like 10:30 have no space and are kept.)
+    line = re.sub(r":\s+(\w)", lambda m: ". " + m.group(1).upper(), line)
+    if line and line[-1] not in ".!?":
+        line += "."
+    return line
+
+
+TAIL_SECS = 0.3    # silence after each English clip, so the player never clips the last sound
+FADE_SECS = 0.02   # a very short fade at the very end only, to avoid a click
+
+
+def end_cleanly(wave: np.ndarray, sample_rate: int) -> np.ndarray:
+    """Fade the last 20 ms (not the word) and add a short silence after the clip."""
+    if not len(wave):
+        return wave
+    n = min(len(wave), int(FADE_SECS * sample_rate))
+    wave = wave.copy()
+    wave[-n:] *= np.linspace(1.0, 0.0, n, dtype=np.float32)
+    return np.concatenate([wave, np.zeros(int(TAIL_SECS * sample_rate), dtype=np.float32)])
 
 
 class EnglishTTS:
@@ -157,7 +233,7 @@ class EnglishTTS:
         from tiny_voca.infer import speak_text
         from tiny_voca.text import NothingToPronounce
 
-        line = speakable(text)
+        line = finish_line(respell(speakable(text)))
         if not line:
             return np.zeros(0, dtype=np.float32)
         try:
@@ -165,4 +241,4 @@ class EnglishTTS:
                 wave, _ = speak_text(self.model, line, self.voice, self.speed, self.pitch_shift)
         except NothingToPronounce:
             return np.zeros(0, dtype=np.float32)
-        return (wave.numpy() * self.volume).astype(np.float32)
+        return end_cleanly((wave.numpy() * self.volume).astype(np.float32), self.sample_rate)

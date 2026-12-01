@@ -1,0 +1,117 @@
+{
+  "id": "family_l1_morning",
+  "title": "Morning at home: coffee, breakfast, leaving for work",
+  "track": "family",
+  "level": 1,
+  "register": "colloquial",
+  "reviewed": false,
+  "requires": [],
+  "functions": [
+    "answer yes or no to an offer",
+    "say where you are going",
+    "say when you will come back",
+    "take leave the Kannada way"
+  ],
+  "summary_en": "Talk with your mother in the morning: say yes to coffee, say you've had breakfast, where you are going and when you will be back. At home Kannada uses the informal ನೀನು (nīnu).",
+  "steps": [
+    {
+      "id": "coffee",
+      "tutor_kn": "ಎದ್ದೆಯಾ? ಕಾಫಿ ಬೇಕಾ?",
+      "tutor_en": "You're up? Do you want coffee? Say yes, I want it.",
+      "goal_en": "The student says yes: ಹೂಂ, ಬೇಕು.",
+      "expected_kn": [
+        "ಬೇಕು",
+        "ಹೂಂ ಬೇಕು",
+        "ಹಾ ಬೇಕು"
+      ],
+      "match": "contains",
+      "hint_kn": "ಹೂಂ, ಬೇಕು ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಹೂಂ, ಬೇಕು (hūm, bēku), 'yes, I want it'. ಬೇಕು (bēku) is 'want'; ಬೇಡ (bēḍa) is 'don't want'.",
+      "repeat_en": "yes, I want it",
+      "max_attempts": 3
+    },
+    {
+      "id": "breakfast",
+      "tutor_kn": "ತಿಂಡಿ ಆಯ್ತಾ?",
+      "tutor_en": "Have you had breakfast? Say yes, done.",
+      "goal_en": "The student says they have eaten: ಹೂಂ, ಆಯ್ತು.",
+      "expected_kn": [
+        "ಆಯ್ತು",
+        "ಆಯಿತು",
+        "ತಿಂಡಿ ಆಯ್ತು"
+      ],
+      "match": "contains",
+      "hint_kn": "ಹೂಂ, ಆಯ್ತು ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಹೂಂ, ಆಯ್ತು (hūm, āytu), 'yes, done'. ತಿಂಡಿ ಆಯ್ತಾ? (tiṇḍi āytā?) is how people ask 'have you eaten breakfast?'.",
+      "repeat_en": "yes, done",
+      "max_attempts": 3
+    },
+    {
+      "id": "going_where",
+      "tutor_kn": "ಎಲ್ಲಿಗೆ ಹೊರಟೆ?",
+      "tutor_en": "Where are you off to? Say I am going to the office.",
+      "goal_en": "The student says they are going to the office: ಆಫೀಸಿಗೆ ಹೋಗ್ತಿದ್ದೀನಿ.",
+      "expected_kn": [
+        "ಆಫೀಸಿಗೆ ಹೋಗ್ತಿದ್ದೀನಿ",
+        "ಆಫೀಸಿಗೆ ಹೋಗ್ತೀನಿ",
+        "ಆಫೀಸಿಗೆ ಹೋಗುತ್ತಿದ್ದೇನೆ",
+        "ಆಫೀಸಿಗೆ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಆಫೀಸಿಗೆ ಹೋಗ್ತಿದ್ದೀನಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಆಫೀಸಿಗೆ ಹೋಗ್ತಿದ್ದೀನಿ (āphīsige hōgtiddīni), 'I am going to the office'. -ಗೆ (-ge) means 'to': ಆಫೀಸಿಗೆ (āphīsige), 'to the office'.",
+      "repeat_en": "I am going to the office",
+      "max_attempts": 3
+    },
+    {
+      "id": "back_when",
+      "tutor_kn": "ಯಾವಾಗ ವಾಪಸ್ ಬರ್ತೀಯಾ?",
+      "tutor_en": "When will you come back? Say at six in the evening.",
+      "goal_en": "The student says they will come at six in the evening: ಸಂಜೆ ಆರು ಗಂಟೆಗೆ ಬರ್ತೀನಿ.",
+      "expected_kn": [
+        "ಆರು ಗಂಟೆಗೆ ಬರ್ತೀನಿ",
+        "ಆರು ಗಂಟೆಗೆ",
+        "ಆರು ಗಂಟೆಗೆ ಬರುತ್ತೇನೆ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಸಂಜೆ ಆರು ಗಂಟೆಗೆ ಬರ್ತೀನಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಸಂಜೆ ಆರು ಗಂಟೆಗೆ ಬರ್ತೀನಿ (sanje āru gaṇṭege bartīni), 'I will come at six in the evening'. ಬರ್ತೀನಿ (bartīni) is 'I will come'.",
+      "repeat_en": "I will come at six in the evening",
+      "max_attempts": 3
+    },
+    {
+      "id": "lunch_box",
+      "tutor_kn": "ಊಟದ ಡಬ್ಬಿ ತಗೊಂಡು ಹೋಗು.",
+      "tutor_en": "Take your lunch box with you. Say okay, mother.",
+      "goal_en": "The student agrees: ಸರಿ ಅಮ್ಮ.",
+      "expected_kn": [
+        "ಸರಿ ಅಮ್ಮ",
+        "ಸರಿ ಅಮ್ಮಾ",
+        "ಆಯ್ತು ಅಮ್ಮ",
+        "ಸರಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಸರಿ ಅಮ್ಮ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಸರಿ ಅಮ್ಮ (sari amma), 'okay, mother'.",
+      "repeat_en": "okay, mother",
+      "max_attempts": 3
+    },
+    {
+      "id": "goodbye",
+      "tutor_kn": "ಹುಷಾರಾಗಿ ಹೋಗು.",
+      "tutor_en": "Go carefully. Take leave the Kannada way: I'll go and come back.",
+      "goal_en": "The student says goodbye: ಹೋಗಿ ಬರ್ತೀನಿ.",
+      "expected_kn": [
+        "ಹೋಗಿ ಬರ್ತೀನಿ",
+        "ಹೋಗಿ ಬರುತ್ತೇನೆ",
+        "ಹೋಗ್ಬರ್ತೀನಿ",
+        "ಬರ್ತೀನಿ"
+      ],
+      "match": "contains",
+      "hint_kn": "ಹೋಗಿ ಬರ್ತೀನಿ ಎಂದು ಹೇಳಿ.",
+      "hint_en": "Say ಹೋಗಿ ಬರ್ತೀನಿ (hōgi bartīni), 'I'll go and come back'. Kannada speakers don't say 'I'm going'; they say ಹೋಗಿ ಬರ್ತೀನಿ (hōgi bartīni), 'I'll go and come back'.",
+      "repeat_en": "I'll go and come back",
+      "max_attempts": 3
+    }
+  ]
+}
