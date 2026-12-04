@@ -67,6 +67,11 @@
         "ಸಾರು",
         "ಪಲ್ಯ"
       ],
+      "open_words": [
+        "ಅನ್ನ",
+        "ಸಾರು",
+        "ಪಲ್ಯ"
+      ],
       "match": "contains",
       "hint_kn": "ಅನ್ನ, ಸಾರು, ಪಲ್ಯ ಮಾಡು ಎಂದು ಹೇಳಿ.",
       "hint_en": "Say ಅನ್ನ, ಸಾರು, ಪಲ್ಯ ಮಾಡು (anna, sāru, palya māḍu), 'make rice, sambar and palya'. ಅಡುಗೆ (aḍuge) is 'cooking'.",

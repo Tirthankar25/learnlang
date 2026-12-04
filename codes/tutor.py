@@ -24,16 +24,21 @@ import copy
 import dataclasses
 import difflib
 import json
+import os
 import re
 import unicodedata
 from dataclasses import dataclass, field
 from typing import Awaitable, Callable, Optional
 
-from flow import (INTRO_LEAD_EN, PHASE_LABELS, PHASE_START, READY_LINE_EN, READY_LINE_SPOKEN, key_phrase,
+from flow import (INTRO_LEAD_EN, INTRO_LEAD_KN, PHASE_LABELS, PHASE_START, READY_LINE_EN, READY_LINE_SPOKEN, key_phrase,
                   phase_of)
 
 # Said in place of the key-phrase list at the start of a lesson (English voice only).
 INTRO_SPOKEN_EN = "Today's key phrases are on your card. You will hear each one in Kannada next."
+# LELA_INTRO_KANNADA=1 (default): after the English lesson start, AuTut says the intro in Kannada, and
+# the card lights up each key phrase as it is said. 0: the lesson start is English only.
+INTRO_KANNADA = os.getenv("LELA_INTRO_KANNADA", "1") == "1"
+INTRO_SPOKEN_EN_NOW = "Today's key phrases are on your card. Listen to each one in Kannada now."
 from translit import has_kannada, plain_roman, roman_view, transliterate, without_kannada
 
 # LLM call signature: (messages) -> raw assistant text. Injected so tests can fake it.
@@ -559,6 +564,67 @@ def wrong_word(student: str, expected: list[str], mode: str) -> Optional[tuple[s
     return best[1] if best else None
 
 
+def open_words(step: dict) -> set[str]:
+    """The step's "open_words": words of its example answer that only stand for the learner's own
+    choice (the place in "ನಿನ್ನೆ ನಾನು ಅಂಗಡಿಗೆ ಹೋಗಿದ್ದೆ" for "Where did you go yesterday?"). Any
+    word, or none, may stand there: they are never graded and never called the wrong word."""
+    return {w for x in step.get("open_words") or [] for w in _words(x)}
+
+
+def graded_phrases(step: dict) -> list[str]:
+    """The step's expected phrases with its open words taken out: what is actually graded
+    ("ನಿನ್ನೆ ನಾನು ಹೋಗಿದ್ದೆ" for "ನಿನ್ನೆ ನಾನು ಅಂಗಡಿಗೆ ಹೋಗಿದ್ದೆ" when ಅಂಗಡಿಗೆ is open)."""
+    free = open_words(step)
+    out = []
+    for exp in step.get("expected_kn") or []:
+        if free:
+            kept = [w for w in _words(exp) if w not in free]
+            exp = " ".join(kept) if len(kept) < len(_words(exp)) else exp
+        if exp and exp not in out:
+            out.append(exp)
+    return out
+
+
+_DATIVE_END = ("ಗೆ", "ಕೆ", "ಕ್ಕೆ", "ಗೇ")
+
+
+def dative_of(word: str) -> str:
+    """'to <word>' in Kannada: ಊರು -> ಊರಿಗೆ, ಮನೆ -> ಮನೆಗೆ, ದೇವಸ್ಥಾನ -> ದೇವಸ್ಥಾನಕ್ಕೆ, ಆಫೀಸ್ -> ಆಫೀಸಿಗೆ."""
+    if word.endswith(("ು", "ೂ", "್")):
+        return word[:-1] + "ಿಗೆ"
+    if "\u0C95" <= word[-1] <= "\u0CB9":   # a consonant with its inherent a
+        return word + "ಕ್ಕೆ"
+    return word + "ಗೆ"
+
+
+def dative_slip(student: str, step: dict) -> Optional[tuple[str, str]]:
+    """(word said, its 'to' form) when the step's open slot is a 'to <place>' (its example word
+    ends in ಗೆ/ಕ್ಕೆ) and the student named their own place without the ending: "ನಿನ್ನೆ ನಾನು ಊರು
+    ಹೋಗಿದ್ದೆ" -> ("ಊರು", "ಊರಿಗೆ"). The answer still passes; this is only a gentle correction."""
+    free = open_words(step)
+    if not free:
+        return None
+    said = _words(student)
+    for exp in step.get("expected_kn") or []:
+        want = _words(exp)
+        for i, w in enumerate(want[:-1]):
+            if w not in free or not w.endswith(_DATIVE_END):
+                continue
+            # The word after the slot (the verb), or any one-word answer the step accepts (ಹೋದೆ).
+            anchors = [want[i + 1]] + [p for p in graded_phrases(step) if len(_words(p)) == 1]
+            hit = lambda k: max(_word_sim(a, said[k]) for a in anchors)
+            j = max(range(len(said)), key=hit, default=-1)
+            if j < 1 or hit(j) < WORD_OK:
+                continue
+            cand = said[j - 1]
+            fixed = [x for x in want if x not in free]
+            if (not has_kannada(cand) or cand.endswith(_DATIVE_END) or cand.endswith("ಲು")
+                    or any(_word_sim(x, cand) >= WORD_OK for x in fixed)):
+                continue
+            return cand, dative_of(cand)
+    return None
+
+
 NEAR_JOINED = 0.80   # a said word this close to two model words joined is a run-together near-miss
 _KN_PHRASE = re.compile(r"[ಀ-೿]+(?:[ \t]+[ಀ-೿]+)*\??")
 
@@ -595,7 +661,7 @@ def run_together(student: str, step: dict) -> Optional[dict]:
     into one ("ನಿಮ್ಮ ಮನೆಯಲ್ಲಿದೆ", nimma maneyallide, for "ನಿಮ್ಮ ಮನೆ ಎಲ್ಲಿದೆ", nimma mane ellide).
     That is right, with a pronunciation slip, not a wrong word. "ನನ್ನಮಗಳು" for "ನನ್ನ ಮಗ" is not
     one: ಮಗಳು (daughter) is not ಮಗ (son). Returns {"model", "a", "b", "said", "rest"} or None."""
-    said = _words(student)
+    said, free = _words(student), open_words(step)
     for model in model_phrases(step):
         want = _words(model)
         for i in range(len(want) - 1):
@@ -608,7 +674,7 @@ def run_together(student: str, step: dict) -> Optional[dict]:
                     continue
                 others = said[:j] + said[j + 1:]
                 if all(others and max(_word_sim(w, o) for o in others) >= WORD_OK
-                       for k, w in enumerate(want) if k not in (i, i + 1)):
+                       for k, w in enumerate(want) if k not in (i, i + 1) and w not in free):
                     return {"model": model, "a": a, "b": b, "said": c, "rest": rest}
     return None
 
@@ -828,11 +894,17 @@ class LessonSession:
         # the card lists them and "repeat after me" says each one in Kannada right after.
         # The "Step 1 of 4, concept intro." label stays on screen but is not read out.
         spoken = re.sub(r"^Step \w+ of \w+, [^.]*\.\s*", "", turn.en)
-        spoken = re.sub(rf"^{re.escape(INTRO_LEAD_EN)}.*$", INTRO_SPOKEN_EN, spoken, flags=re.M)
+        intro_kn = turn.kn if (self.step_idx == 0 and INTRO_KANNADA and INTRO_LEAD_KN in turn.kn) else ""
+        spoken = re.sub(rf"^{re.escape(INTRO_LEAD_EN)}.*$", INTRO_SPOKEN_EN_NOW if intro_kn else INTRO_SPOKEN_EN,
+                        spoken, flags=re.M)
         spoken = re.sub(r"^Today: .*$", lambda m: self._spoken_today(m.group(0)), spoken, count=1, flags=re.M)
         turn.speak_en = without_kannada(spoken.replace(READY_LINE_EN, READY_LINE_SPOKEN), self.spoken_vocab())
         turn.speak_en_kn = {}
         turn.speech = [("en", turn.speak_en)]
+        if intro_kn:
+            # Then the intro in Kannada; app.send_turn says each key phrase on its own and the card
+            # highlights it (it looks for INTRO_LEAD_KN, "ಇವತ್ತಿನ ಪಾಠದ ಮುಖ್ಯ ಮಾತುಗಳು.").
+            turn.speech.append(("kn", intro_kn))
         if welcome_lessons > 0:
             w_kn, w_en = welcome_lines(welcome_lessons)
             turn.speech = [("en", w_en)] + turn.speech
@@ -912,6 +984,7 @@ class LessonSession:
                 "lela_asked_en": st["tutor_en"],
                 "goal": st["goal_en"],
                 "example_answer_kn": example,
+                **({"example_words_any_choice_is_fine": sorted(open_words(st))} if st.get("open_words") else {}),
                 "hint_en": st["hint_en"],
             },
             "attempts_so_far": self.attempts,
@@ -1399,7 +1472,7 @@ class LessonSession:
         # The step's own answer can contain "help" words (ನನಗೆ ಅರ್ಥ ಆಗ್ಲಿಲ್ಲ, "I didn't understand", is
         # what a classroom lesson teaches): a clear match of the expected phrase is an answer, not a question.
         says_answer = (lang == "kn" and st.get("match") != "any" and bool(st.get("expected_kn"))
-                       and match_score(student_text, st["expected_kn"], st.get("match", "contains")) >= FUZZY_PASS)
+                       and match_score(student_text, graded_phrases(st), st.get("match", "contains")) >= FUZZY_PASS)
         word, sure = (None, False) if says_answer else word_meaning_asked(student_text, lang)
         if word:
             found = self._resolve_word(word)
@@ -1410,7 +1483,7 @@ class LessonSession:
                 return await self._answer_turn(student_text, lang, None)
         if st.get("match") == "any":
             return await self._ready_turn(student_text, lang)
-        score = match_score(student_text, st.get("expected_kn", []), st.get("match", "contains")) if lang == "kn" else 0.0
+        score = match_score(student_text, graded_phrases(st), st.get("match", "contains")) if lang == "kn" else 0.0
         self.last_score = score if lang == "kn" else None
         # In the placement check "I don't know" is a missed prompt, not a request for help.
         if lang == "kn" and score < FUZZY_PASS and _KN_HELP.search(student_text) and self.lesson.get("track") != "placement":
@@ -1450,7 +1523,7 @@ class LessonSession:
             action = decision["action"] = "retry"
         wrong = None
         if lang == "kn" and not clear_match and st.get("expected_kn"):
-            wrong = wrong_word(student_text, st["expected_kn"], st.get("match", "contains"))
+            wrong = wrong_word(student_text, graded_phrases(st), st.get("match", "contains"))
             if wrong and action == "advance":
                 # The LLM accepted a sentence with a wrong key word ("ನನ್ನ ಮಗಳು" for "ನನ್ನ ಮಗ").
                 print(f"[Turn] step={st['id']} advance vetoed: said '{wrong[1]}' for '{wrong[0]}'")
@@ -1506,6 +1579,15 @@ class LessonSession:
                     return self._start_practice(phrase, decision["say_en"], student_text, lang)
                 # Otherwise: the step's hint, then the same question again.
                 decision["say_kn"] = kannada_only(st["hint_kn"]) if lang == "en" else ""
+        slip = (dative_slip(student_text, st)
+                if lang == "kn" and action == "advance" and not decision["say_kn"].startswith("ಪರವಾಗಿಲ್ಲ") else None)
+        if slip:
+            # "ನಿನ್ನೆ ನಾನು ಊರು ಹೋಗಿದ್ದೆ": any place is right, but 'to' a place takes -ಗೆ (ಊರಿಗೆ).
+            said, fixed = slip
+            print(f"[Turn] step={st['id']} accepted; dative note '{said}' -> '{fixed}'")
+            decision["say_en"] = (f'{decision["say_en"] or "Well done!"} One small point: going to a place '
+                                  f'takes -ge (to), so say {fixed} ({transliterate(fixed)}) rather than '
+                                  f'{said} ({transliterate(said)}).')
         if not decision["say_en"]:  # empty or garbled LLM English: a vetted line instead
             decision["say_en"] = ("Well done!" if action == "advance" else st["hint_en"])
         print(f"[Turn] step={st['id']} heard='{student_text}' [{lang}] score={score:.2f} action={action} "

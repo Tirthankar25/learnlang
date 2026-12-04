@@ -767,9 +767,210 @@
      "expected": "ಅಲ್ಲ"
     }
    ]
+  },
+  "lesson_05c_suffixes": {
+   "status": "completed",
+   "step": 20,
+   "total": 21,
+   "results": {
+    "intro": "first_try",
+    "rep_house_where": "first_try",
+    "rep_ends_in_e": "first_try",
+    "rep_ends_in_a": "first_try",
+    "rep_number": "first_try",
+    "rep_to_house": "first_try",
+    "rep_in_house": "first_try",
+    "rep_of_house": "first_try",
+    "house_where": "first_try",
+    "ends_in_e": "first_try",
+    "ends_in_a": "first_try",
+    "number": "first_try",
+    "to_house": "first_try",
+    "in_house": "first_try",
+    "of_house": "first_try",
+    "check_house_where": "first_try",
+    "check_number": "first_try",
+    "check_of_house": "first_try",
+    "review__lesson_02e_learn_teach__is_it_wrong": "passed",
+    "review__lesson_02e_learn_teach__who_teaches": "first_try",
+    "goodbye": "first_try"
+   },
+   "first_try": 20,
+   "best_first_try": 20,
+   "completions": 1,
+   "mastery": {
+    "right": 3,
+    "total": 3
+   },
+   "best_mastery": 3,
+   "flow": 2,
+   "started_at": "2026-12-03T09:57:33+00:00",
+   "last_played": "2026-12-03T10:09:49+00:00",
+   "completed_at": "2026-12-03T10:09:28+00:00",
+   "review_items": [
+    "lesson_02e_learn_teach:is_it_wrong",
+    "lesson_02e_learn_teach:who_teaches"
+   ],
+   "errors": [
+    {
+     "step": "review__lesson_02e_learn_teach__is_it_wrong",
+     "phase": "review",
+     "tag": "off_target",
+     "said": "ಸರಿನಾ",
+     "expected": "ತಪ್ಪು"
+    }
+   ]
+  },
+  "lesson_05d_sentences": {
+   "status": "completed",
+   "step": 22,
+   "total": 23,
+   "results": {
+    "intro": "first_try",
+    "rep_simple": "first_try",
+    "rep_story": "first_try",
+    "rep_he_sings": "first_try",
+    "rep_ask_when": "first_try",
+    "rep_ask_from_where": "first_try",
+    "rep_command": "first_try",
+    "rep_ayyo": "first_try",
+    "rep_super": "first_try",
+    "simple": "passed",
+    "story": "first_try",
+    "he_sings": "passed",
+    "ask_when": "first_try",
+    "ask_from_where": "first_try",
+    "command": "first_try",
+    "ayyo": "first_try",
+    "super": "first_try",
+    "check_simple": "first_try",
+    "check_ask_from_where": "first_try",
+    "check_super": "first_try",
+    "review__lesson_03b_describe__short_plant": "passed",
+    "review__lesson_04a_colours__come_here": "first_try",
+    "goodbye": "first_try"
+   },
+   "first_try": 20,
+   "best_first_try": 20,
+   "completions": 1,
+   "mastery": {
+    "right": 3,
+    "total": 3
+   },
+   "best_mastery": 3,
+   "flow": 2,
+   "started_at": "2026-12-03T10:10:22+00:00",
+   "last_played": "2026-12-03T10:24:40+00:00",
+   "completed_at": "2026-12-03T10:24:18+00:00",
+   "review_items": [
+    "lesson_03b_describe:short_plant",
+    "lesson_04a_colours:come_here"
+   ],
+   "errors": [
+    {
+     "step": "simple",
+     "phase": "roleplay",
+     "tag": "wrong_word",
+     "said": "ನಾನು ಹಾಡು ಹಾದು",
+     "expected": "ಹಾಡುತ್ತೇನೆ"
+    },
+    {
+     "step": "he_sings",
+     "phase": "roleplay",
+     "tag": "close",
+     "said": "ನಿಮ್ಮ ತಮ್ಮ ಹಾರು ಹದುತ್ತಾನಾ",
+     "expected": "ಅವನು ಹಾಡು ಹಾಡುತ್ತಾನೆ"
+    },
+    {
+     "step": "review__lesson_03b_describe__short_plant",
+     "phase": "review",
+     "tag": "close",
+     "said": "ಗಿದ್ದಾನ",
+     "expected": "ಆ ಗಿಡ ಗಿಡ್ಡ ಇದೆ"
+    }
+   ]
+  },
+  "classroom_l1_help": {
+   "status": "completed",
+   "step": 18,
+   "total": 19,
+   "results": {
+    "intro": "first_try",
+    "rep_greet_teacher": "first_try",
+    "rep_register": "first_try",
+    "rep_not_understood": "first_try",
+    "rep_say_again": "shown",
+    "rep_slowly": "first_try",
+    "rep_understood": "first_try",
+    "greet_teacher": "first_try",
+    "register": "first_try",
+    "not_understood": "first_try",
+    "say_again": "passed",
+    "slowly": "first_try",
+    "understood": "first_try",
+    "check_greet_teacher": "first_try",
+    "check_not_understood": "first_try",
+    "check_understood": "first_try",
+    "review__lesson_05a_persons__naanu": "first_try",
+    "review__lesson_05b_tenses__past": "first_try",
+    "goodbye": "passed"
+   },
+   "first_try": 16,
+   "best_first_try": 16,
+   "completions": 1,
+   "mastery": {
+    "right": 3,
+    "total": 3
+   },
+   "best_mastery": 3,
+   "flow": 2,
+   "started_at": "2026-12-04T09:13:37+00:00",
+   "last_played": "2026-12-04T11:24:38+00:00",
+   "completed_at": "2026-12-04T11:24:17+00:00",
+   "review_items": [
+    "lesson_05a_persons:naanu",
+    "lesson_05b_tenses:past"
+   ],
+   "errors": [
+    {
+     "step": "rep_say_again",
+     "phase": "repeat",
+     "tag": "off_target",
+     "said": "ಹಜಾರ್ ಮೇಡಮ್",
+     "expected": "ಇನ್ನೊಂದ್ಸಲ ಹೇಳ್ತೀರಾ"
+    },
+    {
+     "step": "rep_say_again",
+     "phase": "repeat",
+     "tag": "off_target",
+     "said": "ಇಂದ ಸಾಲ ಹಲತಿರ",
+     "expected": "ಇನ್ನೊಂದ್ಸಲ ಹೇಳ್ತೀರಾ"
+    },
+    {
+     "step": "say_again",
+     "phase": "roleplay",
+     "tag": "wrong_word",
+     "said": "ದಯವಿಟ್ಟು ಇನ್ನೊಂದು ಸಾಲ ಹೇಳಬೇಕು",
+     "expected": "ಹೇಳಿ"
+    },
+    {
+     "step": "review__lesson_05b_tenses__past",
+     "phase": "review",
+     "tag": "wrong_word",
+     "said": "ನಿನ್ನೆ ನಾನು ಊರು ಹೋಗ್ತೇ",
+     "expected": "ಅಂಗಡಿಗೆ"
+    },
+    {
+     "step": "goodbye",
+     "phase": "close",
+     "tag": "off_target",
+     "said": "ಮತ್ತೆ ಸಿಗೋಣ",
+     "expected": "ಧನ್ಯವಾದಗಳು ಮೇಡಂ"
+    }
+   ]
   }
  },
- "name": "Tirthankar Banerjee",
+ "name": "TIRTHANKAR BANERJEE",
  "reviews": {
   "lesson_02a_pronouns:her_book": {
    "box": 1,
@@ -818,11 +1019,47 @@
    "last": "2026-11-30T10:09:06+00:00",
    "last_result": "passed",
    "due": "2026-12-01T10:09:06+00:00"
+  },
+  "lesson_02e_learn_teach:is_it_wrong": {
+   "box": 1,
+   "last": "2026-12-03T10:08:26+00:00",
+   "last_result": "passed",
+   "due": "2026-12-04T10:08:26+00:00"
+  },
+  "lesson_02e_learn_teach:who_teaches": {
+   "box": 1,
+   "last": "2026-12-03T10:09:07+00:00",
+   "last_result": "first_try",
+   "due": "2026-12-04T10:09:07+00:00"
+  },
+  "lesson_03b_describe:short_plant": {
+   "box": 1,
+   "last": "2026-12-03T10:23:22+00:00",
+   "last_result": "passed",
+   "due": "2026-12-04T10:23:22+00:00"
+  },
+  "lesson_04a_colours:come_here": {
+   "box": 1,
+   "last": "2026-12-03T10:23:51+00:00",
+   "last_result": "first_try",
+   "due": "2026-12-04T10:23:51+00:00"
+  },
+  "lesson_05a_persons:naanu": {
+   "box": 1,
+   "last": "2026-12-04T10:54:27+00:00",
+   "last_result": "first_try",
+   "due": "2026-12-05T10:54:27+00:00"
+  },
+  "lesson_05b_tenses:past": {
+   "box": 1,
+   "last": "2026-12-04T11:23:38+00:00",
+   "last_result": "first_try",
+   "due": "2026-12-05T11:23:38+00:00"
   }
  },
  "error_counts": {
-  "wrong_word": 11,
-  "close": 2,
-  "off_target": 2
+  "wrong_word": 14,
+  "close": 4,
+  "off_target": 6
  }
 }

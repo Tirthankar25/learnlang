@@ -17,6 +17,9 @@
         "ಊರಿಗೆ ಹೋಗಿದ್ದೆ",
         "ಹೋಗಿದ್ದೆ"
       ],
+      "open_words": [
+        "ಊರಿಗೆ"
+      ],
       "match": "contains",
       "hint_kn": "ನಾನು ಊರಿಗೆ ಹೋಗಿದ್ದೆ, ಅದಕ್ಕೆ ಕಾಣಿಸಲಿಲ್ಲ ಎಂದು ಹೇಳಿ.",
       "hint_en": "Say ನಾನು ಊರಿಗೆ ಹೋಗಿದ್ದೆ, ಅದಕ್ಕೆ ಕಾಣಿಸಲಿಲ್ಲ (nānu ūrige hōgidde, adakke kāṇisalilla), 'I had gone to my home town, that's why you didn't see me'. ಸಮಾಚಾರ (samāchāra) is 'news'.",
@@ -32,6 +35,10 @@
         "ಬಂದೆ",
         "ಬಂದಿದ್ದೀನಿ",
         "ಬಂದಿದ್ದೇನೆ"
+      ],
+      "open_words": [
+        "ಇವತ್ತು",
+        "ಬೆಳಿಗ್ಗೆ"
       ],
       "match": "contains",
       "hint_kn": "ಇವತ್ತು ಬೆಳಿಗ್ಗೆ ಎಂಟು ಗಂಟೆಗೆ ಬಂದೆ ಎಂದು ಹೇಳಿ.",

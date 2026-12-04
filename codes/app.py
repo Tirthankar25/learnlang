@@ -9,7 +9,7 @@ the page opens the next lesson, restarts this one, or goes back to the lesson li
 
 Config (env vars):
   LELA_LLM_URL      vLLM or llama-server OpenAI endpoint (default http://127.0.0.1:8001/v1/chat/completions)
-  LELA_LLM_BACKEND  read by run_all.sh only: "vllm" (Llama 3.1 8B AWQ, default) | "llamacpp" (Qwen 3.5 9B GGUF)
+  LELA_LLM_BACKEND  read by run_all.sh only: "llamacpp" (Qwen 3.5 9B GGUF, default) | "vllm" (Llama 3.1 8B AWQ)
   LELA_LLM_MODEL    model name served by vLLM (default hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4)
   LELA_ASR_KN       "indicconformer" | "whisper"   (Kannada ASR backend, default indicconformer)
   LELA_ASR_EN       faster-whisper size for English questions (default "small"; reused if LELA_ASR_KN=whisper)
@@ -35,8 +35,8 @@ Config (env vars):
   LELA_PHRASE_GAP   seconds of silence between the key phrases read out at the start of a lesson (default 1.0)
   LELA_LLM_JSON_SCHEMA  1 (default): ask vLLM for schema-forced JSON; 0 turns it off
   LELA_LLM_KANNADA  0 (default): LeLa speaks only hand-checked Kannada; 1: also speak the LLM's own Kannada
-  LELA_CONV_KANNADA conversation mode: "sarvam" (default: the LLM writes English, Sarvam translates it)
-                    | "llm" (the LLM writes the Kannada too, e.g. Qwen 3.5; Sarvam only when it looks broken)
+  LELA_CONV_KANNADA conversation mode: "llm" (default: the LLM writes the Kannada too, e.g. Qwen 3.5;
+                    Sarvam only when it looks broken) | "sarvam" (the LLM writes English, Sarvam translates it)
   LELA_CONFORMER_DEVICE  "auto" (GPU, falls back to CPU if onnxruntime's CUDA/cuDNN fails) | "cpu"
   LELA_EN_TTS       "tinyvoca" (default): at the start of a lesson AuTut repeats its opening in English with the
                     tiny-voca voice (CPU, see english_tts.py); skipped if not installed | "off"

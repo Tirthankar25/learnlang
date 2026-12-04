@@ -35,6 +35,9 @@
         "ಹೋಗ್ತಾ ಇದ್ದೇನೆ",
         "ಹೋಗ್ತಿದ್ದೀನಿ"
       ],
+      "open_words": [
+        "ಅಂಗಡಿಗೆ"
+      ],
       "match": "contains",
       "hint_kn": "ನಾನು ಅಂಗಡಿಗೆ ಹೋಗುತ್ತಿದ್ದೇನೆ ಎಂದು ಹೇಳಿ.",
       "hint_en": "Say ನಾನು ಅಂಗಡಿಗೆ ಹೋಗುತ್ತಿದ್ದೇನೆ (nānu angaḍige hōguttiddēne), 'I am going to the shop'. Present = ಹೋಗು + ತ್ತಾ + ಇದ್ದೇನೆ (hōgu + ttā + iddēne); listen for the ತ್ತಾ / ತ್ತಿ.",
@@ -50,6 +53,9 @@
         "ಹೋಗಿದ್ದೆ",
         "ಹೋಗಿದ್ದೆನು",
         "ಹೋದೆ"
+      ],
+      "open_words": [
+        "ಅಂಗಡಿಗೆ"
       ],
       "match": "contains",
       "hint_kn": "ನಿನ್ನೆ ನಾನು ಅಂಗಡಿಗೆ ಹೋಗಿದ್ದೆ ಎಂದು ಹೇಳಿ.",

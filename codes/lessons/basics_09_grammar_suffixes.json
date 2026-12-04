@@ -18,6 +18,9 @@
         "ನಮ್ಮ ಮನೆ",
         "ನನ್ನ ಮನೆ"
       ],
+      "open_words": [
+        "ಬೆಂಗಳೂರಿನಲ್ಲಿದೆ"
+      ],
       "match": "contains",
       "hint_kn": "ನಮ್ಮ ಮನೆ ಬೆಂಗಳೂರಿನಲ್ಲಿದೆ ಎಂದು ಹೇಳಿ.",
       "hint_en": "Say ನಮ್ಮ ಮನೆ (namma mane) + place + ಅಲ್ಲಿದೆ (-allide, 'is in'), e.g. ನಮ್ಮ ಮನೆ ಬೆಂಗಳೂರಿನಲ್ಲಿದೆ (namma mane bengaḷūrinallide). ಅಲ್ಲಿ (alli) + ಇದೆ (ide, is) = ಅಲ್ಲಿದೆ.",
@@ -80,6 +83,9 @@
         "ಮನೆಗೆ",
         "ಬಂದಿದ್ದಾರೆ"
       ],
+      "open_words": [
+        "ನೆಂಟರು"
+      ],
       "match": "contains",
       "hint_kn": "ನಮ್ಮ ಮನೆಗೆ ನೆಂಟರು ಬಂದಿದ್ದಾರೆ ಎಂದು ಹೇಳಿ.",
       "hint_en": "Say ನಮ್ಮ ಮನೆಗೆ ನೆಂಟರು ಬಂದಿದ್ದಾರೆ (namma manege neṇṭaru bandiddāre), 'relatives have come to our house'. The same ಗೆ is in ಎಲ್ಲಿಗೆ (ellige, to where?).",
@@ -96,6 +102,9 @@
         "ನಾಯಿ",
         "ಬೆಕ್ಕು",
         "ಇಲ್ಲ"
+      ],
+      "open_words": [
+        "ನಾಯಿ"
       ],
       "match": "contains",
       "hint_kn": "ನಮ್ಮ ಮನೆಯಲ್ಲಿ ನಾಯಿ ಇದೆ ಎಂದು ಹೇಳಿ.",

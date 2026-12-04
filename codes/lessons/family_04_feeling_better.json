@@ -98,6 +98,10 @@
         "ಮುಕ್ಕಾಲು",
         "ಹೋದೆ"
       ],
+      "open_words": [
+        "ಒಂಬತ್ತು",
+        "ಕಾಲು"
+      ],
       "match": "contains",
       "hint_kn": "ಒಂಬತ್ತು ಕಾಲು ಗಂಟೆಗೆ ಹೋದೆ ಎಂದು ಹೇಳಿ.",
       "hint_en": "Say ಒಂಬತ್ತು ಕಾಲು ಗಂಟೆಗೆ ಹೋದೆ (ombattu kālu gaṇṭege hōde), 'I went at nine fifteen'. ಕಾಲು (kālu) is a quarter, ಅರ್ಧ (ardha) is half, ಮುಕ್ಕಾಲು (mukkālu) is three quarters.",

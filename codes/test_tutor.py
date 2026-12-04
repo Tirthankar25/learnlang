@@ -461,9 +461,10 @@ def spoken_english():
     t = LessonSession(L1, fake([])).opening()
     assert t.en.startswith("Step 1 of 4, concept intro.")                 # shown on screen ...
     assert not t.speak_en.startswith("Part") and t.speak_en.startswith("Today:"), t.speak_en  # ... not spoken
-    # Spoken: English only. No Kannada version after it, no Kannada voice inside it, no key-phrase list.
-    assert t.speech == [("en", t.speak_en)], t.speech
+    # Spoken: English with no Kannada voice inside it, then the intro in Kannada (key phrases lit one by one).
+    assert t.speech == [("en", t.speak_en), ("kn", t.kn)] and "ಇವತ್ತಿನ ಪಾಠದ ಮುಖ್ಯ ಮಾತುಗಳು." in t.kn, t.speech
     assert not has_kannada(t.speak_en) and "Namask" not in t.speak_en and "key phrases are on your card" in t.speak_en, t.speak_en
+    assert "Listen to each one in Kannada now" in t.speak_en, t.speak_en
     assert t.to_json()["focus"]
     assert "Say ಸರಿ (sari) when you are ready" in t.en  # the screen still shows the word
     line = speakable(t.speak_en)
@@ -482,7 +483,8 @@ def spoken_english():
     back = LessonSession(L1, fake([]), step_idx=4).opening()
     assert back.speak_en.startswith("Welcome back!") and back.speech == [("en", back.speak_en)]
     w = LessonSession(L1, fake([])).opening(welcome_lessons=6)
-    assert [lang for lang, _ in w.speech] == ["en", "en"], w.speech
+    assert [lang for lang, _ in w.speech] == ["en", "en", "kn"], w.speech
+    assert not has_kannada(w.speech[0][1]) and w.speech[2][1].startswith("ನಮಸ್ಕಾರ! ಇವತ್ತಿನ")   # not the welcome's Kannada
     s = LessonSession(L1, fake([J("advance")]))
     s.opening()
     assert asyncio.run(s.handle_student("ಸರಿ", "kn")).speak_en is None  # only the opening
@@ -576,6 +578,46 @@ async def strict_checking():
     t = await s.handle_student("ಏನೋ", "kn")
     assert t.en == s.step["hint_en"], t.en
 asyncio.run(strict_checking()); print("strict checking OK")
+
+
+async def open_answers():
+    """"Where did you go yesterday?": any place is right. The example's ಅಂಗಡಿಗೆ (to the shop) is
+    an open word, never the "wrong word"; the tense is what is graded."""
+    from tutor import graded_phrases, dative_slip, dative_of, wrong_word
+    L5b = _lesson("lesson_05b_tenses")
+    past = next(x for x in L5b["steps"] if x["id"] == "past")
+    assert graded_phrases(past)[0] == "ನಿನ್ನೆ ನಾನು ಹೋಗಿದ್ದೆ"
+    # The verb misheard: the note is about the verb, not about the place.
+    assert wrong_word("ನಿನ್ನೆ ನಾನು ಊರಿಗೆ ಹೋಗಿತ್ತು", graded_phrases(past), "contains") == ("ಹೋಗಿದ್ದೆ", "ಹೋಗಿತ್ತು")
+    for w, d in (("ಊರು", "ಊರಿಗೆ"), ("ಮನೆ", "ಮನೆಗೆ"), ("ದೇವಸ್ಥಾನ", "ದೇವಸ್ಥಾನಕ್ಕೆ"), ("ಆಫೀಸ್", "ಆಫೀಸಿಗೆ")):
+        assert dative_of(w) == d, (w, dative_of(w))
+    async def no_llm(msgs):
+        raise AssertionError("the LLM must not be called for a clear match")
+    # Home town without -ಗೆ: passes, with a gentle note on ಊರಿಗೆ.
+    s = _at(L5b, "past", no_llm)
+    t = await s.handle_student("ನಿನ್ನೆ ನಾನು ಊರು ಹೋಗಿದ್ದೆ", "kn")
+    assert t.passed and "ಅಂಗಡಿಗೆ" not in t.en and "ಊರಿಗೆ" in t.en and "small point" in t.en, t.en
+    # With -ಗೆ: passes, no note.
+    s = _at(L5b, "past", no_llm)
+    t = await s.handle_student("ನಿನ್ನೆ ನಾನು ಮೈಸೂರಿಗೆ ಹೋಗಿದ್ದೆ", "kn")
+    assert t.passed and "small point" not in t.en, t.en
+    # A wrong verb with another place: coached on the verb, never told it "needs" ಅಂಗಡಿಗೆ.
+    s = _at(L5b, "past", fake([J("advance")] * 3))
+    t = await s.handle_student("ನಿನ್ನೆ ನಾನು ಊರಿಗೆ ಹೋಗಿತ್ತು", "kn")
+    assert t.action == "retry" and "ಅಂಗಡಿಗೆ (" not in t.en.split(".")[0] and "ಹೋಗಿದ್ದೆ" in t.en, t.en
+    # Same in the neighbour role-play, where the example also has "to bring milk".
+    L1e = _lesson("lesson_01e_neighbour")
+    went = next(x for x in L1e["steps"] if x["id"] == "where_went")
+    assert dative_slip("ಹಾಲು ತರಲು ಹೋಗಿದ್ದೆ", went) is None
+    s = _at(L1e, "where_went", no_llm)
+    t = await s.handle_student("ನಾನು ಪಾರ್ಕಿಗೆ ಹೋಗಿದ್ದೆ", "kn")
+    assert t.passed and "small point" not in t.en, t.en
+    # Every open word is a word of the step's first expected phrase (no typos in the lessons).
+    for l in LS_ALL:
+        for st in l["steps"]:
+            for w in st.get("open_words") or []:
+                assert w in st["expected_kn"][0].split(), (l["id"], st["id"], w)
+asyncio.run(open_answers()); print("open answers OK")
 
 
 def push_to_talk_page():
@@ -723,21 +765,24 @@ async def _spoken(turn):
 
 async def speech_order():
     L1 = LS[0]
-    # Lesson start: English only (the learner asked): no Kannada clip at all, not even single words.
+    # Lesson start: English first (no Kannada voice inside it), then the intro in Kannada.
     t = LessonSession(L1, fake([])).opening()
-    assert t.speech == [("en", t.speak_en)], t.speech
+    assert t.speech == [("en", t.speak_en), ("kn", t.kn)], t.speech
     out = await _spoken(t)
-    assert out and not any(x[0] == "KN" for x in out), out
-    # A new learner: AuTut introduces itself in English, then the lesson start in English.
+    first_kn = next(i for i, x in enumerate(out) if x[0] == "KN")
+    assert out[0][0] == "EN" and all(x[0] != "EN" for x in out[first_kn:]), out
+    # A new learner: AuTut introduces itself in English, then the lesson start in English, then the
+    # intro in Kannada (not the welcome's Kannada).
     t = LessonSession(L1, fake([])).opening(welcome_lessons=5)
     w_kn, w_en = welcome_lines(5)
     assert "five lessons" in w_en and "AuTut" in w_en and "ಐದು ಪಾಠಗಳಿವೆ" in w_kn and "keep trying in Kannada" in w_en
-    assert t.speech == [("en", w_en), ("en", t.speak_en)] and t.action == "welcome"
+    assert t.speech[:2] == [("en", w_en), ("en", t.speak_en)] and t.speech[2][0] == "kn" and t.action == "welcome"
+    assert w_kn not in t.speech[2][1]
     assert t.en.startswith(w_en) and t.kn.startswith(w_kn)     # the screen still shows both
     out = await _spoken(t)
     spoken = [x for x in out if x[0] != "GAP"]
     assert spoken[0][0] == "EN" and spoken[0][1].startswith("Hello! My name is AuTut"), spoken[0]
-    assert all(x[0] == "EN" for x in spoken), spoken
+    assert [x[0] for x in spoken[:2]] == ["EN", "EN"] and spoken[-1][0] == "KN", spoken
     # A returning learner gets no introduction.
     assert LessonSession(L1, fake([])).opening().action != "welcome"
     # During the lesson: Kannada only.
@@ -822,8 +867,8 @@ key_phrase_marks(); print("key phrase marks OK")
 
 
 async def key_phrase_pacing():
-    """Lesson 2b start: spoken in English only, so no key phrase is said (or lit) during the opening;
-    the card lists them and "repeat after me" says each in Kannada next."""
+    """Lesson 2b start: English first, then the intro in Kannada, each key phrase said on its own
+    and lit on the card while it is heard, in order."""
     L = next(l for l in LS if l["id"] == "lesson_02b_train")
     t = LessonSession(L, fake([])).opening(welcome_lessons=3)
     ns = _send_turn_fn()
@@ -834,8 +879,8 @@ async def key_phrase_pacing():
             if d.get("type") == "mark": marks.append(d["phrase"]); out.append(("MARK", d["phrase"]))
         async def send_bytes(self, b): out.append(b)
     await ns["send_turn"](WS(), t)
-    assert t.focus["items"] and not [m for m in marks if m is not None], marks
-    assert not any(x[0] == "KN" for x in out if isinstance(x, tuple)), out
+    lit = [m for m in marks if m is not None]
+    assert t.focus["items"] and lit == list(range(len(t.focus["items"]))), marks
 asyncio.run(key_phrase_pacing()); print("key phrase pacing OK")
 
 

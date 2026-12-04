@@ -31,6 +31,9 @@
         "ಹನ್ನೆರಡು ಗಂಟೆ ಆಗ್ತಾ ಇದೆ",
         "ಗಂಟೆ"
       ],
+      "open_words": [
+        "ಹನ್ನೆರಡು"
+      ],
       "match": "contains",
       "hint_kn": "ಹನ್ನೆರಡು ಗಂಟೆ ಆಗ್ತಾ ಇದೆ ಎಂದು ಹೇಳಿ.",
       "hint_en": "Say ಹನ್ನೆರಡು ಗಂಟೆ ಆಗ್ತಾ ಇದೆ (hanneraḍu gaṇṭe āgtā ide), 'it's nearly twelve o'clock'. Eleven is ಹನ್ನೊಂದು (hannondu), twelve is ಹನ್ನೆರಡು (hanneraḍu).",

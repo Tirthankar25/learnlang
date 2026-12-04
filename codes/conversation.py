@@ -61,9 +61,10 @@ LLM_TIMEOUT = float(os.getenv("LELA_CONV_LLM_TIMEOUT", "60"))   # seconds per LL
 MAX_TOKENS = 220        # the model's answer: English only, so short
 MAX_TOKENS_KN = 420     # with LELA_CONV_KANNADA=llm: two Kannada sentences more (Kannada script takes more tokens)
 # Who writes the Kannada AuTutA says after a model reply:
-#   "sarvam" (default): the model writes English only; Sarvam translates it (needs SARVAM_API_KEY).
-#   "llm": the model writes the Kannada too (for Qwen 3.5); Sarvam only when its Kannada looks broken.
-CONV_KANNADA = os.getenv("LELA_CONV_KANNADA", "sarvam")
+#   "llm" (default, for Qwen 3.5): the model writes the Kannada too; Sarvam only when it looks broken.
+#   "sarvam": the model writes English only; Sarvam translates it (needs SARVAM_API_KEY). run_all.sh
+#   sets this for Llama 3.1 8B (LELA_LLM_BACKEND=vllm), whose Kannada is broken.
+CONV_KANNADA = os.getenv("LELA_CONV_KANNADA", "llm")
 # vLLM refuses (HTTP 400) a prompt that with MAX_TOKENS overruns --max-model-len (3072 in start_vllm.sh).
 # Llama 3 spends 1 to 3 tokens per Kannada letter, so the prompt is cut to fit a cautious estimate.
 PROMPT_TOKENS = int(os.getenv("LELA_CONV_PROMPT_TOKENS", "2300"))

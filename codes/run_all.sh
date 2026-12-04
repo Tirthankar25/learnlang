@@ -2,8 +2,8 @@
 # Starts the LLM server, waits until it is healthy, then runs the LeLa server.
 # Ctrl-C (or uvicorn exiting) stops the LLM server too.
 # LELA_LLM_BACKEND picks the LLM server:
-#   vllm     (default) start_vllm.sh: Llama 3.1 8B AWQ on vLLM
-#   llamacpp start_llamacpp.sh: Qwen 3.5 9B GGUF Q4_K_M on llama.cpp (setup steps at the top of that file)
+#   llamacpp (default) start_llamacpp.sh: Qwen 3.5 9B GGUF Q4_K_M on llama.cpp (setup steps at the top of that file)
+#   vllm     start_vllm.sh: Llama 3.1 8B AWQ on vLLM
 # Both listen on 127.0.0.1:8001, so app.py works with either.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -32,13 +32,18 @@ fi
 # app.py must ask vLLM for the same model name it serves, so both read LELA_LLM_MODEL.
 GPU="${LELA_GPU:-0}"
 export LELA_VLLM_MEM="${LELA_VLLM_MEM:-0.72}"
-BACKEND="${LELA_LLM_BACKEND:-vllm}"
+BACKEND="${LELA_LLM_BACKEND:-llamacpp}"
 case "$BACKEND" in
     vllm)     LLM_SCRIPT=./start_vllm.sh;     LLM_LOG=vllm.log
-              export LELA_LLM_MODEL="${LELA_LLM_MODEL:-hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4}" ;;
+              export LELA_LLM_MODEL="${LELA_LLM_MODEL:-hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4}"
+              # Llama 3.1 8B writes broken Kannada: Sarvam translates its English replies.
+              export LELA_CONV_KANNADA="${LELA_CONV_KANNADA:-sarvam}" ;;
     # Qwen 3.5 9B Q4_K_M: ~5.7 GB file, about the same GPU memory as the Llama AWQ weights.
     llamacpp) LLM_SCRIPT=./start_llamacpp.sh; LLM_LOG=llamacpp.log
-              export LELA_LLM_MODEL="${LELA_LLM_MODEL:-qwen3.5-9b-q4_k_m}" ;;
+              export LELA_LLM_MODEL="${LELA_LLM_MODEL:-qwen3.5-9b-q4_k_m}"
+              # Conversation mode: Qwen writes AuTutA's Kannada itself (Sarvam only when it looks broken).
+              # LELA_CONV_KANNADA=sarvam goes back to Sarvam translating every reply.
+              export LELA_CONV_KANNADA="${LELA_CONV_KANNADA:-llm}" ;;
     *) echo "LELA_LLM_BACKEND must be vllm or llamacpp (got '$BACKEND')"; exit 1 ;;
 esac
 # Default voice: AI4Bharat Indic-TTS on the CPU (free, offline). LELA_TTS=sarvam or mms to switch.

@@ -83,6 +83,9 @@
         "ಕಲಿಸ್ತೀರಿ",
         "ಕಲಿಸುತ್ತಾಳೆ"
       ],
+      "open_words": [
+        "ಲೆಲಾ"
+      ],
       "match": "contains",
       "hint_kn": "ಲೆಲಾ ಕನ್ನಡ ಕಲಿಸುತ್ತಾರೆ ಎಂದು ಹೇಳಿ.",
       "hint_en": "Say ಲೆಲಾ ಕನ್ನಡ ಕಲಿಸುತ್ತಾರೆ (lelā kannaḍa kalisuttāre), 'LeLa teaches Kannada'. ಕಲಿ (kali) is 'learn', ಕಲಿಸು (kalisu) is 'teach'.",

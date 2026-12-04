@@ -1,21 +1,33 @@
 #!/usr/bin/env bash
-# Stops everything run_all.sh starts and checks that the GPU is free again:
+# Stops everything start_lela.sh / run_all.sh start and checks that the GPU is free again:
 #   - the LeLa app (uvicorn app:app on port 7800)
 #   - vLLM (start_vllm.sh -> python3 -m vllm.entrypoints.openai.api_server on port 8001)
 #     and its worker processes (VLLM::EngineCore, multiprocessing spawn / resource_tracker)
 #   - or llama.cpp (start_llamacpp.sh -> llama-server on port 8001), when LELA_LLM_BACKEND=llamacpp
-#   - any run_all.sh still waiting in the foreground
+#   - any run_all.sh still waiting in the foreground (or started in the background by start_lela.sh)
+#   - the Cloudflare tunnel start_lela.sh opened (cloudflared tunnel ... run kannada)
 # Sends SIGTERM first, waits, then SIGKILL for whatever is left.
 # Finally shows GPU memory and says whether the GPU is clear.
 #
-# Usage: ./stop_run.sh            stop LeLa processes (yours only)
-#        ./stop_run.sh --all-gpu  also kill any other process of yours still holding the GPU
+# Usage: ./stop_run.sh                stop LeLa processes and the tunnel (yours only)
+#        ./stop_run.sh --all-gpu      also kill any other process of yours still holding the GPU
+#        ./stop_run.sh --keep-tunnel  leave the Cloudflare tunnel running
 # LELA_GPU picks the GPU to check (default 0, same as run_all.sh).
+# LELA_TUNNEL names the tunnel to stop (default kannada, same as start_lela.sh).
 set -uo pipefail
 
 GPU="${LELA_GPU:-0}"
 ALL_GPU=0
-[ "${1:-}" = "--all-gpu" ] && ALL_GPU=1
+KEEP_TUNNEL=0
+for arg in "$@"; do
+    case "$arg" in
+        --all-gpu)     ALL_GPU=1 ;;
+        --keep-tunnel) KEEP_TUNNEL=1 ;;
+        *) echo "Unknown option: $arg (use --all-gpu and/or --keep-tunnel)"; exit 2 ;;
+    esac
+done
+TUNNEL="${LELA_TUNNEL:-kannada}"
+HERE="$(cd "$(dirname "$0")" && pwd)"
 ME="$(id -u)"
 SELF=$$
 
@@ -45,7 +57,7 @@ port_pids() {
 add $(port_pids 7800) $(port_pids 8001)
 
 # By command line (only this user's processes).
-for pat in 'run_all\.sh' 'start_vllm\.sh' 'start_llamacpp\.sh' 'llama-server' 'uvicorn app:app' \
+for pat in 'run_all\.sh' 'start_lela\.sh' 'start_vllm\.sh' 'start_llamacpp\.sh' 'llama-server' 'uvicorn app:app' \
            'vllm\.entrypoints' 'vllm serve' 'VLLM::' \
            'multiprocessing\.spawn' 'multiprocessing\.resource_tracker'; do
     for p in $(pgrep -u "$ME" -f "$pat" 2>/dev/null); do
@@ -58,6 +70,17 @@ for pat in 'run_all\.sh' 'start_vllm\.sh' 'start_llamacpp\.sh' 'llama-server' 'u
         add "$p"
     done
 done
+
+# The Cloudflare tunnel: the pid start_lela.sh saved, plus any cloudflared of yours running this tunnel.
+TUNNEL_PIDS=()
+if [ $KEEP_TUNNEL = 0 ]; then
+    if [ -f "$HERE/tunnel.pid" ]; then
+        p=$(cat "$HERE/tunnel.pid")
+        [[ "$(ps -o args= -p "$p" 2>/dev/null)" == *cloudflared* ]] && TUNNEL_PIDS+=("$p")
+    fi
+    for p in $(pgrep -u "$ME" -f "cloudflared.* tunnel .*run.* $TUNNEL( |\$)" 2>/dev/null); do TUNNEL_PIDS+=("$p"); done
+    add "${TUNNEL_PIDS[@]}"
+fi
 
 # Children and process-group members of everything found (vLLM runs in its own setsid group).
 for _ in 1 2 3; do
@@ -112,6 +135,13 @@ else
     for p in "${!PIDS[@]}"; do kill -0 "$p" 2>/dev/null && still+=("$p"); done
     [ ${#still[@]} -gt 0 ] && echo "!! Could not stop: ${still[*]} (try: sudo kill -9 ${still[*]})"
 fi
+if [ $KEEP_TUNNEL = 0 ]; then
+    rm -f "$HERE/tunnel.pid"
+    [ ${#TUNNEL_PIDS[@]} -gt 0 ] && echo "--> Cloudflare tunnel '$TUNNEL' closed."
+else
+    echo "--> --keep-tunnel: Cloudflare tunnel left running."
+fi
+rm -f "$HERE/run_all.pid"
 
 # ---------- check the GPU ----------
 if ! nvidia-smi >/dev/null 2>&1; then
@@ -131,7 +161,7 @@ APPS=$(nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv
 
 echo
 if [ "${USED_MB:-0}" -le 1000 ]; then
-    echo "OK: GPU $GPU is clear (${USED_MB} MiB in use, desktop/driver only). Safe to run ./run_all.sh."
+    echo "OK: GPU $GPU is clear (${USED_MB} MiB in use, desktop/driver only). Safe to run ./start_lela.sh (or ./run_all.sh without the tunnel)."
     exit 0
 fi
 

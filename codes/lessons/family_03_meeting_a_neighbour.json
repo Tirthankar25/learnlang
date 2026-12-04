@@ -18,6 +18,11 @@
         "ಹೋಗಿದ್ದೀನಿ",
         "ಹೋಗಿದ್ದೆನು"
       ],
+      "open_words": [
+        "ಹಾಲು",
+        "ತರಲು",
+        "ಅಂಗಡಿಗೆ"
+      ],
       "match": "contains",
       "hint_kn": "ಹಾಲು ತರಲು ಅಂಗಡಿಗೆ ಹೋಗಿದ್ದೆ ಎಂದು ಹೇಳಿ.",
       "hint_en": "Say ಹಾಲು ತರಲು ಅಂಗಡಿಗೆ ಹೋಗಿದ್ದೆ (hālu taralu angaḍige hōgidde), 'I had gone to the shop to bring milk'. ಎಲ್ಲಿಗೆ (ellige) means 'to where'; the answer takes ಗೆ (-ge, 'to'): ಅಂಗಡಿಗೆ.",
@@ -63,6 +68,10 @@
         "ಟವರ್ ನಾಲ್ಕರಲ್ಲಿ ನಮ್ಮ ಮನೆ",
         "ನಮ್ಮ ಮನೆ",
         "ನನ್ನ ಮನೆ"
+      ],
+      "open_words": [
+        "ಟವರ್",
+        "ನಾಲ್ಕರಲ್ಲಿ"
       ],
       "match": "contains",
       "hint_kn": "ಟವರ್ ನಾಲ್ಕರಲ್ಲಿ ನಮ್ಮ ಮನೆ ಎಂದು ಹೇಳಿ.",
