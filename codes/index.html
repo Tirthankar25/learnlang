@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>LeLa · Learn Kannada with AuTut</title>
   <!-- Fonts load from Google when online; offline, the system fonts below take over. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -410,6 +410,7 @@
     .btn-danger { background: linear-gradient(180deg, #f87171 0%, #dc2626 55%, #b91c1c 100%); color: #fff; border-color: #991b1b;
                   box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 2px 0 #991b1b, 0 6px 14px rgba(220,38,38,0.25); }
     .home-stop { flex-direction: column; align-items: center; gap: 8px; padding: 8px 0 4px; }
+    body:not(.lesson-seen) .home-stop { display: none; }   /* nothing has played yet: no Stop */
     .stop-note { font-size: 0.8rem; color: var(--muted); min-height: 1.2em; }
     .lessons-count { font-size: 0.8rem; color: var(--muted); }
     @media (min-width: 900px) {
@@ -438,6 +439,131 @@
     .lesson-group.group-partial { background: #fefce8; border-color: rgba(202,138,4,0.30); }
     .lesson-row.row-done { background: #ecfdf3; border-color: rgba(5,150,105,0.28); }
     .lesson-row.row-partial { background: #fefce8; border-color: rgba(202,138,4,0.30); }
+
+    /* ================= Phone layout (narrow screens only; laptop layout above is untouched) ================= */
+    html { -webkit-text-size-adjust: 100%; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    @media (max-width: 640px) {
+      .app { padding: 10px 12px calc(16px + env(safe-area-inset-bottom)); gap: 14px; }
+      /* top bar: brand left, learner right; the clock's date goes, the time stays small */
+      .topbar { padding: 6px 0; margin: -6px 0; }
+      .clock .date { display: none; }
+      .clock .time { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+      /* the time sits under "LeLa", the learner on the right */
+      .topbar { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; row-gap: 0; align-items: center; }
+      .topbar .brand { grid-column: 1; grid-row: 1; }
+      .topbar .clock { grid-column: 1; grid-row: 2; align-items: flex-start; line-height: 1.1; }
+      .topbar .who-chip { grid-column: 2; grid-row: 1 / span 2; }
+      .brand .kn { display: none; }
+      .who-chip { gap: 8px; font-size: 0.8rem; }
+
+      /* home: resume card; Talk with AuTutA and Reset all side by side; the lessons; Stop (after a lesson) */
+      .home-left { display: contents; }
+      #homeView.home { flex-direction: row; flex-wrap: wrap; column-gap: 10px; }
+      #homeView.home > * , .home-left > * { flex: 0 0 100%; min-width: 0; }
+      .home .hero { order: 1; padding: 14px 16px; }
+      #talkLink { order: 2; flex: 1 1 0; display: flex !important; align-items: center; justify-content: center;
+                  padding: 10px 8px !important; font-size: 0.9rem; }
+      .reset-all { order: 3; flex: 1 1 0; padding: 0; background: none; border: none; box-shadow: none; }
+      .reset-all .btn { height: 100%; padding: 10px 8px; font-size: 0.9rem; }
+      .reset-all:has(#resetAllAsk:not(.hidden)) { flex: 0 0 100%; padding: 10px 14px; background: var(--surface);
+                                                  border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(15,23,42,0.06); }
+      .long-txt { display: none; }
+      .home-right { order: 4; }
+      .home-stop { order: 5; }
+      .home .hero .hint { display: none; }
+      .hero-actions { flex-wrap: nowrap; }
+      .hero-actions .btn { flex: 1; padding: 11px 10px; font-size: 0.92rem; }
+      .home-stop .pause-btn { width: 72px; height: 72px; font-size: 0.78rem; }
+      .home-stop .pause-btn svg { width: 20px; height: 20px; }
+      .lesson-group > summary { padding: 12px 14px; gap: 10px; }
+      .lesson-group > summary .meta { font-size: 0.75rem; text-align: right; }
+      .lesson-group .group-body { padding: 0 8px 8px; gap: 6px; }
+      /* a lesson row: number | title + meta, with the tags and Start on one line under the title */
+      .lesson-row { grid-template-columns: 30px minmax(0, 1fr); column-gap: 10px; row-gap: 6px; padding: 10px 12px; }
+      .lesson-row .num { grid-row: 1 / span 2; align-self: start; padding-top: 2px; }
+      .row-actions { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+      .row-actions > :last-child { margin-left: auto; }
+      .lesson-row .mini { max-width: none; }
+
+      /* lesson: compact header, the card first, a slimmer dock pinned to the bottom */
+      body.in-lesson .who-chip { display: none; }
+      .lesson { gap: 12px; min-height: 0; }
+      .spine.card { padding: 10px 12px; gap: 8px; }
+      .spine-title strong { font-size: 0.95rem; }
+      .seg span { font-size: 0.65rem; }
+      .stage { gap: 12px; padding: 0; }
+      .stage-top { padding: 10px 12px 14px; gap: 10px; }
+      .orb-wrap { flex-direction: row; gap: 10px; padding-top: 0; }
+      .orb { width: 28px; height: 28px; }
+      .orb::after { inset: -5px; }
+      .focus { padding: 16px 14px; }
+      .focus .roman { font-size: 1.5rem; }
+      .chat-panel { min-height: 0; padding: 10px 12px 8px; }
+      .chat-panel .feed { max-height: 34vh; }
+      .msg { max-width: 92%; }
+      /* the dock (heard line, Replay / mic / Slow, the toggles) sits right under the lesson header
+         and stays pinned below the top bar while the card and the conversation scroll underneath */
+      .panel > .spine { order: 1; } .panel > .dock { order: 2; } .stage { order: 3; }
+      .dock { top: 46px; bottom: auto; z-index: 15; margin: 0 -12px; border-radius: 0 0 18px 18px; border-top: none;
+              padding: 8px 14px 10px; gap: 6px; box-shadow: 0 8px 24px rgba(15,23,42,0.12); }
+      .dock-hint { font-size: 0.74rem; line-height: 1.35; }
+      .dock-row { gap: 22px; }
+      .heard { font-size: 0.82rem; }
+      .mic { width: 64px; height: 64px; }
+      .side-btn .icon-btn { width: 40px; height: 40px; }
+      .seg-toggle button { padding: 6px 9px; font-size: 0.72rem; white-space: nowrap; }
+      .seg-toggle { max-width: 100%; }
+      #langToggle, #modeToggle { display: inline-flex; }
+      .dock { flex-direction: row; flex-wrap: wrap; justify-content: center; column-gap: 6px; }
+      .dock > * { flex: 0 0 100%; }
+      .dock > .seg-toggle { flex: 0 0 auto; }
+      /* the lesson header (title, Intro/Repeat/Roleplay/Mastery, phase) moves inside the pinned panel (JS: placeSpine) */
+      .dock > .spine { flex: 0 0 100%; padding: 0 0 6px; gap: 5px; border: none; border-radius: 0; background: none; box-shadow: none;
+                       border-bottom: 1px solid var(--border); margin-bottom: 2px; }
+      .dock > .spine .spine-row { gap: 8px; }
+      .dock > .spine .icon-btn { width: 32px; height: 32px; border-radius: 9px; }
+      .dock > .spine .spine-title .eyebrow { font-size: 0.62rem; }
+      .dock > .spine .spine-title strong { font-size: 0.9rem; }
+      .dock > .spine .segs { gap: 4px; }
+      .dock > .spine .seg { gap: 2px; }
+      .dock > .spine .seg .track { height: 4px; }
+      .dock > .spine .seg span { font-size: 0.6rem; }
+      .dock > .spine .pill { font-size: 0.6rem; padding: 3px 8px; }
+      .dock > .spine .pos { font-size: 0.74rem; }
+      /* the phase pill + "Phrase 3 of 6" row gives way to the two switches, side by side on one line */
+      .dock > .spine .spine-row:last-child { display: none; }
+      .dock > .spine { order: 0; }
+      .dock > .seg-toggle { order: 1; }
+      .dock > :not(.spine):not(.seg-toggle) { order: 2; }
+      .dock > #redoRow { order: 3; }   /* below the mic: showing it never moves the mic under your finger */
+      .dock > #langToggle, .dock > #modeToggle { margin-top: -2px; }
+      .dock .seg-toggle { padding: 2px; }
+      .dock .seg-toggle button { padding: 5px 6px; font-size: 0.68rem; letter-spacing: -0.01em; }
+      .dock { column-gap: 4px; }
+      .dock { padding-left: 8px; padding-right: 8px; }
+      .dock .mic { width: 58px; height: 58px; }
+      .dock .mic svg { width: 26px; height: 26px; }
+      .dock .side-btn .icon-btn { width: 36px; height: 36px; }
+      .dock .side-btn { font-size: 0.66rem; gap: 2px; }
+      .dock-row { gap: 26px; }
+      /* Pause: a small round button pinned top-right, always in reach while the lesson runs */
+      body.in-lesson .topbar { background: var(--bg); backdrop-filter: none; margin: -6px -12px; padding: 6px 12px; }
+      body.in-lesson .pause-box { position: fixed; top: calc(2px + env(safe-area-inset-top)); right: 12px; z-index: 30; padding: 0; }
+      body.in-lesson .pause-btn { width: 40px; height: 40px; border-width: 2px; font-size: 0; gap: 0;
+                                  box-shadow: inset 0 -4px 8px rgba(80,0,0,0.35), 0 2px 0 #7f0a0a, 0 4px 10px rgba(200,20,20,0.3); }
+      body.in-lesson .pause-btn::before { display: none; }
+      body.in-lesson .pause-btn svg { width: 18px; height: 18px; }
+      body.in-lesson.paused .pause-btn { box-shadow: 0 0 0 6px rgba(220,38,38,0.25); }
+      body.in-lesson .topbar .clock { margin-right: 52px; }
+      .reset-box { padding-bottom: 4px; }
+    }
+    @supports (height: 100dvh) {
+      @media (min-width: 900px) {
+        .lesson { height: calc(100dvh - 92px); }
+        #homeView.home { height: calc(100dvh - 92px); }
+      }
+    }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -484,7 +610,7 @@
       <!-- the round watch (below, in the lesson panel) is moved here while this screen shows -->
       <div class="card hero" id="hero"></div>
       <!-- Conversation mode: free spoken Kannada with AuTutA on a scenario (conversation.html / conversation.py) -->
-      <a class="card btn btn-primary" id="talkLink" href="/conversation" style="display:block; text-align:center; text-decoration:none; padding:14px 16px;">Talk with AuTutA: free conversation on a scenario</a>
+      <a class="card btn btn-primary" id="talkLink" href="/conversation" style="display:block; text-align:center; text-decoration:none; padding:14px 16px;">Talk with AuTutA<span class="long-txt">: free conversation on a scenario</span></a>
       <div class="card reset-all" id="resetAllBox">
         <button type="button" class="btn btn-ghost btn-sm" id="resetAllBtn">Reset all scores and start from Classroom 1</button>
         <div class="hidden" id="resetAllAsk">
@@ -712,7 +838,7 @@
       const data = await r.json();
       lessons = data.lessons; progress = data.progress || {}; suggested = data.suggested;
       tracks = data.tracks || []; placement = data.placement || null;
-      openGroups.clear();  // reopen the group you're on
+      openGroups.clear();  // every group starts closed
     } catch (err) {
       $("lessonList").replaceChildren(el("p", "pos", "Could not load lessons: " + err.message));
       return;
@@ -760,21 +886,21 @@
       const [l, c] = resumable[0];
       hero.append(el("span", "eyebrow", "Pick up where you left off"));
       hero.append(el("h2", null, `Welcome back, ${learner}. You were practising ${titleOf(l)}.`));
-      hero.append(el("p", null, `${l.label} · ${partOf(l, c)} · ${ago(c.last_played)}`));
-      acts.append(heroButton(`Continue with ${l.label}`, "btn-primary", () => startLesson(l.id, false)));
+      hero.append(el("p", null, `${codeName(l)} · ${partOf(l, c)} · ${ago(c.last_played)}`));
+      acts.append(heroButton(`Continue with ${codeName(l)}`, "btn-primary", () => startLesson(l.id, false)));
       if (next && next.id !== l.id)
-        acts.append(heroButton(`Start ${next.label}`, "btn-ghost", () => startLesson(next.id, false)));
+        acts.append(heroButton(`Start ${codeName(next)}`, "btn-ghost", () => startLesson(next.id, false)));
     } else if (next && anyPlayed) {
       hero.append(el("span", "eyebrow", "Up next · " + (next.track_label || "")));
-      hero.append(el("h2", null, `Welcome back, ${learner}. Next up is ${next.label}: ${titleOf(next)}`));
+      hero.append(el("h2", null, `Welcome back, ${learner}. Next up is ${codeName(next)}: ${titleOf(next)}`));
       hero.append(el("p", null, summaryOf(next) || blurb));
-      acts.append(heroButton(`Start ${next.label}`, "btn-primary", () => startLesson(next.id, false)));
+      acts.append(heroButton(`Start ${codeName(next)}`, "btn-primary", () => startLesson(next.id, false)));
     } else {
       const go = next || first;
       hero.append(el("span", "eyebrow", "Let's begin"));
-      hero.append(el("h2", null, `Hi ${learner}. ${go.label}: ${titleOf(go)}`));
+      hero.append(el("h2", null, `Hi ${learner}. ${codeName(go)}: ${titleOf(go)}`));
       hero.append(el("p", null, summaryOf(go) || blurb));
-      acts.append(heroButton(`Start ${go.label}`, "btn-primary", () => startLesson(go.id, false)));
+      acts.append(heroButton(`Start ${codeName(go)}`, "btn-primary", () => startLesson(go.id, false)));
     }
     if (placement) {
       hero.append(el("p", "pos", `Placement check: ${placement.right} of ${placement.total} right first time. ` +
@@ -785,8 +911,8 @@
     if (anyPlayed) acts.append(heroButton("Start from beginning", "btn-ghost", () => startLesson(first.id, true)));
     hero.append(acts);
     hero.append(el("p", "hint", "Or pick any lesson from All lessons."));
-    $("resetAllBtn").textContent = `Reset all scores and start from ${firstLesson().label}`;
-    $("resetAllFirst").textContent = `${firstLesson().label}`;
+    $("resetAllBtn").replaceChildren("Reset all scores", el("span", "long-txt", ` and start from ${codeName(firstLesson())}`));
+    $("resetAllFirst").textContent = `${codeName(firstLesson())}`;
     $("resetAllName").textContent = learner;
     const nDone = lessons.filter((l) => cardOf(l).completions).length;
     $("lessonsCount").textContent = `${nDone} of ${lessons.length} done`;
@@ -826,6 +952,8 @@
   // The group with the lesson you're on (or the next one) starts open; the open/closed state is kept.
   const openGroups = new Set();
   function groupOf(l) { return l.track || "basics"; }
+  // "Classroom 6" + "C6" -> "Classroom C6" (a lesson without a number keeps its label: "Placement check").
+  function codeName(l) { return !l ? "" : /\d$/.test(l.label || "") ? `${l.label.replace(/\s*\d+$/, "")} ${l.num}` : (l.label || l.num); }
   function groupLabel(g) { const t = tracks.find((x) => x.id === g); return t ? t.label : g; }
   function renderList() {
     const list = $("lessonList"); list.replaceChildren();
@@ -838,10 +966,7 @@
       if (hidePlacement && l.track === "placement") continue;
       const g = groupOf(l); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(l);
     }
-    if (!openGroups.size) {
-      const cur = lessons.find((l) => cardOf(l).status === "in_progress") || lessons.find((l) => l.id === suggested) || nextAfterCompleted() || lessons[0];
-      if (cur) openGroups.add(groupOf(cur));
-    }
+    // Every group starts closed (the learner opens one with a tap); its colour already shows its status.
     for (const [g, ls] of groups) {
       const det = el("details", "lesson-group"); det.open = openGroups.has(g);
       det.addEventListener("toggle", () => { det.open ? openGroups.add(g) : openGroups.delete(g); });
@@ -1151,6 +1276,17 @@
     }
     applyMode();
   };
+  // Phones: the lesson header sits inside the pinned dock (one compact panel at the top). Wider: its own card.
+  const phoneMQ = window.matchMedia("(max-width: 640px)");
+  function placeSpine() {
+    const spine = document.querySelector(".spine"), dock = $("dock");
+    if (phoneMQ.matches) { if (spine.parentNode !== dock) dock.prepend(spine); }
+    else if (spine.parentNode === dock) dock.before(spine);
+  }
+  placeSpine();
+  if (phoneMQ.addEventListener) phoneMQ.addEventListener("change", placeSpine); else phoneMQ.addListener(placeSpine);
+  const touchOnly = window.matchMedia("(hover: none)").matches;   // phones: no spacebar to mention
+
   function setLang(l) { lang = l; for (const b of $("langToggle").children) b.classList.toggle("on", b.dataset.lang === l); }
   for (const b of $("langToggle").children) b.onclick = () => setLang(b.dataset.lang);
 
@@ -1170,6 +1306,7 @@
     else if (busy) hint = mode === "read" ? "AuTut is replying…" : "The mic opens when AuTut finishes";
     else if (lessonDone) hint = "Say next, repeat or stop, or tap a button";
     else hint = mode === "read" ? "Your turn: type an answer, or ask a question in English or Kannada"
+                                : touchOnly ? "Your turn: tap the mic to answer, or ask a question"
                                 : "Your turn: tap the mic (or hold the spacebar) to answer, or ask a question in English or Kannada";
     $("dockHint").textContent = hint;
   }
@@ -1203,6 +1340,7 @@
 
   async function startLesson(lessonId, restart) {
     current = lessons.find((l) => l.id === lessonId);
+    document.body.classList.add("lesson-seen");   // from now on the home screen shows Stop
     banner("");
     try { await initAudio(); }
     catch (err) {
@@ -1212,7 +1350,7 @@
     }
     lessonDone = false; lastTurnAudio = []; position = { phase: "concept", i: 1, n: 1 };
     highlightChoice(null); setLang("kn");
-    $("lessonNum").textContent = `${current.label || current.num}`;
+    $("lessonNum").textContent = codeName(current);
     $("lessonTitle").textContent = titleOf(current);
     $("focus").replaceChildren(el("div", "meaning", "AuTut is getting ready…")); $("detour").classList.add("hidden");
     $("feed").replaceChildren(); heardThisTurn = false; askReset(false);
@@ -1524,14 +1662,19 @@
   }
 
   const mic = $("micBtn");
+  // Phones send a "click" after a tap, at the spot tapped. Sending an answer shows "Redo my answer";
+  // that click must not land on it (it took the answer straight back). See the redo button below.
+  let micTouchAt = 0;
   mic.addEventListener("pointerdown", (e) => {
     e.preventDefault();
+    micTouchAt = performance.now();
     if (recording()) { if (tapMode) finishRecording(); return; }   // second tap sends
     mic.setPointerCapture(e.pointerId);
     pressAt = performance.now(); tapMode = false;
     startRecording();
   });
   function release() {
+    micTouchAt = performance.now();
     if (!recording() || tapMode || spaceHeld) return;
     if (performance.now() - pressAt < 450) { tapMode = true; updateDock(); return; }   // a tap
     finishRecording();                                                                  // a hold
@@ -1589,7 +1732,7 @@
     busy = true; setOrb("thinking", "Taking that answer back…"); updateDock();
     ws.send(JSON.stringify({ type: "redo" }));
   }
-  $("redoBtn").onclick = redoAnswer;
+  $("redoBtn").onclick = () => { if (performance.now() - micTouchAt > 700) redoAnswer(); };   // not the mic tap's echo
   document.addEventListener("keydown", (e) => {
     if ((e.key !== "r" && e.key !== "R") || e.repeat || e.metaKey || e.ctrlKey || e.altKey || typingTarget(e.target)) return;
     if ($("lessonView").classList.contains("hidden") || $("redoRow").classList.contains("hidden")) return;

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>LeLa · Talk with AuTutA</title>
   <!-- Conversation mode (conversation.py): free spoken Kannada with AuTut's avatar on a scenario. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -112,6 +112,58 @@
     .text-row { width: 100%; display: flex; gap: 8px; }
     .text-row .input { flex: 1; }
     .sendBtn { padding: 0 16px; border-radius: 12px; background: var(--surface-2); font-weight: 600; }
+
+    /* ---------- Pause / Resume: the same glossy red button as in the lessons; shown only in a conversation */
+    .pause-btn { width: 96px; height: 96px; border-radius: 50%; position: relative; cursor: pointer; flex: none;
+                 display: grid; place-items: center; align-content: center; gap: 4px; font-weight: 700; font-size: 0.85rem;
+                 color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+                 background: radial-gradient(circle at 50% 38%, #ff6b6b 0%, #ef2b2b 45%, #c81414 78%, #9e0d0d 100%);
+                 border: 3px solid #7f0a0a;
+                 box-shadow: inset 0 -10px 18px rgba(80,0,0,0.35), inset 0 3px 6px rgba(255,255,255,0.35),
+                             0 5px 0 #7f0a0a, 0 12px 26px rgba(200,20,20,0.35), 0 0 0 6px #ffffff, 0 0 0 7px rgba(15,23,42,0.10); }
+    .pause-btn::before { content: ""; position: absolute; left: 16%; right: 16%; top: 7%; height: 40%; border-radius: 50% / 60% 60% 40% 40%;
+                         background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.05)); pointer-events: none; }
+    .pause-btn > * { position: relative; }
+    .pause-btn svg { width: 26px; height: 26px; }
+    .pause-btn .play { display: none; }
+    .pause-btn:active:not(:disabled) { transform: translateY(4px); }
+    .pause-btn:disabled { opacity: 0.45; }
+    body.paused .pause-btn .bars { display: none; }
+    body.paused .pause-btn .play { display: block; }
+    body.paused .pause-btn { animation: pausePulse 1.8s ease-in-out infinite; }
+    @keyframes pausePulse { 50% { box-shadow: inset 0 -10px 18px rgba(80,0,0,0.35), 0 5px 0 #7f0a0a, 0 0 0 6px #ffffff, 0 0 0 18px rgba(220,38,38,0.15); } }
+
+    /* ================= Phone layout (narrow screens only) ================= */
+    html { -webkit-text-size-adjust: 100%; }
+    @media (max-width: 820px) {
+      .app { padding: 10px 12px 0; gap: 12px; }
+      .layout { gap: 12px; }
+      .side { padding: 14px 16px; gap: 12px; }
+      .avatar { width: 112px; height: 112px; }
+      /* in a conversation: AuTutA shrinks to one row (face, name + state, End), the setup hides */
+      .layout:has(.startBtn.live) .side { display: grid; grid-template-columns: 52px 1fr auto auto; align-items: center; gap: 4px 12px; padding: 10px 14px; }
+      .layout:has(.startBtn.live) .avatar { width: 52px; height: 52px; grid-row: 1 / span 2; }
+      .layout:has(.startBtn.live) .who { text-align: left; }
+      .layout:has(.startBtn.live) .who strong { font-size: 1rem; }
+      .layout:has(.startBtn.live) .field,
+      .layout:has(.startBtn.live) .startBtn,
+      .layout:has(.startBtn.live) .hint { display: none; }
+      .layout:has(.startBtn.live) .endLink { grid-column: 3; grid-row: 1 / span 2; }
+      .layout:has(.startBtn.live) .pause-btn { grid-column: 4; grid-row: 1 / span 2; width: 44px; height: 44px; border-width: 2px;
+                                               font-size: 0; gap: 0; box-shadow: inset 0 -4px 8px rgba(80,0,0,0.35), 0 2px 0 #7f0a0a, 0 4px 10px rgba(200,20,20,0.3); }
+      .layout:has(.startBtn.live) .pause-btn::before { display: none; }
+      .layout:has(.startBtn.live) .pause-btn svg { width: 18px; height: 18px; }
+      body.paused .layout:has(.startBtn.live) .pause-btn { animation: none; box-shadow: 0 0 0 6px rgba(220,38,38,0.25); }
+      /* the chat fills the screen; the mic and the text box stay pinned at the bottom */
+      .chat { min-height: 0; max-height: none; }
+      .layout:has(.startBtn.live) .chat { min-height: calc(100dvh - 150px); }
+      .chat-head { padding: 10px 14px; gap: 8px; }
+      .feed { padding: 12px; }
+      .msg { max-width: 90%; }
+      .dock { position: sticky; bottom: 0; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+              border-radius: 0 0 var(--radius) var(--radius); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); gap: 8px; }
+      .mic { width: 60px; height: 60px; }
+    }
   </style>
 </head>
 <body>
@@ -149,6 +201,11 @@
         <select class="select" id="scenario"><option>Loading…</option></select>
       </div>
       <button class="startBtn" id="startBtn" type="button">Start conversation</button>
+      <button class="pause-btn hidden" id="pauseBtn" type="button" aria-pressed="false" aria-label="Pause the conversation">
+        <svg class="bars" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
+        <svg class="play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>
+        <span id="pauseLabel">Pause</span>
+      </button>
       <button class="endLink hidden" id="endBtn" type="button">End conversation</button>
       <p class="hint">Speak in Kannada. Hold the mic (or the spacebar) while you talk, or tap it once to start and again to send.
         Say <span class="kn-r">matte sigōṇa</span> when you want to finish.</p>
@@ -192,6 +249,9 @@
   let audioCtx = null, playAnalyser = null, micAnalyser = null, mediaStream = null;
   const playQueue = []; let playing = false, turnEnded = true, busy = true, avatarState = "idle";
   let liveMsg = null;   // the student's line while it is being heard
+  // Pause: AuTutA stops mid-sentence, the mic and text box close, and messages from the server wait in
+  // heldMsgs. Resume: AuTutA says the interrupted sentence again, then carries on.
+  let paused = false, heldMsgs = [], currentSrc = null, currentBuf = null, resumeBuf = null;
 
   if (learner) { $("nameInput").value = learner; $("nameField").classList.add("hidden"); }
 
@@ -220,7 +280,8 @@
     b.classList.toggle("live", on); b.disabled = on;
     $("scenario").disabled = on; $("nameInput").disabled = on;
     $("endBtn").classList.toggle("hidden", !on);
-    if (!on) { busy = true; updateDock(); }
+    $("pauseBtn").classList.toggle("hidden", !on);
+    if (!on) { clearPause(); busy = true; updateDock(); }
   }
 
   $("startBtn").onclick = async () => {
@@ -238,6 +299,7 @@
     ending = false; setLive(true); connect(sel.value);
   };
   $("endBtn").onclick = () => {
+    if (paused) { clearPause(); playQueue.length = 0; }   // End works while paused: no Resume needed first
     if (!live || !ws || ws.readyState !== WebSocket.OPEN) { finish(); return; }
     stopRecorder(true);
     ending = true; busy = true; updateDock();
@@ -263,19 +325,24 @@
     }
   }
   async function playNext() {
-    if (playing || !playQueue.length) return;
+    if (paused || playing || !playQueue.length) return;
     playing = true;
     try {
-      const buf = await audioCtx.decodeAudioData(playQueue.shift());
+      const item = playQueue.shift();
+      const buf = item instanceof AudioBuffer ? item : await audioCtx.decodeAudioData(item);
+      if (paused) { playQueue.unshift(buf); playing = false; return; }   // paused while decoding
       const src = audioCtx.createBufferSource(); src.buffer = buf; src.connect(playAnalyser);
+      currentSrc = src; currentBuf = buf;
       setState("speaking", "AuTutA is speaking");
       await new Promise((res) => { src.onended = res; src.start(0); });
+      currentSrc = null; currentBuf = null;
     } catch (err) { console.error("Audio playback failed:", err); }
     playing = false;
+    if (paused) return;                          // stopped by Pause: Resume picks it up
     if (playQueue.length) playNext(); else maybeIdle();
   }
   function maybeIdle() {
-    if (playing || playQueue.length || !turnEnded) return;
+    if (paused || playing || playQueue.length || !turnEnded) return;
     if (ending) { finish(); return; }
     busy = false; updateDock();
     if (!recording()) setState("idle", "Your turn: speak in Kannada");
@@ -329,6 +396,11 @@
     sock.onmessage = (event) => {
       if (ws !== sock) return;
       if (event.data instanceof ArrayBuffer) { playQueue.push(event.data); playNext(); return; }
+      if (paused) { heldMsgs.push(event); return; }   // shown after Resume
+      onConvMessage(event);
+    };
+    sock.onConvMessage = onConvMessage;
+    function onConvMessage(event) {
       const p = JSON.parse(event.data);
       if (p.type === "partial") { if (recording() && p.roman) { $("heard").textContent = p.roman + " …"; } return; }
       if (p.type === "heard") { youLine(p.roman, p.text !== p.roman ? p.text : ""); liveMsg = null; $("heard").textContent = ""; setState("thinking", "AuTutA is thinking…"); return; }
@@ -341,7 +413,7 @@
         if (p.end) ending = true;
         setState("speaking", "AuTutA is speaking");
       }
-    };
+    }
     sock.onclose = (e) => {
       if (ws !== sock) return;
       ws = null;
@@ -356,10 +428,11 @@
   let recorder = null, chunks = [], tapMode = false, pressAt = 0, spaceHeld = false, partialTimer = null, partialBusy = false, capTimer = null;
   function recording() { return !!(recorder && recorder.state === "recording"); }
   function updateDock() {
-    const canTalk = live && !busy && ws && ws.readyState === WebSocket.OPEN;
+    const canTalk = live && !paused && !busy && ws && ws.readyState === WebSocket.OPEN;
     $("micBtn").disabled = !(canTalk || recording()) || !mediaStream;
     $("textInput").disabled = $("sendBtn").disabled = !canTalk;
     $("micHint").textContent = !live ? "The mic opens once the conversation starts"
+      : paused ? "Paused. Press Resume to carry on"
       : recording() ? (tapMode ? "Tap again to send" : "Let go to send")
       : canTalk ? "Hold to speak (or hold the spacebar)" : "Wait for AuTutA…";
   }
@@ -422,7 +495,7 @@
   mic.addEventListener("contextmenu", (e) => e.preventDefault());
   const typing = (t) => t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
   document.addEventListener("keydown", (e) => {
-    if (e.code !== "Space" || typing(e.target) || !live) return;
+    if (e.code !== "Space" || typing(e.target) || !live || paused) return;
     e.preventDefault(); if (e.repeat) return;
     if (recording()) { if (tapMode) finishRecording(); return; }
     if (startRecording()) { spaceHeld = true; tapMode = false; updateDock(); }
@@ -434,10 +507,44 @@
   });
   window.addEventListener("blur", () => { if (spaceHeld && recording()) finishRecording(); });
 
+  // ---- pause / resume (the red button; it reads Resume while paused)
+  function showPaused(on) {
+    document.body.classList.toggle("paused", on);
+    $("pauseLabel").textContent = on ? "Resume" : "Pause";
+    $("pauseBtn").setAttribute("aria-pressed", on ? "true" : "false");
+    $("pauseBtn").setAttribute("aria-label", on ? "Resume the conversation" : "Pause the conversation");
+  }
+  function clearPause() { paused = false; heldMsgs = []; resumeBuf = null; showPaused(false); }
+  function pauseConversation() {
+    if (paused || !live) return;
+    paused = true;
+    if (recording()) stopRecorder(true);         // what the learner was saying is dropped
+    resumeBuf = currentBuf;                      // the sentence AuTutA was saying, said again on Resume
+    if (currentSrc) { try { currentSrc.stop(); } catch (e) {} }
+    showPaused(true);
+    setState("idle", "Paused");
+    updateDock();
+  }
+  async function resumeConversation() {
+    if (!paused) return;
+    paused = false;
+    showPaused(false);
+    if (audioCtx && audioCtx.state === "suspended") await audioCtx.resume().catch(() => {});
+    if (playing) await new Promise((r) => setTimeout(r, 50));   // let the stopped clip finish ending
+    if (resumeBuf) { playQueue.unshift(resumeBuf); resumeBuf = null; }
+    const held = heldMsgs; heldMsgs = [];
+    for (const e of held) if (ws && ws.onConvMessage) ws.onConvMessage(e);
+    updateDock();
+    if (playQueue.length) playNext();
+    else if (busy) { setState("thinking", "AuTutA is thinking…"); maybeIdle(); }
+    else setState("idle", "Your turn: speak in Kannada");
+  }
+  $("pauseBtn").onclick = () => (paused ? resumeConversation() : pauseConversation());
+
   $("textRow").addEventListener("submit", (e) => {
     e.preventDefault();
     const text = $("textInput").value.trim();
-    if (!text || busy || !ws || ws.readyState !== WebSocket.OPEN) return;
+    if (!text || busy || paused || !ws || ws.readyState !== WebSocket.OPEN) return;
     ws.send(JSON.stringify({ type: "text", text }));
     $("textInput").value = "";
     busy = true; turnEnded = false; updateDock();

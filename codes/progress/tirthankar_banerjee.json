@@ -968,6 +968,141 @@
      "expected": "ಧನ್ಯವಾದಗಳು ಮೇಡಂ"
     }
    ]
+  },
+  "classroom_l1_permission": {
+   "status": "completed",
+   "step": 18,
+   "total": 19,
+   "results": {
+    "intro": "first_try",
+    "rep_may_i_come_in": "passed",
+    "rep_sorry_late": "first_try",
+    "rep_borrow_pen": "first_try",
+    "rep_thanks_friend": "first_try",
+    "rep_homework": "first_try",
+    "rep_drink_water": "first_try",
+    "may_i_come_in": "first_try",
+    "sorry_late": "passed",
+    "borrow_pen": "first_try",
+    "thanks_friend": "first_try",
+    "homework": "first_try",
+    "drink_water": "first_try",
+    "check_may_i_come_in": "first_try",
+    "check_borrow_pen": "shown",
+    "check_drink_water": "passed",
+    "review__lesson_05b_tenses__she_going": "first_try",
+    "review__lesson_05d_sentences__simple": "first_try",
+    "goodbye": "first_try"
+   },
+   "first_try": 15,
+   "best_first_try": 15,
+   "completions": 1,
+   "mastery": {
+    "right": 1,
+    "total": 3
+   },
+   "best_mastery": 1,
+   "flow": 2,
+   "started_at": "2026-12-05T08:39:08+00:00",
+   "last_played": "2026-12-05T10:11:28+00:00",
+   "completed_at": "2026-12-05T10:11:28+00:00",
+   "review_items": [
+    "lesson_05b_tenses:she_going",
+    "lesson_05d_sentences:simple"
+   ],
+   "errors": [
+    {
+     "step": "rep_may_i_come_in",
+     "phase": "repeat",
+     "tag": "wrong_word",
+     "said": "ಓಲಾಗೆ ಬರಾಬಹು ದ ಮ್ಯಾಡಮ",
+     "expected": "ಮೇಡಂ"
+    },
+    {
+     "step": "sorry_late",
+     "phase": "roleplay",
+     "tag": "wrong_word",
+     "said": "ಕ್ಷಮಿಸಿ ಬಾಸ್ ಲೆಟು",
+     "expected": "ಲೇಟಾಯ್ತು"
+    },
+    {
+     "step": "sorry_late",
+     "phase": "roleplay",
+     "tag": "wrong_word",
+     "said": "ಕ್ಷಮಿಶಿ ಮೇಡಮ್ ಬಸ್ ಐ ಟು ಲೇಟ್",
+     "expected": "ಲೇಟಾಯ್ತು"
+    },
+    {
+     "step": "check_borrow_pen",
+     "phase": "mastery",
+     "tag": "off_target",
+     "said": "ರವಿ ದೈವತ್ತಿ",
+     "expected": "ಪೆನ್ ಕೊಡ್ತೀಯಾ"
+    },
+    {
+     "step": "check_borrow_pen",
+     "phase": "mastery",
+     "tag": "close",
+     "said": "ರವಿ ಒಂದು ಪ್ಯಾನ್ ಕುರ್ತಿಯ ಕೋಡಿ",
+     "expected": "ಪೆನ್ ಕೊಡ್ತೀಯಾ"
+    },
+    {
+     "step": "check_drink_water",
+     "phase": "mastery",
+     "tag": "close",
+     "said": "ನೀರು ಕುರಿಯಕ್ಕೆ ಬಡಾ ಬಹುದ",
+     "expected": "ನೀರು ಕುಡಿಯೋಕೆ ಹೋಗಬಹುದಾ"
+    }
+   ]
+  },
+  "classroom_l2_instructions": {
+   "status": "in_progress",
+   "step": 3,
+   "total": 15,
+   "results": {
+    "intro": "first_try",
+    "rep_which_page": "shown",
+    "rep_bring_tomorrow": "first_try"
+   },
+   "first_try": 2,
+   "best_first_try": 0,
+   "completions": 0,
+   "mastery": {
+    "right": 0,
+    "total": 3
+   },
+   "best_mastery": 0,
+   "flow": 2,
+   "started_at": "2026-12-05T10:32:15+00:00",
+   "last_played": "2026-12-05T10:35:32+00:00",
+   "completed_at": null,
+   "review_items": [
+    "lesson_05d_sentences:he_sings",
+    "classroom_l1_help:say_again"
+   ],
+   "errors": [
+    {
+     "step": "rep_which_page",
+     "phase": "repeat",
+     "tag": "wrong_word",
+     "said": "ಹತ್ತೆ ಭೇಜಾ",
+     "expected": "ಹತ್ತನೇ"
+    },
+    {
+     "step": "rep_which_page",
+     "phase": "repeat",
+     "tag": "wrong_word",
+     "said": "ಹತ್ತೆ ಪೇಜಾ",
+     "expected": "ಹತ್ತನೇ"
+    },
+    {
+     "step": "rep_when_test",
+     "phase": "repeat",
+     "tag": "wrong_word",
+     "said": "ಎವ ದಿನ ಪರೀಕ್ಷೆ",
+     "expected": "ಯಾವ"
+    }
+   ]
   }
  },
  "name": "TIRTHANKAR BANERJEE",
@@ -1055,11 +1190,23 @@
    "last": "2026-12-04T11:23:38+00:00",
    "last_result": "first_try",
    "due": "2026-12-05T11:23:38+00:00"
+  },
+  "lesson_05b_tenses:she_going": {
+   "box": 1,
+   "last": "2026-12-05T10:10:36+00:00",
+   "last_result": "first_try",
+   "due": "2026-12-06T10:10:36+00:00"
+  },
+  "lesson_05d_sentences:simple": {
+   "box": 1,
+   "last": "2026-12-05T10:11:05+00:00",
+   "last_result": "first_try",
+   "due": "2026-12-06T10:11:05+00:00"
   }
  },
  "error_counts": {
-  "wrong_word": 14,
-  "close": 4,
-  "off_target": 6
+  "wrong_word": 17,
+  "close": 6,
+  "off_target": 7
  }
 }

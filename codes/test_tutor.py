@@ -481,7 +481,9 @@ def spoken_english():
         assert not re.search(r"\bsar?i\b| - |/|\(\s*\)", spoken), (L["id"], spoken)
     assert all(lang == "en" for lang, _ in segments(t.speak_en, t.speak_en_kn))
     back = LessonSession(L1, fake([]), step_idx=4).opening()
-    assert back.speak_en.startswith("Welcome back!") and back.speech == [("en", back.speak_en)]
+    # welcome back mid-lesson: the English, then the step in Kannada (not "ಮತ್ತೆ ಸ್ವಾಗತ!" again)
+    assert back.speak_en.startswith("Welcome back!") and [lang for lang, _ in back.speech] == ["en", "kn"], back.speech
+    assert back.speech[1][1] and not back.speech[1][1].startswith("ಮತ್ತೆ ಸ್ವಾಗತ")
     w = LessonSession(L1, fake([])).opening(welcome_lessons=6)
     assert [lang for lang, _ in w.speech] == ["en", "en", "kn"], w.speech
     assert not has_kannada(w.speech[0][1]) and w.speech[2][1].startswith("ನಮಸ್ಕಾರ! ಇವತ್ತಿನ")   # not the welcome's Kannada
@@ -1310,3 +1312,12 @@ def session_logs():
     for needed in ("log.audio, msg[\"bytes\"]", "log.turn(", "lesson_for_run(user, lesson, card)", "LELA_LOG_SESSIONS"):
         assert needed in app, needed
 session_logs(); print("session logs OK")
+
+
+# A word-initial "ya" glide heard as "e" (ಯಾವ -> ಏವ) still counts; a different word does not.
+def initial_glide():
+    from tutor import match_score, FUZZY_PASS
+    assert match_score("ಏವ ದಿನ ಪರೀಕ್ಷೆ", ["ಯಾವ ದಿನ ಪರೀಕ್ಷೆ"], "contains") >= FUZZY_PASS
+    assert match_score("ಏಕೆ ಲೇಟು", ["ಯಾಕೆ ಲೇಟು"], "contains") >= FUZZY_PASS
+    assert match_score("ಅವ ದಿನ ಪರೀಕ್ಷೆ", ["ಯಾವ ದಿನ ಪರೀಕ್ಷೆ"], "contains") < FUZZY_PASS
+initial_glide(); print("initial glide OK")

@@ -853,6 +853,7 @@ async def websocket_tutor(ws: WebSocket):
     # "Redo my answer": the session as it was before the last answer, and what AuTut had asked.
     asked = None              # the last turn that asked the student something (not a redo turn)
     undo = None               # session.snapshot() from before the last answer, while it can be taken back
+    undo_asked = None         # what AuTut had asked before that answer: asked again after a redo
     try:
         await send_progress(ws, lesson_id, card)
         # Tutor opens the class with a greeting (a new learner: AuTut introduces itself first).
@@ -874,6 +875,10 @@ async def websocket_tutor(ws: WebSocket):
                     if ok:
                         session.restore(undo)
                         undo = None
+                        # Ask again what was asked BEFORE the taken-back answer, not AuTut's reply to it:
+                        # the reply already moved on to the next phrase, so the chat said one phrase
+                        # while the card (the restored step) showed another.
+                        asked = undo_asked
                         card = await asyncio.to_thread(PROGRESS.update, user, lesson_id, session)
                         print(f"[WS] {user}: answer taken back, step {session.step_idx}")
                     await ws.send_text(json.dumps({"type": "redo", "ok": ok}))
@@ -941,6 +946,7 @@ async def websocket_tutor(ws: WebSocket):
                      turn_json=turn.to_json(), errors=session.errors[n_errors:])
             # An answer can be taken back unless it ended the lesson or picked what to do next.
             undo = before if not (session.done and not before["done"]) and not turn.choice else None
+            undo_asked = asked
             card = await asyncio.to_thread(PROGRESS.update, user, lesson_id, session)
             await send_progress(ws, lesson_id, card)
             await send_turn(ws, turn, can_redo=undo is not None)

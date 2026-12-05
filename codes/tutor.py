@@ -157,7 +157,10 @@ WORD_FORMS = {
 
 # Romanized Kannada that is also an English word (or the language's own name): kept as English.
 _EN_LOOKALIKE = set("""kannada lela a an i o e aha ada ola ele ante bale male mane tale tare kare karma bat kat
-bord haus lain hode kone sale pale bale tone nine ide ate are pane mare cure dare hare""".split())
+bord haus lain hode kone sale pale bale tone nine ide ate are pane mare cure dare hare
+pen let get help stand park train metro kilo hum rum rash ding dang ado bay hay bins halo shale""".split())
+# ^ the second line: English words that are also Kannada lesson words (mostly loans: ಪೆನ್, ಲೇಟ್, ಮೆಟ್ರೋ).
+#   Left out, the English voice keeps them ("will you give me a pen?", "Let's"), not drops them.
 _KN_WORDS_RUN = re.compile(r"[\u0C80-\u0CFF]+(?:[ ][\u0C80-\u0CFF]+)*")
 
 
@@ -243,6 +246,7 @@ RESUME = ("ಸರಿ, ನಾವು ನಿಲ್ಲಿಸಿದ ಕಡೆಯಿ�
 # A pause in what AuTut says: app.py speaks the pieces as separate clips with a short silence between.
 PAUSE = "\n"
 # AuTut takes back an answer the student ended by mistake ("Redo my answer").
+WELCOME_BACK_EN = "Welcome back! Let's continue where you left off."
 REDO = ("ಸರಿ. ದಯವಿಟ್ಟು ಮತ್ತೊಮ್ಮೆ ಹೇಳಿ.", "Okay, that answer is taken back. Try again.")
 
 # Practice after a question about a Kannada word ("How do you pronounce chennagiddini?"):
@@ -488,11 +492,15 @@ def _words(text: str) -> list[str]:
     return [w for w in (_norm(x) for x in unicodedata.normalize("NFC", text or "").split()) if w]
 
 
-def _sound_key(word: str) -> str:
+def _sound_key(word: str, glide: bool = True) -> str:
     """A word by sound with the fine marks folded away: n/n, l/l, t/t, d/d, long/short vowels,
     aspirates (dh/d) and doubled letters. Speech recognition (and learners) often miss these:
     ಅನ್ನ for ಅಣ್ಣ ("anna" for "anna") must still count, while ಮಗಳು stays different from ಮಗ."""
     key = re.sub(r"([bcdgjkpt])h", r"\1", _roman_key(word))
+    # A word-initial "ya"/"ye" glide: speech recognition often hears ಯಾವ (yāva) as ಏವ (ēva), and
+    # ಯಾಕೆ / ಏಕೆ are the same word. "ya", "ye" and "e" at the start of a word count as one sound.
+    if glide:
+        key = re.sub(r"^(?:y[ae]|e)+", "e", key)
     return re.sub(r"(.)\1+", r"\1", key)
 
 
@@ -687,7 +695,7 @@ def near_miss_lines(student: str, near: dict) -> tuple[str, str]:
     r_rest = (transliterate(rest) if has_kannada(rest) else rest).lower()
     heard = (transliterate(student) if has_kannada(student) else student).strip(" .?!")
     en = f'Almost right! I heard "{heard}": you ran {a} ({ra}) and {b} ({rb}) together into one word'
-    if _sound_key(rest) != _sound_key(b):
+    if _sound_key(rest, glide=False) != _sound_key(b, glide=False):   # "yallide" for "ellide": worth saying
         en += f', so {rb} came out as "{r_rest}"'
     en += (f". Say them as two words, with a small break: {a} ({ra}) ... {b} ({rb}). "
            f"The whole sentence is {model} ({rm}).")
@@ -886,7 +894,7 @@ class LessonSession:
         else:
             welcome = "ಮತ್ತೆ ಸ್ವಾಗತ!"
             turn = self._prompt_turn(prefix=TutorTurn(
-                welcome, transliterate(welcome), "Welcome back! Let's continue where you left off.", self.step["id"]),
+                welcome, transliterate(welcome), WELCOME_BACK_EN, self.step["id"]),
                 announce=True)
         # At the start of a lesson AuTut speaks ONLY the English (as the learner asked): no Kannada
         # version after it, and no Kannada words said by the Kannada voice inside it. The screen still
@@ -898,13 +906,27 @@ class LessonSession:
         spoken = re.sub(rf"^{re.escape(INTRO_LEAD_EN)}.*$", INTRO_SPOKEN_EN_NOW if intro_kn else INTRO_SPOKEN_EN,
                         spoken, flags=re.M)
         spoken = re.sub(r"^Today: .*$", lambda m: self._spoken_today(m.group(0)), spoken, count=1, flags=re.M)
-        turn.speak_en = without_kannada(spoken.replace(READY_LINE_EN, READY_LINE_SPOKEN), self.spoken_vocab())
-        turn.speak_en_kn = {}
+        spoken = spoken.replace(READY_LINE_EN, READY_LINE_SPOKEN)
+        if self.step_idx > 0:
+            # Welcome back mid-lesson: like any later turn, Kannada words inside the English (a name
+            # like Ravi) are said by the Kannada voice, not dropped ("I am, the boy next to you").
+            turn.speak_en = without_kannada(spoken)
+            turn.speak_en_kn = self.spoken_vocab(turn.kn)
+        else:
+            turn.speak_en = without_kannada(spoken, self.spoken_vocab())
+            turn.speak_en_kn = {}
         turn.speech = [("en", turn.speak_en)]
         if intro_kn:
             # Then the intro in Kannada; app.send_turn says each key phrase on its own and the card
             # highlights it (it looks for INTRO_LEAD_KN, "ಇವತ್ತಿನ ಪಾಠದ ಮುಖ್ಯ ಮಾತುಗಳು.").
             turn.speech.append(("kn", intro_kn))
+        elif self.step_idx > 0:
+            # Welcome back mid-lesson: after the English, the step itself in Kannada (without
+            # "ಮತ್ತೆ ಸ್ವಾಗತ!", already said in English), so the learner hears the phrase to repeat
+            # or the question to answer, as on every later turn.
+            step_kn = turn.kn[len(welcome):].strip() if turn.kn.startswith(welcome) else turn.kn
+            if kannada_only(step_kn):
+                turn.speech.append(("kn", step_kn))
         if welcome_lessons > 0:
             w_kn, w_en = welcome_lines(welcome_lessons)
             turn.speech = [("en", w_en)] + turn.speech
